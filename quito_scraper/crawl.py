@@ -3,7 +3,6 @@ import logging
 import random
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -42,9 +41,8 @@ class Client:
         self.cfg = c["scraping"]
         self.base = c["sources"][source]["base"]
         self.agent = self.cfg["user_agent"]
-        self.local = threading.local()
-        self.lock = threading.Lock()
-        self.sessions = []
+        self.session = requests.Session()
+        self.session.headers["User-Agent"] = self.agent
         self.next = 0.0
         self.delay = self.cfg["request_interval"]
         self.stopped = threading.Event()
@@ -74,7 +72,7 @@ class Client:
 
     def stop(self, reason, delay=3600):
         self.stopped.set()
-        self.event(self.base,"access_stop",None,reason)
+        self.event(self.base, "access_stop", None, reason)
         until = (datetime.now(UTC) + timedelta(seconds=delay)).isoformat()
         with closing(connect(self.c)) as db, db:
             db.execute("INSERT OR REPLACE INTO pauses VALUES(?,?,?)", (self.source, until, reason))
@@ -101,21 +99,18 @@ class Client:
             self.event(url, "robots_disallowed", None, self.robots_policy)
             if self.robots_policy == "enforce":
                 raise SourceStop("Ruta excluida por robots.txt: " + url)
-        if not hasattr(self.local, "session"):
-            self.local.session = requests.Session()
-            self.local.session.headers["User-Agent"] = self.agent
-            self.sessions.append(self.local.session)
         for attempt in range(self.cfg["retries"] + 1):
-            with self.lock:
-                time.sleep(max(0, self.next - time.monotonic()))
-                if self.stopped.is_set():
-                    raise SourceStop("Fuente detenida")
-                jitter = self.cfg.get("request_jitter", 0)
-                floor = self.cfg.get("minimum_interval", 0)
-                robot_delay = (self.robots.crawl_delay(self.agent) or 0) if self.robots else 0
-                self.next = time.monotonic() + max(floor, robot_delay, self.delay * random.uniform(1-jitter,1+jitter))
+            if self.stopped.is_set():
+                raise SourceStop("Fuente detenida")
+            time.sleep(max(0, self.next - time.monotonic()))
+            jitter = self.cfg.get("request_jitter", 0)
+            floor = self.cfg.get("minimum_interval", 0)
+            robot_delay = (self.robots.crawl_delay(self.agent) or 0) if self.robots else 0
+            self.next = time.monotonic() + max(
+                floor, robot_delay, self.delay * random.uniform(1 - jitter, 1 + jitter)
+            )
             try:
-                r = self.local.session.get(url, timeout=self.cfg["timeout"], allow_redirects=False)
+                r = self.session.get(url, timeout=self.cfg["timeout"], allow_redirects=False)
             except (requests.ConnectionError, requests.Timeout) as exc:
                 self.event(url, kind, None, type(exc).__name__)
                 if attempt >= self.cfg["retries"]:
@@ -126,18 +121,26 @@ class Client:
             after = wait_seconds(r.headers.get("Retry-After"))
             challenge = r.headers.get("cf-mitigated") == "challenge" or any(
                 x in r.content[:18000].lower()
-                for x in (b"<title>just a moment",b"<title>one moment",b"<title>captcha",b"cf-chl-opt",b"<title>access denied")
+                for x in (
+                    b"<title>just a moment",
+                    b"<title>one moment",
+                    b"<title>captcha",
+                    b"cf-chl-opt",
+                    b"<title>access denied",
+                )
             )
             if challenge:
-                self.stop(f"Desafío de acceso en {url}", max(after,3600))
-            if r.status_code == 429 and 0 < after <= 30 and attempt < min(self.cfg["retries"],2):
-                time.sleep(max(2**(attempt+1),after))
+                self.stop(f"Desafío de acceso en {url}", max(after, 3600))
+            if r.status_code == 429 and 0 < after <= 30 and attempt < min(self.cfg["retries"], 2):
+                time.sleep(max(2 ** (attempt + 1), after))
                 continue
             if r.status_code in (401, 403, 429) or (r.status_code == 503 and after):
                 self.stop(f"HTTP {r.status_code} en {url}", max(after, 3600))
             if r.is_redirect:
-                route=urlsplit(r.headers.get("Location","")).path.casefold()
-                if any(s in route for s in ("/login","/signin","/account-verification","/paywall","/captcha")):
+                route = urlsplit(r.headers.get("Location", "")).path.casefold()
+                if any(
+                    s in route for s in ("/login", "/signin", "/account-verification", "/paywall", "/captcha")
+                ):
                     self.stop("La ficha redirige a una barrera de acceso")
                 if redirects >= 4:
                     raise StructureError("Bucle de redirección")
@@ -150,11 +153,12 @@ class Client:
             return r
 
     def close(self):
-        for session in self.sessions:
-            session.close()
+        self.session.close()
 
 
-def do_run(c, db, source, cmd, pages=None, limit=None, refresh=False, retry_errors=False, targets=(), known_urls=()):
+def do_run(
+    c, db, source, cmd, pages=None, limit=None, refresh=False, retry_errors=False, targets=(), known_urls=()
+):
     cfg = c["sources"][source]
     if not cfg.get("enabled") or source not in ADAPTERS:
         raise ValueError(f"{source} deshabilitada: {cfg['status']}")
@@ -190,7 +194,7 @@ def do_run(c, db, source, cmd, pages=None, limit=None, refresh=False, retry_erro
                 ),
             ),
         )
-        for kind, url in (() if targets else cfg["seeds"]):
+        for kind, url in () if targets else cfg["seeds"]:
             if (
                 kind == "sector"
                 and c["sectors"]["study_area"] == "secondary"
@@ -222,7 +226,7 @@ def do_run(c, db, source, cmd, pages=None, limit=None, refresh=False, retry_erro
             discover_sitemaps(client, db, run, cfg["sitemap"])
         while pages is None or count < pages:
             job = db.execute(
-                    """SELECT p.url,p.query_id,q.kind,q.source FROM pages p JOIN search_queries q USING(query_id)
+                """SELECT p.url,p.query_id,q.kind,q.source FROM pages p JOIN search_queries q USING(query_id)
              WHERE q.source=? AND state='pending' AND q.kind!='sitemap' ORDER BY CASE q.kind WHEN 'sector' THEN 0 WHEN 'directory' THEN 1
              WHEN 'area' THEN 2 ELSE 3 END,p.rowid LIMIT 1""",
                 (source,),
@@ -272,18 +276,18 @@ def do_run(c, db, source, cmd, pages=None, limit=None, refresh=False, retry_erro
                 (source,),
             )
             if targets:
-                wanted=list(dict.fromkeys(canonical(u,cfg["base"]) for u in targets))
+                wanted = list(dict.fromkeys(canonical(u, cfg["base"]) for u in targets))
                 with db:
                     db.executemany(
                         "INSERT INTO discovered_urls VALUES(?,?,'pending',?,?) ON CONFLICT(source,url) DO UPDATE SET state='pending'",
-                        [(source,u,now(),now()) for u in wanted],
+                        [(source, u, now(), now()) for u in wanted],
                     )
-                jobs=[{"url":u,"q":None} for u in wanted]
+                jobs = [{"url": u, "q": None} for u in wanted]
             elif known_urls:
-                known=set(known_urls)
+                known = set(known_urls)
                 jobs.sort(key=lambda row: row["url"] in known)
             if limit is not None:
-                jobs=jobs[:limit]
+                jobs = jobs[:limit]
 
             def detail(job):
                 try:
@@ -292,31 +296,30 @@ def do_run(c, db, source, cmd, pages=None, limit=None, refresh=False, retry_erro
                 except (ValueError, requests.RequestException) as exc:
                     return None, exc
 
-            workers = 1
-            with ThreadPoolExecutor(workers) as pool:
-                for off in range(0, len(jobs), workers):
-                    batch = jobs[off : off + workers]
-                    for job, (raw, exc) in zip(batch, pool.map(detail, batch)):
-                        if exc:
-                            with db:
-                                error(job["url"], "detail", exc)
-                                response = getattr(exc, "response", None)
-                                state = (
-                                    "gone"
-                                    if response is not None and response.status_code in (404, 410)
-                                    else "failed"
-                                )
-                                db.execute(
-                                    "UPDATE discovered_urls SET state=? WHERE source=? AND url=?",
-                                    (state, source, job["url"]),
-                                )
-                        else:
-                            save_detail(db, source, job["url"], run, job["q"], raw)
+            for job in jobs:
+                raw, exc = detail(job)
+                if exc:
+                    with db:
+                        error(job["url"], "detail", exc)
+                        response = getattr(exc, "response", None)
+                        state = (
+                            "gone"
+                            if response is not None and response.status_code in (404, 410)
+                            else "failed"
+                        )
+                        db.execute(
+                            "UPDATE discovered_urls SET state=? WHERE source=? AND url=?",
+                            (state, source, job["url"]),
+                        )
+                else:
+                    save_detail(db, source, job["url"], run, job["q"], raw)
         if errors:
             status = "with_errors"
     except BaseException as exc:
-        status = "interrupted" if isinstance(exc, KeyboardInterrupt) else (
-            "blocked" if client.stopped.is_set() else "stopped"
+        status = (
+            "interrupted"
+            if isinstance(exc, KeyboardInterrupt)
+            else ("blocked" if client.stopped.is_set() else "stopped")
         )
         with db:
             error(cfg["base"], "run", exc)

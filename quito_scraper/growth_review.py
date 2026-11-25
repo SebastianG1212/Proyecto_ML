@@ -28,30 +28,39 @@ def recovery_rows(root):
             continue
         exact = retained.get(canonical(row["url"]))
         peers = sorted(set(links[row["key"]]))
-        result.append({
-            "input_file":row["input_file"], "input_row":row["input_row"], "url":row["url"],
-            "decision_anterior":row["reason"], "sector_declarado":row["input_zone"],
-            "decision": "duplicado_confirmado" if exact else "excluida_pendiente_de_evidencia",
-            "property_id":exact or "",
-            "evidencia": "misma URL canónica de una vivienda conservada" if exact else (
-                "identidad física sin resolver" if duplicate else "se requiere una ubicación independiente"
-            ),
-            "pares_retenidos": "|".join(f"{decision}:{pid}:{why}" for decision,pid,why in peers),
-        })
+        result.append(
+            {
+                "input_file": row["input_file"],
+                "input_row": row["input_row"],
+                "url": row["url"],
+                "decision_anterior": row["reason"],
+                "sector_declarado": row["input_zone"],
+                "decision": "duplicado_confirmado" if exact else "excluida_pendiente_de_evidencia",
+                "property_id": exact or "",
+                "evidencia": "misma URL canónica de una vivienda conservada"
+                if exact
+                else (
+                    "identidad física sin resolver"
+                    if duplicate
+                    else "se requiere una ubicación independiente"
+                ),
+                "pares_retenidos": "|".join(f"{decision}:{pid}:{why}" for decision, pid, why in peers),
+            }
+        )
     return result
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--output", type=Path, default=ROOT/"reports/recovery_queue_2026-11-25.csv")
+    p.add_argument("--output", type=Path, default=ROOT / "reports/recovery_queue_2026-11-25.csv")
     args = p.parse_args()
     records = recovery_rows(ROOT)
-    with args.output.open("w",encoding="utf-8",newline="") as f:
-        out=csv.DictWriter(f,fieldnames=list(records[0]))
+    with args.output.open("w", encoding="utf-8", newline="") as f:
+        out = csv.DictWriter(f, fieldnames=list(records[0]))
         out.writeheader()
         out.writerows(records)
     print(f"{len(records)} filas de revisión dirigida")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

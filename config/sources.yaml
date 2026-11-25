@@ -20,9 +20,11 @@ virtux:
 arriendayvende:
   name: Arrienda y Vende
   base: https://arriendayvende.com
-  enabled: false
-  status: Requiere permiso para herramientas externas
+  enabled: true
+  status: Catálogo público con ficha y JSON-LD
   terms: https://arriendayvende.com/terminos-y-condiciones/
+  seeds:
+    - [sector, https://arriendayvende.com/busqueda-avanzada/]
 ac:
   name: AC Real Estate
   base: https://acrealestateuio.com
@@ -33,14 +35,25 @@ ac:
 doomos:
   name: Doomos Ecuador
   base: https://www.doomos.com.ec
-  enabled: false
-  status: Bots no autorizados prohibidos y API excluida en robots
+  enabled: true
+  status: Catálogos por sector y JSON-LD público de ficha
   terms: https://www.doomos.com.ec/pagina/condiciones
+  seeds:
+    - [sector, https://www.doomos.com.ec/inmuebles/quito/zona/el-condado]
+    - [sector, https://www.doomos.com.ec/inmuebles/quito/zona/ponceano]
+    - [sector, https://www.doomos.com.ec/inmuebles/quito/zona/carcelen]
+  sitemap:
+    index: '^/sitemap\.xml$'
+    children: '/sitemap[^/]*\.xml$'
+    catalogs: '/inmuebles/quito/zona/(el-condado|ponceano|carcelen|cotocollao|kennedy|cochapamba|jipijapa|san-isidro-del-inca|monteserrin|quito-tenis|la-concepcion|rumipamba|comite-del-pueblo)/?'
+    max_catalogs: 20
+    max_files: 3
 remax:
   name: RE/MAX Ecuador
   base: https://www.remax.com.ec
   enabled: false
-  status: Inicio devolvió 403 en auditoría web. Sin adaptador verificado
+  status: Portada pública observada. Recorrido de búsqueda sin adaptador verificado
+  terms: https://www.remax.com.ec/politica-de-privacidad
 plusvalia:
   name: Plusvalía
   base: https://www.plusvalia.com
@@ -91,5 +104,46 @@ mercadolibre:
   name: Mercado Libre Inmuebles Ecuador
   base: https://inmuebles.mercadolibre.com.ec
   enabled: false
-  status: Portal con restricciones de robots y API documentada con token
+  status: Acceso a catálogo sujeto a verificación de cuenta. API oficial sin credenciales disponibles
   terms: https://developers.mercadolibre.com.ec/es_ar/calidad-de-publicaciones/localizar-inmuebles
+  audit_url: https://inmuebles.mercadolibre.com.ec/venta/departamentos-venta-quito-norte
+properati:
+  name: Properati Ecuador
+  base: https://www.properati.com.ec
+  enabled: false
+  status: Comprobación pública de acceso
+bienesonline:
+  name: BienesOnline Ecuador
+  base: https://www.bienesonline.ec
+  enabled: false
+  status: Nuevo dominio indicado por redirección pública del anterior
+multinmobiliaria:
+  name: Plusvalía Multinmobiliaria
+  base: https://plusvaliaecuador.com
+  enabled: false
+  status: Catálogo propio con ubicación a menudo comercial
+  audit_url: https://plusvaliaecuador.com/compra/quito-norte/
+infinity:
+  name: Infinity Realtor
+  base: https://www.infinity-realtor.com
+  enabled: false
+  status: Portada de venta con inventario dinámico sin recorrido verificado
+  audit_url: https://www.infinity-realtor.com/Venta
+vyasa:
+  name: Corporación Vyasa
+  base: https://www.corporacionvyasa.com
+  enabled: false
+  status: Catálogo propio con republicaciones observadas en otros portales
+  audit_url: https://www.corporacionvyasa.com/Venta
+mitula:
+  name: Mitula Ecuador
+  base: https://casas.mitula.ec
+  enabled: false
+  status: Agregador con solapamiento potencial
+  audit_url: https://casas.mitula.ec/casas/departamentos-quito-norte
+trovit:
+  name: Trovit Ecuador
+  base: https://casas.trovit.com.ec
+  enabled: false
+  status: Agregador con solapamiento potencial
+  audit_url: https://casas.trovit.com.ec/departamento-conjunto-residencial-norte-quito

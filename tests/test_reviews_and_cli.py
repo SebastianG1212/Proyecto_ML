@@ -80,7 +80,7 @@ def test_disabled_source_cannot_crawl(monkeypatch, project):
         raise AssertionError("Una fuente deshabilitada no debe realizar solicitudes")
 
     monkeypatch.setattr("requests.Session.get", no_network)
-    assert main(["crawl", "--source", "arriendayvende"]) == 2
+    assert main(["crawl", "--source", "mercadolibre"]) == 2
     assert main(["doctor", "--offline"]) == 0
     assert main(["sources"]) == 0
     assert main(["status"]) == 0
