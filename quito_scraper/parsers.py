@@ -148,9 +148,9 @@ def count_from(text, kind):
 
 def classify(raw_type, raw_op, title, description=""):
     typ, op, title = fold(raw_type), fold(raw_op), fold(title)
-    if re.fullmatch(r"(?:casa|singlefamilyresidence|house)", typ):
+    if re.fullmatch(r"(?:casas?|singlefamilyresidence|house)", typ):
         typ = "casa"
-    elif re.fullmatch(r"departamento|apartamento|apartment|suite", typ):
+    elif re.fullmatch(r"departamentos?|apartamentos?|apartment|suite", typ):
         typ = "departamento"
     elif not typ:
         typ = "unknown"
