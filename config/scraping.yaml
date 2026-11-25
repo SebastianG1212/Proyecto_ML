@@ -1,0 +1,20 @@
+data_dir: data
+report_dir: reports
+log_dir: logs
+user_agent: QuitoAcademicResearch/1.0
+timeout: 20
+retries: 2
+concurrency: 2
+request_interval: 1.2
+log_level: INFO
+development:
+  max_pages: 3
+  limit: 20
+full:
+  max_pages: null
+  limit: null
+# Archivos HTML públicos. Ningún adaptador necesita JavaScript.
+renderer: static
+reference_date: null
+review_sample: 80
+review_seed: 2401

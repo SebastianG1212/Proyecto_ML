@@ -1,0 +1,48 @@
+included: [Carcelén, Ponceano Alto, Ponceano, El Condado, Cotocollao, Cochapamba, Comité del Pueblo, Kennedy, La Concepción, Jipijapa, Iñaquito, Rumipamba, San Isidro del Inca, San Carlos, El Bosque, Quito Tenis, La Carolina, Monteserrín, Belisario Quevedo]
+secondary: [Calderón, Carapungo, Llano Grande]
+border_m: 100
+study_area: main
+excluded:
+  - Cumbayá
+  - Tumbaco
+  - Puembo
+  - Pifo
+  - Checa
+  - Tababela
+  - Yaruquí
+  - El Quinche
+  - Guayllabamba
+  - Los Chillos
+  - Conocoto
+  - Alangasí
+  - Amaguaña
+  - Guangopolo
+  - La Merced
+  - Píntag
+  - La Armenia
+  - Sangolquí
+  - San Rafael
+  - San Pedro de Taboada
+  - Nayón
+  - Zámbiza
+  - Pomasqui
+  - San Antonio de Pichincha
+  - Mitad del Mundo
+  - Guamaní
+  - Sur de Quito
+  - Quito Sur
+  - Quitumbe
+  - Chillogallo
+  - La Ecuatoriana
+  - Solanda
+  - Puengasí
+broad: [Centro Norte, Centro-Norte, Norte de Quito, Quito Norte]
+southern_landmarks: [La Carolina]
+ambiguous_sector_names: [Bellavista]
+aliases:
+  Ponceano: [Ponciano]
+  Ponceano Alto: [Ponciano Alto]
+  San Isidro del Inca: [El Inca]
+  Quito Tenis: [Quito Tennis, Urbanización Quito Tenis]
+  Monteserrín: [Monteserín]
+  El Condado: [Urbanización El Condado]

@@ -1,0 +1,15 @@
+# Identidad de anuncios e inmuebles
+
+Una URL canónica se forma eliminando el fragmento y parámetros de seguimiento conocidos. Se conservan el orden, la repetición y los valores de parámetros que puedan identificar un anuncio. El listing_id identifica la publicación por portal y URL canónica. Un cambio de precio en la misma URL genera otra captura cuando se pide actualizar. internal_id identifica esa captura, junto con el run_id y la URL visitada.
+
+La comparación aproximada se aplica a los anuncios elegibles. Se forman bloques por tipo y por sector o parroquia. Se pueden declarar vecindades en config/validation.yaml. Se ordena por precio dentro de cada bloque y se comparan precios hasta el margen relativo configurado. La coincidencia de ID nativo dentro del portal también se comprueba fuera de los bloques geográficos y de precio.
+
+RapidFuzz compara títulos y descripciones. La evidencia conserva áreas comparables, distancia relativa de precio y superficie, dormitorios, baños, estacionamientos, parroquia y distancia aproximada entre pines cuando existen. Se omiten los campos faltantes de sus comparaciones numéricas. Los parecidos probables y ambiguos quedan pendientes de revisión. Unidades explícitamente identificadas con números diferentes pueden compartir coordenadas de edificio y se distinguen en la comparación.
+
+Se puede confirmar identidad por un ID nativo compartido dentro de fuente o por decisión explícita de revisión. La regla automática entre portales exige unidad numerada y dirección numerada coincidentes, descripción extensa idéntica, superficie y precio compatibles, igual número de dormitorios y puntaje superior al umbral configurado. Las decisiones asistidas de esta entrega conservan su justificación en reports/assisted_pair_reviews.csv. Cada unión de grupos exige confirmación de **todos los pares cruzados**. Una cadena A–B y B–C por sí sola no fusiona los tres anuncios. Una decisión de rechazo impide la unión del par.
+
+El representante prioriza menos conflictos, evidencia de ubicación, disponibilidad de atributos, confianza de clasificación y fecha disponible. A igualdad de lo anterior desempata la clave estable. Se usa la totalidad de la fila escogida. source_prices_json y member_listing_ids conservan los importes e identificadores de todos sus miembros. Los conflictos de precios nunca se promedian.
+
+La clave property_id se deriva del menor listing_id del grupo. Reprocesar los mismos datos y decisiones reproduce la clave. Una incorporación posteriormente confirmada puede cambiar el representante o la clave del grupo. duplicate_groups.csv permite seguir sus miembros. duplicate_candidates.csv conserva la evidencia, incluidos aquellos pares aún sin resolver. El número final representa grupos operativos; la misma vivienda puede seguir apareciendo en dos grupos pendientes.
+
+Los límites del blocking se deben considerar al interpretar los resultados. Una vivienda republicada con otro tipo, un precio muy distinto y una ubicación poco precisa puede quedar fuera de la comparación aproximada. El importador permite añadir pares sustentados por revisión aunque no los haya propuesto la búsqueda.

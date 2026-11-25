@@ -1,0 +1,15 @@
+types: [casa, departamento]
+price_range: [12000, 5000000]
+area_range: [10, 5000]
+max_bedrooms: 18
+max_bathrooms: 18
+max_parking_spaces: 24
+shared_pin_min_listings: 3
+dedup:
+  max_relative_price: 0.25
+  max_relative_area: 0.15
+  probable_score: 84
+  confirmed_score: 97
+  confirmed_min_description_chars: 180
+  review_score: 68
+  neighbors: []

@@ -1,0 +1,55 @@
+geo:
+  name: Geo Propiedades Ecuador
+  base: https://geopropiedadesecuador.com
+  enabled: true
+  status: HTML público y fichas con JSON-LD
+  terms: https://geopropiedadesecuador.com/terminos-de-compra
+  seeds:
+    - [sector, https://geopropiedadesecuador.com/propiedades/quito/carcelen/casas-en-venta]
+    - [sector, https://geopropiedadesecuador.com/propiedades/quito/ponceano/departamentos-en-venta]
+    - [directory, https://geopropiedadesecuador.com/propiedades/quito]
+    - [broad, https://geopropiedadesecuador.com/casas-en-venta-en-quito]
+    - [broad, https://geopropiedadesecuador.com/departamentos-en-venta-en-quito]
+virtux:
+  name: VirtuxEstate
+  base: https://virtuxestate.com
+  enabled: true
+  status: Catálogo público de ventas
+  seeds:
+    - [sale, https://virtuxestate.com/status/en-venta/]
+arriendayvende:
+  name: Arrienda y Vende
+  base: https://arriendayvende.com
+  enabled: false
+  status: Requiere permiso para herramientas externas
+  terms: https://arriendayvende.com/terminos-y-condiciones/
+ac:
+  name: AC Real Estate
+  base: https://acrealestateuio.com
+  enabled: true
+  status: Catálogo de venta HTML con paginación y pares etiqueta-valor
+  seeds:
+    - [sale, https://acrealestateuio.com/venta/]
+doomos:
+  name: Doomos Ecuador
+  base: https://www.doomos.com.ec
+  enabled: false
+  status: Bots no autorizados prohibidos y API excluida en robots
+  terms: https://www.doomos.com.ec/pagina/condiciones
+remax:
+  name: RE/MAX Ecuador
+  base: https://www.remax.com.ec
+  enabled: false
+  status: Inicio devolvió 403 en auditoría web. Sin adaptador verificado
+plusvalia:
+  name: Plusvalía
+  base: https://www.plusvalia.com
+  enabled: false
+  status: Búsquedas con herramientas externas restringidas
+  terms: https://www.plusvalia.com/terminos.bum
+mercadolibre:
+  name: Mercado Libre Inmuebles Ecuador
+  base: https://inmuebles.mercadolibre.com.ec
+  enabled: false
+  status: Portal con restricciones de robots y API documentada con token
+  terms: https://developers.mercadolibre.com.ec/es_ar/calidad-de-publicaciones/localizar-inmuebles

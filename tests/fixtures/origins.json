@@ -1,0 +1,27 @@
+{
+  "geo_page.html": {
+    "url": "https://geopropiedadesecuador.com/casas-en-venta-en-quito",
+    "observed_utc": "2026-11-19T19:04:00.061752+00:00"
+  },
+  "geo_detail.html": {
+    "url": "https://geopropiedadesecuador.com/propiedad/32758",
+    "observed_utc": "2026-11-19T19:04:01.503431+00:00"
+  },
+  "virtux_page.html": {
+    "url": "https://virtuxestate.com/status/en-venta/",
+    "observed_utc": "2026-11-19T19:04:02.337724+00:00"
+  },
+  "virtux_detail.html": {
+    "url": "https://virtuxestate.com/property/departamento-3-dorm-colegio-letort-norte-de-quito-12/",
+    "observed_utc": "2026-11-19T19:04:03.000685+00:00"
+  },
+  "ac_page.html": {
+    "url": "https://acrealestateuio.com/venta/",
+    "observed_utc": "2026-11-21T15:56:45.080804+00:00"
+  },
+  "ac_detail.html": {
+    "url": "https://acrealestateuio.com/wdk-listing/departamento-en-venta-ponceano/",
+    "observed_utc": "2026-11-21T15:56:47.044333+00:00",
+    "header_observed_utc": "2026-11-21T16:43:42.963324+00:00"
+  }
+}

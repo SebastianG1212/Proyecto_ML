@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+*.lock
+*.sqlite3-shm
+*.sqlite3-wal
+*.tmp
+data/history/
+data/**/history/
+docs/history/
+reports/history/

@@ -1,0 +1,161 @@
+{
+  "baseline": "data\\training\\2026-11-25",
+  "sqlite_backup": "data\\backups\\2026-11-25-pre-ampliacion\\quito.sqlite3",
+  "sqlite_backup_sha256": "95a3f08666ca19ba51d15fc4d47ee9e01df9b58b37a29e3b124bdaebc04adf36",
+  "counts": {
+    "apartments_pct_all": 62.74,
+    "apartments_pct_north": 62.14,
+    "by_split_band_type": {
+      "test|franja_sur|departamento": 3,
+      "test|norte|casa": 53,
+      "test|norte|departamento": 87,
+      "train|franja_sur|casa": 4,
+      "train|franja_sur|departamento": 23,
+      "train|norte|casa": 421,
+      "train|norte|departamento": 691,
+      "validation|franja_sur|departamento": 3,
+      "validation|norte|casa": 53,
+      "validation|norte|departamento": 87
+    },
+    "duplicate_pair_decisions": {
+      "confirmar": 320,
+      "distintos": 1,
+      "posible": 913,
+      "reservar": 169
+    },
+    "exclusion_reasons": {
+      "anuncio_retirado_en_ficha": 32,
+      "borde_urbano_sin_respaldo": 1,
+      "ciudad_en_conflicto": 2,
+      "construccion_supera_total_departamento": 15,
+      "ficha_consistencia: consistencia": 18,
+      "ficha_precio: precio total USD insuficiente": 5,
+      "ficha_unidad: unidad individual sin confirmar": 20,
+      "ficha_venta: operación": 3,
+      "fuera_de_quito_urbano": 29,
+      "mas_de_1km_al_sur": 20,
+      "mismo_anuncio_con_sector_excluido_en_csv": 1,
+      "operacion_uso_o_unidad_ambigua": 65,
+      "pin_repetido_sin_respaldo_parroquial": 178,
+      "referencia_meridional_en_conflicto": 1,
+      "sector_excluido_o_valle": 412,
+      "sector_y_pin_incompatibles": 78,
+      "sin_superficie_construida_o_total": 2,
+      "superficie_contradictoria_en_ficha": 1,
+      "superficie_extrema_sin_corroborar": 1
+    },
+    "features": 41,
+    "final_properties": 1425,
+    "fringe_percent": 2.32,
+    "geo_band": {
+      "franja_sur": 33,
+      "norte": 1392
+    },
+    "input_rows": 2941,
+    "inputs": {
+      "norte_quito_ventas_2026-11-25.csv": 479,
+      "plusvalia_norte_ml.csv": 1704,
+      "unique_properties.parquet": 758
+    },
+    "max_distance_south_m": 978.36,
+    "missing_observed": {
+      "age_years": 419,
+      "bedrooms": 7,
+      "construction_m2": 241,
+      "full_bathrooms": 319,
+      "half_bathrooms": 580,
+      "latitude": 265,
+      "longitude": 265,
+      "parking_spaces": 174,
+      "total_m2": 34
+    },
+    "net_increase": 667,
+    "original_properties": 758,
+    "price_median_all": 124900.0,
+    "price_median_north": 123000.0,
+    "price_medians_by_type": {
+      "casa": {
+        "all": 152000.0,
+        "north": 152000.0
+      },
+      "departamento": {
+        "all": 115000.0,
+        "north": 114000.0
+      }
+    },
+    "properties_new_to_original": 824,
+    "properties_with_confirmed_merges": 313,
+    "retained_properties_linked_to_original": 601,
+    "row_dispositions": {
+      "duplicado_confirmado": 314,
+      "excluida": 884,
+      "misma_identidad": 131,
+      "representante": 1425,
+      "reserva_duplicado_probable": 187
+    },
+    "source_combinations": {
+      "ac": 1,
+      "geo": 334,
+      "geo|plusvalia": 312,
+      "plusvalia": 774,
+      "virtux": 4
+    },
+    "source_dispositions": {
+      "norte_quito_ventas_2026-11-25.csv": {
+        "duplicado_confirmado": 25,
+        "excluida": 248,
+        "misma_identidad": 131,
+        "representante": 25,
+        "reserva_duplicado_probable": 50
+      },
+      "plusvalia_norte_ml.csv": {
+        "excluida": 600,
+        "representante": 1086,
+        "reserva_duplicado_probable": 18
+      },
+      "unique_properties.parquet": {
+        "duplicado_confirmado": 289,
+        "excluida": 36,
+        "representante": 314,
+        "reserva_duplicado_probable": 119
+      }
+    },
+    "split_groups": 914,
+    "splits": {
+      "test": 143,
+      "train": 1139,
+      "validation": 143
+    },
+    "type": {
+      "casa": 531,
+      "departamento": 894
+    }
+  },
+  "inputs_sha256": {
+    "config/la_y.geojson": "fff8fa9eaccaca7fa510056cf8f2717145c3be521ff09dba35a3abf9b893365d",
+    "config/scraping.yaml": "23c0d833845d072ac60b9fec2933d442920469140dcfb6507f61f1349d161b94",
+    "config/sectors.yaml": "6b0e74782a1c8fe4a05f8c65205eafa182d5069f5adc050f235eb0b56568b8e6",
+    "config/sources.yaml": "b53116cfc4fe0714830f797ebf437fedb39e04d28f19e847c2277a66f778403d",
+    "config/urban_parishes.geojson": "ce61dbc7fc09ca4d295d499bf29a74ea12dcb590e3ce80dcc75487277986547b",
+    "config/validation.yaml": "b0e052b48e9db8c80fb4e8f4994dd563ca4aa6f41196af0b7f07c4f7e571c2db",
+    "data/final/unique_properties.parquet": "21e389438e49ea13b9777d2cd14512545e6ad21deac98826c665b2ce75d3b8d5",
+    "data/imports/2026-11-25/norte_quito_ventas_2026-11-25.csv": "c9610eb65adba2e1508c02124861dcbf9dc6b10c5633a7c97f64a8ebf06ef984",
+    "data/imports/2026-11-25/plusvalia_norte_ml.csv": "839a17f6600c17c5847818187137f1fb8ee0dec6415c0af92fa40d7e09d555d6",
+    "data/imports/2026-11-25/revision_campos.csv": "29bc40c8e6dd0eac19d91dbac182491fe0ac7fea066f7ee93c27d24495604917",
+    "data/imports/2026-11-25/verificacion_geo.jsonl": "82d017d5c94e91d4b3cb7834e4c6a909a4f45f5f8f53af324db91418d5148862",
+    "data/normalized/normalized_listings.parquet": "3290b19f1438cadda043b885c3b361e3f9c1a637eb994339d6f89d67bbbc9239",
+    "reports/duplicate_candidates.csv": "679872af6bb4efa237a6e23716622050133dfdaceed7c41af7e2904cd5cfd977"
+  },
+  "outputs_sha256": {
+    "auditoria/filas_origen.csv": "bfb86c779e350ea8615959f574e2e533c42783e4ca1be8cff3e38030f81077e1",
+    "auditoria/pares.csv": "c6402cd1a62ae63e73968ee3bbe4da4e1e8d8bbe91d4e81c7bd55559230e4df7",
+    "informe.md": "1f736861cd5808c07bc83d7b16503046901a2b5f294d393da31e87a4a418e44c",
+    "preprocesamiento.json": "62959e8a70d068b23939fb8d535daa0c7024e8894771fb64ac723e1a31692521",
+    "test.csv": "b636a7ec6885e7fd5c1453e54dfa8aeb5fd75e6e032fe9d52c86908c8b49c5cd",
+    "train.csv": "3a13b2c0570b9386d343900c99bdb42039018802c6d0551a8d82e37238245a9c",
+    "validation.csv": "a68e9f6b147bc96ff749bbc4136125d815f0c540357a959cb76cba4e03600d65",
+    "viviendas_limpias.csv": "bdfc8e8e8d2bc53a3d9034ba6af1f7a724aadc4b7abb81c5c857d89e89b45f64",
+    "viviendas_limpias.parquet": "ce8a7ddead3f9ebbd6890a80d1322ce23cf2a36c3792ec70482e110370a76cfc"
+  },
+  "version": "2026-11-25"
+}

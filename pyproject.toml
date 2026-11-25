@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quito-scraper"
+version = "1.2.0"
+description = "Construcción trazable de una muestra de vivienda en oferta en Quito"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["quito_scraper"]
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+[tool.pytest.ini_options]
+testpaths = ["tests"]
