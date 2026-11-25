@@ -4,11 +4,22 @@ Este repositorio construye un dataset de precios de oferta de casas y departamen
 
 ## Dataset integrado para entrenamiento
 
+El corte ampliado conserva el ID y la partición de las viviendas del corte de referencia. Sus matrices mantienen el orden de los 41 predictores. El maestro incorpora la URL, la fuente, la fecha del precio y el origen de los atributos añadidos. [Corte ampliado](data/training/2026-11-25-ampliado/informe.md) · [Crecimiento por fuente](reports/source_yield.csv)
+
+Con la instantánea local de SQLite del corte ampliado, ambos comandos reconstruyen la entrega sin conexión.
+
+~~~powershell
+.\.venv\Scripts\python -m quito_scraper all
+.\.venv\Scripts\python -m quito_scraper.training
+~~~
+
+El comando `python -m quito_scraper.growth --freeze` sella la base una vez concluidas las corridas de adquisición. El corte de referencia se puede reproducir en un directorio aparte con `python -m quito_scraper.training --historical --output RUTA`.
+
 El corte del 25 de noviembre incorpora la base histórica y los CSV de Geo Propiedades Ecuador y Plusvalía. El archivo maestro reúne los atributos observados y la partición de cada vivienda. [Maestro limpio en Parquet](data/training/2026-11-25/viviendas_limpias.parquet) · [Maestro limpio en CSV](data/training/2026-11-25/viviendas_limpias.csv)
 
 Para predecir el precio de oferta en USD, usa `price_usd` como objetivo. Los tres CSV numéricos se leen con el mismo esquema. [Entrenamiento](data/training/2026-11-25/train.csv) · [Validación](data/training/2026-11-25/validation.csv) · [Prueba](data/training/2026-11-25/test.csv)
 
-El corte identifica la franja urbana de hasta 1 km al sur de La Y. La integración se reproduce desde la raíz con `python -m quito_scraper.training`. El informe documenta los duplicados, los filtros y la imputación. [Informe de integración](data/training/2026-11-25/informe.md)
+El corte de referencia identifica la franja urbana de hasta 1 km al sur de La Y. Su informe documenta los duplicados, los filtros y la imputación. [Informe de referencia](data/training/2026-11-25/informe.md)
 
 ## Instalación en Windows
 
@@ -39,7 +50,7 @@ El límite sur es una línea este–oeste que pasa por el intercambiador de La Y
 .\.venv\Scripts\python -m quito_scraper status
 ~~~
 
-**all** recorre las fuentes habilitadas, normaliza, valida, deduplica, exporta y genera los informes. **crawl --all** solo hace la parte de red. Una extracción de desarrollo procesa como máximo tres páginas nuevas y veinte fichas pendientes por fuente. **--mode full** recorre la cola hasta agotar los enlaces publicados. Los límites explícitos se aplican por portal. **--max-pages 0** procesa las fichas que ya constan en la cola. Si una base ya está al día, una ejecución incremental puede producir cero capturas nuevas.
+**all** sin selector reconstruye el corte ampliado desde su instantánea local. **all --online** y **crawl --all** ejecutan corridas de red. El perfil de desarrollo procesa como máximo tres páginas y veinte fichas por fuente. **--mode full** usa límites explícitos configurados por portal. **--max-pages 0** procesa la cola de fichas existente. Los presupuestos de las corridas de ampliación quedan en auditoria/corridas.csv.
 
 **Reanudar** consiste en repetir el comando sin --refresh. Puedes interrumpirlo con Ctrl+C. **--retry-errors** vuelve a poner en cola los errores anteriores. Para observar cambios en los catálogos y precios se puede iniciar otra medición con **--refresh**. Este último parámetro conserva las capturas previas. Si deseas un piloto real nuevo sobre la base entregada, utiliza la segunda línea del bloque siguiente.
 
@@ -85,7 +96,7 @@ Las versiones reemplazadas de archivos derivados se conservan en el subdirectori
 
 config/sources.yaml controla los catálogos y las semillas. config/scraping.yaml controla límites, retraso, concurrencia, reintentos, timeout, fecha de referencia, rutas y semilla de auditoría. config/sectors.yaml contiene alias, zonas excluidas y ancho de franja. config/validation.yaml contiene rangos de revisión, tipos aceptados, umbrales de similitud y vecindades de comparación. La unidad geográfica principal siempre queda acotada por la cartografía urbana y La Y. Revisa la auditoría antes de agregar un portal. [Auditoría por fuente](docs/source_audit.md)
 
-Los adaptadores activos leen HTML estático. La cola persistente y las transacciones SQLite coordinan descubrimiento y fichas. El cliente requests comprueba robots con Protego y aplica un intervalo global por portal, incluso con varios trabajadores. Los tres adaptadores activos funcionan sin navegador. Si se desarrolla un futuro adaptador autorizado que necesite JavaScript, su entorno de pruebas puede instalarse con los comandos siguientes. Ese trabajo exige implementar y verificar el adaptador antes de activarlo.
+Los adaptadores activos leen HTML y datos estructurados publicados. La cola persistente y SQLite registran páginas y fichas. El cliente descarga robots y registra el veredicto y los sitemaps. El perfil de ampliación aplica `robots_policy: ignore`. Ante un desafío o un rechazo de acceso se detiene la fuente. El intervalo mínimo es de 2 segundos. Si una fuente nueva requiere un navegador, se debe verificar su recorrido público antes de activarla.
 
 ~~~powershell
 .\.venv\Scripts\python -m pip install playwright

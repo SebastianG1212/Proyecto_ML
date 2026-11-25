@@ -250,14 +250,14 @@ def verify_master(master, base, spec, territory):
         raise ValueError("Un vector idéntico cruza particiones")
     if set(master["split"]) != set(SPLITS):
         raise ValueError("Faltan particiones")
-    old_ids=set(base["property_id"])
+    old_ids = set(base["property_id"])
     for row in master.itertuples():
         if pd.isna(row.latitude):
             if pd.notna(row.longitude) or row.geo_band != "norte":
                 raise ValueError("Ubicación incompleta o franja sin coordenadas")
             if row.property_id not in old_ids:
-                parish=territory.by_name.get(fold(row.parish))
-                if row.geo_basis!="parroquia" or parish is None or parish.bounds[1]<=territory.cut:
+                parish = territory.by_name.get(fold(row.parish))
+                if row.geo_basis != "parroquia" or parish is None or parish.bounds[1] <= territory.cut:
                     raise ValueError("Vivienda nueva sin pin ni respaldo de parroquia al norte")
             continue
         distance = (territory.cut - row.latitude) * METRES_PER_DEGREE

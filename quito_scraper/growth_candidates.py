@@ -70,6 +70,7 @@ def captured_candidates(db, c, indexed):
         key = identity(raw["source"], raw["canonical_url"])
         previous = all_by_identity.get(key)
         if previous is not None:
+
             def rank(r):
                 return r["scraped_at_utc"], r["internal_id"]
 

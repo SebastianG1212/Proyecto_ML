@@ -1,0 +1,131 @@
+file,column,unit,definition,origin,leaky,predictor_allowed
+viviendas_limpias,property_id,,Clave del grupo de anuncios que representa un inmueble,derivado_o_metadato,True,False
+viviendas_limpias,split,,Partición fijada por grupo de separación,derivado_o_metadato,True,False
+viviendas_limpias,matrix_row,,Metadato matrix_row,derivado_o_metadato,True,False
+viviendas_limpias,split_group,,Metadato split_group,derivado_o_metadato,True,False
+viviendas_limpias,property_type,,Categoría interpretada de la ficha,observado,False,True
+viviendas_limpias,sector,,Sector del anuncio o parroquia corroborada,observado,False,True
+viviendas_limpias,parish,,Parroquia urbana identificada por polígono o texto inequívoco,observado,False,False
+viviendas_limpias,geo_band,,Norte desde La Y o franja urbana de hasta 1.000 m al sur,derivado_o_metadato,False,True
+viviendas_limpias,geo_basis,,"Evidencia geográfica, como pin observado o parroquia",derivado_o_metadato,False,False
+viviendas_limpias,distance_south_m,m,Distancia meridional firmada desde La Y,derivado_o_metadato,False,False
+viviendas_limpias,total_m2,m²,Superficie total o genérica anunciada; puede incluir anexos,observado,False,True
+viviendas_limpias,construction_m2,m²,Superficie de construcción declarada explícitamente,observado,False,True
+viviendas_limpias,bedrooms,habitaciones,Dormitorios declarados,observado,False,True
+viviendas_limpias,full_bathrooms,baños,Baños completos con desglose publicado,observado,False,True
+viviendas_limpias,half_bathrooms,medios baños,Cantidad explícita de medios baños; no se suma al total publicado,observado,False,True
+viviendas_limpias,parking_spaces,plazas,Estacionamientos de la unidad,observado,False,True
+viviendas_limpias,age_years,años,Antigüedad declarada o diferencia con el año de referencia,derivado_o_metadato,False,True
+viviendas_limpias,latitude,grados,Latitud del pin publicado en WGS84,observado,False,True
+viviendas_limpias,longitude,grados,Longitud del pin publicado en WGS84,observado,False,True
+viviendas_limpias,land_m2,m²,Superficie de terreno explícitamente identificada,observado,False,False
+viviendas_limpias,usable_area_m2,m²,Superficie útil o habitable explícita,observado,False,False
+viviendas_limpias,terrace_area_m2,m²,Superficie explícita de terraza,observado,False,False
+viviendas_limpias,patio_area_m2,m²,Superficie explícita de patio,observado,False,False
+viviendas_limpias,storage_area_m2,m²,Superficie explícita de bodega,observado,False,False
+viviendas_limpias,parking_area_m2,m²,Superficie explícita de parqueo,observado,False,False
+viviendas_limpias,floors,pisos,"Número de plantas de la unidad, si está identificado",observado,False,False
+viviendas_limpias,construction_year,año,Año de construcción publicado,observado,False,False
+viviendas_limpias,property_condition,,Estado anunciado de construcción o estreno,observado,False,False
+viviendas_limpias,hoa_monthly_usd,USD/mes,Alícuota mensual indicada de forma separada,observado,False,False
+viviendas_limpias,gated,,Presencia explícita de conjunto privado,observado,False,False
+viviendas_limpias,security_24h,,Presencia explícita de seguridad 24 horas,observado,False,False
+viviendas_limpias,garden,,Presencia explícita de jardín,observado,False,False
+viviendas_limpias,patio,,Presencia explícita de patio,observado,False,False
+viviendas_limpias,terrace,,Presencia explícita de terraza,observado,False,False
+viviendas_limpias,balcony,,Presencia explícita de balcón,observado,False,False
+viviendas_limpias,storage,,Presencia explícita de bodega,observado,False,False
+viviendas_limpias,communal_area,,Presencia explícita de área comunal,observado,False,False
+viviendas_limpias,elevator,,Presencia explícita de ascensor,observado,False,False
+viviendas_limpias,pool,,Presencia explícita de piscina,observado,False,False
+viviendas_limpias,gym,,Presencia explícita de gimnasio,observado,False,False
+viviendas_limpias,green_areas,,Presencia explícita de áreas verdes,observado,False,False
+viviendas_limpias,furnished,,Presencia explícita de amoblado,observado,False,False
+viviendas_limpias,price_usd,USD,Importe total anunciado para venta de una unidad,derivado_o_metadato,True,False
+viviendas_limpias,price_date,,Metadato price_date,derivado_o_metadato,True,False
+viviendas_limpias,member_count,,Metadato member_count,derivado_o_metadato,True,False
+viviendas_limpias,sources,,Metadato sources,derivado_o_metadato,True,False
+viviendas_limpias,price_source,,Metadato price_source,derivado_o_metadato,True,False
+viviendas_limpias,canonical_url,,URL estable declarada por la ficha sin seguimiento,derivado_o_metadato,True,False
+viviendas_limpias,source,,Código del portal del anuncio representativo,derivado_o_metadato,True,False
+viviendas_limpias,capture_date,día UTC,Fecha de la observación seleccionada para el precio,derivado_o_metadato,True,False
+viviendas_limpias,capture_at,ISO 8601,Instante en SQLite cuando se conoce,derivado_o_metadato,True,False
+viviendas_limpias,snapshot_id,,Identificador de la captura seleccionada en SQLite,derivado_o_metadato,True,False
+viviendas_limpias,price_currency,,Moneda explícita o indicada por el símbolo y contexto ecuatoriano,derivado_o_metadato,True,False
+viviendas_limpias,price_changed,,El precio difiere del corte anterior o cambia entre observaciones integradas,derivado_o_metadato,True,False
+viviendas_limpias,unit_floor,pisos,Piso explícito de la unidad. Planta baja corresponde a cero,observado,False,False
+viviendas_limpias,unit_type,,"Suite, penthouse o dúplex cuando se identifica explícitamente",observado,False,False
+viviendas_limpias,view,,Vista de la unidad indicada expresamente en la ficha,observado,False,False
+viviendas_limpias,is_preventa,,Preventa identificada con importe y unidad individual,observado,False,False
+viviendas_limpias,construction_m2_source,,Detalle de origen de construction_m2: structured o text_parsed,metadato,False,False
+viviendas_limpias,total_m2_source,,Detalle de origen de total_m2: structured o text_parsed,metadato,False,False
+viviendas_limpias,land_m2_source,,Detalle de origen de land_m2: structured o text_parsed,metadato,False,False
+viviendas_limpias,bedrooms_source,,Detalle de origen de bedrooms: structured o text_parsed,metadato,False,False
+viviendas_limpias,full_bathrooms_source,,Detalle de origen de full_bathrooms: structured o text_parsed,metadato,False,False
+viviendas_limpias,half_bathrooms_source,,Detalle de origen de half_bathrooms: structured o text_parsed,metadato,False,False
+viviendas_limpias,parking_spaces_source,,Detalle de origen de parking_spaces: structured o text_parsed,metadato,False,False
+viviendas_limpias,age_years_source,,Detalle de origen de age_years: structured o text_parsed,metadato,False,False
+viviendas_limpias,construction_year_source,,Detalle de origen de construction_year: structured o text_parsed,metadato,False,False
+viviendas_limpias,floors_source,,Detalle de origen de floors: structured o text_parsed,metadato,False,False
+viviendas_limpias,unit_floor_source,,Detalle de origen de unit_floor: structured o text_parsed,metadato,False,False
+viviendas_limpias,property_condition_source,,Detalle de origen de property_condition: structured o text_parsed,metadato,False,False
+viviendas_limpias,hoa_monthly_usd_source,,Detalle de origen de hoa_monthly_usd: structured o text_parsed,metadato,False,False
+viviendas_limpias,unit_type_source,,Detalle de origen de unit_type: structured o text_parsed,metadato,False,False
+viviendas_limpias,view_source,,Detalle de origen de view: structured o text_parsed,metadato,False,False
+viviendas_limpias,is_preventa_source,,Detalle de origen de is_preventa: structured o text_parsed,metadato,False,False
+viviendas_limpias,gated_source,,Detalle de origen de gated: structured o text_parsed,metadato,False,False
+viviendas_limpias,security_24h_source,,Detalle de origen de security_24h: structured o text_parsed,metadato,False,False
+viviendas_limpias,garden_source,,Detalle de origen de garden: structured o text_parsed,metadato,False,False
+viviendas_limpias,patio_source,,Detalle de origen de patio: structured o text_parsed,metadato,False,False
+viviendas_limpias,terrace_source,,Detalle de origen de terrace: structured o text_parsed,metadato,False,False
+viviendas_limpias,balcony_source,,Detalle de origen de balcony: structured o text_parsed,metadato,False,False
+viviendas_limpias,storage_source,,Detalle de origen de storage: structured o text_parsed,metadato,False,False
+viviendas_limpias,communal_area_source,,Detalle de origen de communal_area: structured o text_parsed,metadato,False,False
+viviendas_limpias,elevator_source,,Detalle de origen de elevator: structured o text_parsed,metadato,False,False
+viviendas_limpias,pool_source,,Detalle de origen de pool: structured o text_parsed,metadato,False,False
+viviendas_limpias,gym_source,,Detalle de origen de gym: structured o text_parsed,metadato,False,False
+viviendas_limpias,green_areas_source,,Detalle de origen de green_areas: structured o text_parsed,metadato,False,False
+viviendas_limpias,furnished_source,,Detalle de origen de furnished: structured o text_parsed,metadato,False,False
+viviendas_limpias,quality_flags,JSON,Alertas de consistencia y valores atípicos para revisión,derivado_o_metadato,True,False
+train/validation/test,total_m2,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,total_m2__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,construction_m2,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,construction_m2__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,bedrooms,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,bedrooms__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,full_bathrooms,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,full_bathrooms__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,half_bathrooms,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,half_bathrooms__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,parking_spaces,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,parking_spaces__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,age_years,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,age_years__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,latitude,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,latitude__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,longitude,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,longitude__faltante,,Indicador de valor ausente en la observación,derivado,False,True
+train/validation/test,property_type__casa,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,property_type__departamento,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,property_type__otra,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__carcelen,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__cochapamba,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__comite_del_pueblo,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__cotocollao,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__el_bosque,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__el_condado,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__inaquito,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__jipijapa,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__kennedy,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__la_concepcion,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__monteserrin,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__norte_urbano_sector_sin_confirmar,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__ponceano,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__quito_tenis,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__real_audiencia,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__rumipamba,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__san_carlos,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__san_isidro_del_inca,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,sector__otra,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,en_franja_sur,,Categoría codificada o predictor preprocesado según preprocesamiento.json,derivado,False,True
+train/validation/test,price_usd,USD,Objetivo de regresión,observado,True,False

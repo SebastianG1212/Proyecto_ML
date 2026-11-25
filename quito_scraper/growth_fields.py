@@ -238,6 +238,6 @@ def property_from_snapshot(raw, c):
     )
     resolve_field_evidence(raw, data)
     if data.get("age_years") is not None and data["age_years"] > 150:
-        data.update(age_years=None,age_years_source=None)
+        data.update(age_years=None, age_years_source=None)
         data["quality_flags"].add("antiguedad_ambigua")
     return data, growth_validate(data, norm, c)

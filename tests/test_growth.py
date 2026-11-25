@@ -2,9 +2,9 @@ from collections import Counter
 
 import pandas as pd
 
+from quito_scraper.growth_candidates import location_reason
 from quito_scraper.growth_fields import explicit_baths, property_from_snapshot
 from quito_scraper.growth_links import assign_new_splits
-from quito_scraper.growth_candidates import location_reason
 from quito_scraper.training_import import Territory
 from quito_scraper.training_split import CATEGORIES, MODEL_NUMBERS, fit_preprocessor
 
@@ -50,7 +50,7 @@ def test_textual_fields_use_explicit_value_and_provenance(project):
 
 def features(price, group, split, sector="Kennedy", area=100):
     values = {k: None for k in MODEL_NUMBERS}
-    values.update(dict(zip(CATEGORIES, ("departamento", sector))))
+    values.update(dict(zip(CATEGORIES, ("departamento", sector), strict=True)))
     values.update(
         property_id=group, split_group=group, split=split, total_m2=area, geo_band="norte", price_usd=price
     )

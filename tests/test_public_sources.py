@@ -14,7 +14,6 @@ from quito_scraper.public_sources import (
     tupropiedad_detail,
 )
 
-
 FIX = Path(__file__).parent / "fixtures"
 
 

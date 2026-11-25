@@ -1,0 +1,144 @@
+{
+  "categories": {
+    "property_type": {
+      "casa": "property_type__casa",
+      "departamento": "property_type__departamento"
+    },
+    "sector": {
+      "Carcelén": "sector__carcelen",
+      "Cochapamba": "sector__cochapamba",
+      "Comité del Pueblo": "sector__comite_del_pueblo",
+      "Cotocollao": "sector__cotocollao",
+      "El Bosque": "sector__el_bosque",
+      "El Condado": "sector__el_condado",
+      "Iñaquito": "sector__inaquito",
+      "Jipijapa": "sector__jipijapa",
+      "Kennedy": "sector__kennedy",
+      "La Concepción": "sector__la_concepcion",
+      "Monteserrín": "sector__monteserrin",
+      "Norte urbano (sector sin confirmar)": "sector__norte_urbano_sector_sin_confirmar",
+      "Ponceano": "sector__ponceano",
+      "Quito Tenis": "sector__quito_tenis",
+      "Real Audiencia": "sector__real_audiencia",
+      "Rumipamba": "sector__rumipamba",
+      "San Carlos": "sector__san_carlos",
+      "San Isidro del Inca": "sector__san_isidro_del_inca"
+    }
+  },
+  "features": [
+    "total_m2",
+    "total_m2__faltante",
+    "construction_m2",
+    "construction_m2__faltante",
+    "bedrooms",
+    "bedrooms__faltante",
+    "full_bathrooms",
+    "full_bathrooms__faltante",
+    "half_bathrooms",
+    "half_bathrooms__faltante",
+    "parking_spaces",
+    "parking_spaces__faltante",
+    "age_years",
+    "age_years__faltante",
+    "latitude",
+    "latitude__faltante",
+    "longitude",
+    "longitude__faltante",
+    "property_type__casa",
+    "property_type__departamento",
+    "property_type__otra",
+    "sector__carcelen",
+    "sector__cochapamba",
+    "sector__comite_del_pueblo",
+    "sector__cotocollao",
+    "sector__el_bosque",
+    "sector__el_condado",
+    "sector__inaquito",
+    "sector__jipijapa",
+    "sector__kennedy",
+    "sector__la_concepcion",
+    "sector__monteserrin",
+    "sector__norte_urbano_sector_sin_confirmar",
+    "sector__ponceano",
+    "sector__quito_tenis",
+    "sector__real_audiencia",
+    "sector__rumipamba",
+    "sector__san_carlos",
+    "sector__san_isidro_del_inca",
+    "sector__otra",
+    "en_franja_sur"
+  ],
+  "numeric": {
+    "age_years": {
+      "by_type": {
+        "casa": 21.0,
+        "departamento": 17.0
+      },
+      "median": 19.0
+    },
+    "bedrooms": {
+      "by_type": {
+        "casa": 4.0,
+        "departamento": 3.0
+      },
+      "median": 3.0
+    },
+    "construction_m2": {
+      "by_type": {
+        "casa": 217.0,
+        "departamento": 120.0
+      },
+      "median": 150.0
+    },
+    "full_bathrooms": {
+      "by_type": {
+        "casa": 3.0,
+        "departamento": 2.0
+      },
+      "median": 2.0
+    },
+    "half_bathrooms": {
+      "by_type": {
+        "casa": 1.0,
+        "departamento": 1.0
+      },
+      "median": 1.0
+    },
+    "latitude": {
+      "by_type": {
+        "casa": -0.117462399999999,
+        "departamento": -0.145121594736053
+      },
+      "median": -0.136305214638332
+    },
+    "longitude": {
+      "by_type": {
+        "casa": -78.4798336262726,
+        "departamento": -78.48417259999997
+      },
+      "median": -78.4825026
+    },
+    "parking_spaces": {
+      "by_type": {
+        "casa": 2.0,
+        "departamento": 2.0
+      },
+      "median": 2.0
+    },
+    "total_m2": {
+      "by_type": {
+        "casa": 254.0,
+        "departamento": 144.0
+      },
+      "median": 180.0
+    }
+  },
+  "seed": 20261125,
+  "split_fractions": {
+    "test": 0.1,
+    "train": 0.8,
+    "validation": 0.1
+  },
+  "target": "price_usd",
+  "training_rows": 1139
+}

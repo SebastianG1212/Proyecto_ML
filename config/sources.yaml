@@ -78,6 +78,7 @@ tupropiedad:
   status: Catálogo y ficha pública con mapa
   seeds:
     - [sector, https://tupropiedad.ec/mas-propiedades/departamentos-de-venta-en-el-norte-de-quito/]
+    - [sector, https://tupropiedad.ec/mas-propiedades/casas-de-venta-en-el-norte-de-quito/]
 pichincha:
   name: Pichincha Inmobiliario
   base: https://bienesinmuebles.pichincha.com

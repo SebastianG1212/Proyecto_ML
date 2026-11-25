@@ -5,7 +5,6 @@ from pathlib import Path
 from quito_scraper.parsers import area_value, price
 from quito_scraper.public_sources import arrienda_detail, doomos_detail
 
-
 FIX = Path(__file__).parent / "fixtures"
 
 

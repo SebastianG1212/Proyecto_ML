@@ -79,9 +79,12 @@ def collect(c, source, pages, limit, mode, refresh=False, retry_errors=False):
             return probe(c, db, source)
         known.update(
             canonical(r["url"])
-            for r in rows(db,
-                          "SELECT s.url FROM listing_snapshots s JOIN search_runs r USING(run_id) "
-                          "WHERE r.source=? AND r.command IN ('pilot','growth','review')", (source,))
+            for r in rows(
+                db,
+                "SELECT s.url FROM listing_snapshots s JOIN search_runs r USING(run_id) "
+                "WHERE r.source=? AND r.command IN ('pilot','growth','review')",
+                (source,),
+            )
         )
         if mode == "review":
             visited = {

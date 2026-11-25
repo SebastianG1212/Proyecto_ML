@@ -4,6 +4,16 @@
 
 La observación objetivo es una unidad residencial ofrecida individualmente en USD en Quito urbano desde La Y hacia el norte. El inmueble puede tener varias publicaciones y cada publicación varias capturas. La unidad publicada, el grupo de anuncios y la observación final tienen claves distintas. El objeto de estudio es el **precio pedido** que se pudo observar en la ficha.
 
+## Corte ampliado del 25 de noviembre de 2026
+
+La franja autorizada se extiende a 1.000 m al sur del paralelo dentro de la máscara urbana. Las unidades de la franja requieren un pin observado con respaldo suficiente. Un rótulo comercial amplio sin coordenadas fiables y una parroquia discordante pasan a revisión. El CSV de recuperación registra las decisiones geográficas heredadas y el resultado del nuevo contraste.
+
+La adquisición conserva cada captura en SQLite. El veredicto de robots es informativo bajo el perfil `ignore` y sus sitemaps alimentan la cola en las fuentes configuradas. Se solicita una ficha por vez por dominio con intervalo mínimo de 2 segundos. Los desafíos y rechazos técnicos quedan registrados en la corrida.
+
+La ampliación parte del maestro publicado y relaciona las fichas por identidad, ubicación, superficies y distribución. Los anuncios de edificio sin discriminante suficiente quedan en reserva. El precio seleccionado usa evidencia más reciente cuando la identidad queda resuelta. Se marcan valores atípicos con mediana y MAD. Los atributos recuperados distinguen valores estructurados y texto explícito.
+
+Las particiones publicadas se preservan. Las altas heredan la partición cuando se enlazan con un grupo existente. Los grupos nuevos se asignan con un hash determinista. Un candidato conectado con distintas particiones históricas queda en reserva. Se mantiene el orden de los predictores y el preprocesamiento de referencia. [Informe del corte](../data/training/2026-11-25-ampliado/informe.md)
+
 ## Operacionalización de La Y
 
 Se emplea un paralelo este–oeste a la altura del centroide de la isleta central del intercambiador, en la confluencia de las avenidas América, de la Prensa y 10 de Agosto. La geometría de referencia es el polígono OSM 253227390, versión 1. Su centroide en WGS84 da **−0,167605873°** de latitud. La geometría se conserva en config/la_y.geojson. El nodo de una parada llamada «La Y» puede estar a otra latitud. La fuente municipal identifica la Plaza Benalcázar con el sector de La Y. [Geometría y atribución a colaboradores de OpenStreetMap](https://www.openstreetmap.org/way/253227390) · [Referencia municipal al intercambiador](https://pasajeros.quito.gob.ec/wp-content/uploads/2025/04/ACTA-PLAN-ESTRATEGICO-EPMTPQ-2021-2024.pdf)

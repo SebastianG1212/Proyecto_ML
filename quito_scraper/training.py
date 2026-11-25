@@ -27,7 +27,13 @@ from .training_import import (
     load_inputs,
 )
 from .training_links import consolidation, read_pairs
-from .training_split import MODEL_NUMBERS, SPLITS, assign_splits, fit_preprocessor, transform_features
+from .training_split import (
+    MODEL_NUMBERS,
+    SPLITS,
+    assign_splits,
+    fit_preprocessor,
+    transform_features,
+)
 
 VERSION = "2026-11-25"
 SOFT_REASONS = {"", "miembro_de_grupo_previo", "misma_url_en_csv", "mismo_id_en_csv"}
@@ -484,10 +490,25 @@ def write_report(stage, s, led, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Directorio de salida del corte integrado")
+    parser.add_argument(
+        "--historical", action="store_true", help="Reproduce el corte de referencia en otro directorio"
+    )
     args = parser.parse_args()
-    root = config()["root"]
+    c = config()
+    root = c["root"]
+    if not args.historical:
+        from .growth import db_snapshot, publish_growth
+
+        if db_snapshot(c).exists():
+            result = publish_growth(c, output=args.output)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
     folder = root / "data/imports" / VERSION
     output = (args.output or root / "data/training" / VERSION).resolve()
+    if output == (root / "data/training" / VERSION).resolve() and (output / "manifest.json").exists():
+        parser.error(
+            "Para reproducir el corte de referencia, indica --historical --output con otro directorio"
+        )
     if output.is_relative_to(folder) or (root / "data/final").resolve() in (output, *output.parents):
         raise ValueError("Usa un directorio separado de los insumos.")
     output.parent.mkdir(parents=True, exist_ok=True)

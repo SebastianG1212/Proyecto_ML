@@ -34,6 +34,8 @@ def parser():
         sub.add_parser(name)
     for name in ("discover", "crawl", "all"):
         sp = sub.add_parser(name)
+        if name == "all":
+            sp.add_argument("--online", action="store_true", help="Ejecutar descubrimiento y captura en red")
         g = sp.add_mutually_exclusive_group(required=name != "all")
         g.add_argument("--source", help="Código de la fuente")
         g.add_argument("--all", action="store_true", dest="all_sources")
@@ -122,11 +124,11 @@ def source_lock(c, source):
 def process(c, db, command):
     # SQLite backup incluye el WAL. Los rastreadores pueden seguir guardando fichas posteriores al corte.
     with source_lock(c, "processing"), TemporaryDirectory(prefix="quito-build-") as tmp:
-        redact_snapshots(db)
         path = Path(tmp) / "cut.sqlite3"
         derived = ["normalized"]
         with closing(connect({**c, "db": path})) as cut:
             db.backup(cut)
+            redact_snapshots(cut)
             normalize(cut, c)
             if command != "normalize":
                 validate(cut, c)
@@ -160,6 +162,15 @@ def main(argv=None):
         format="%(message)s",
     )
     cmd = args.command
+    if cmd == "all" and not args.online and not args.source and not args.all_sources:
+        from .growth import db_snapshot, publish_growth
+
+        if db_snapshot(c).exists():
+            print(json.dumps(publish_growth(c, report_dir=c["report_dir"]), ensure_ascii=False, indent=2))
+            return 0
+        with closing(connect(c, True)) as db:
+            print(json.dumps(process(c, db, cmd), ensure_ascii=False, indent=2))
+        return 0
     errors = []
     with closing(connect(c, True)) as db:
         if cmd == "doctor":
@@ -205,7 +216,10 @@ def main(argv=None):
                 except (ValueError, SourceStop, requests.RequestException) as exc:
                     errors.append(f"{name}: {exc}")
             if cmd == "all":
-                result.append(process(c, db, cmd))
+                from .growth import db_snapshot
+
+                if not db_snapshot(c).exists():
+                    result.append(process(c, db, cmd))
         else:
             result = process(c, db, cmd)
     print(json.dumps(result, ensure_ascii=False, indent=2))
