@@ -6,6 +6,10 @@ from bs4 import BeautifulSoup
 
 from .common import canonical, clean_text, fold, sectors_in
 from .geography import boundaries, northern_claim, pin, secondary_polygon
+from .public_sources import (
+    icasas_detail, icasas_page, pichincha_detail, pichincha_page,
+    plus_detail, plus_page, tupropiedad_detail, tupropiedad_page,
+)
 
 
 class StructureError(ValueError):
@@ -85,7 +89,7 @@ def geo_page(content, url, kind, geo):
         candidate = True
         if kind == "broad" and point:
             shapes, line = boundaries(geo["_folder"])
-            margin = geo["border_m"] / 110574
+            margin = geo.get("collection_margin_m",geo["border_m"]) / 110574
             spatial = point.y >= line - margin and any(g.distance(point) <= margin for g in shapes.values())
             candidate = (
                 secondary_polygon(geo["_folder"]).distance(point) <= margin
@@ -294,4 +298,8 @@ def ac_detail(content, url):
     }
 
 
-ADAPTERS = {"geo": (geo_page, geo_detail), "virtux": (virtux_page, virtux_detail), "ac": (ac_page, ac_detail)}
+ADAPTERS = {
+    "geo":(geo_page,geo_detail), "virtux":(virtux_page,virtux_detail), "ac":(ac_page,ac_detail),
+    "plusvalia":(plus_page,plus_detail), "tupropiedad":(tupropiedad_page,tupropiedad_detail),
+    "pichincha":(pichincha_page,pichincha_detail), "icasas":(icasas_page,icasas_detail),
+}

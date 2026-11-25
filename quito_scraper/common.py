@@ -86,6 +86,8 @@ def config(root=None):
         c[key].mkdir(parents=True, exist_ok=True)
     if cfg["renderer"] != "static" or cfg["concurrency"] < 1 or cfg["request_interval"] <= 0:
         raise ValueError("Revisa renderer, concurrencia e intervalo")
+    if cfg.get("robots_policy","enforce") not in {"enforce","ignore"}:
+        raise ValueError("robots_policy debe ser enforce o ignore")
     c["db"] = c["data_dir"] / "quito.sqlite3"
     c["sectors"]["_folder"] = str(root / "config")
     return c

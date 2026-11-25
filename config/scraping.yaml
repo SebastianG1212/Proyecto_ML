@@ -4,15 +4,18 @@ log_dir: logs
 user_agent: QuitoAcademicResearch/1.0
 timeout: 20
 retries: 2
-concurrency: 2
-request_interval: 1.2
+concurrency: 1
+request_interval: 2.9
+request_jitter: 0.30
+minimum_interval: 2.0
+robots_policy: ignore
 log_level: INFO
 development:
   max_pages: 3
   limit: 20
 full:
-  max_pages: null
-  limit: null
+  max_pages: 200
+  limit: 700
 # Archivos HTML públicos. Ningún adaptador necesita JavaScript.
 renderer: static
 reference_date: null

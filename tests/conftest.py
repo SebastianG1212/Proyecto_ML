@@ -14,7 +14,7 @@ FIX = Path(__file__).parent / "fixtures"
 def project(tmp_path):
     shutil.copytree(ROOT / "config", tmp_path / "config")
     c = config(tmp_path)
-    c["scraping"].update(request_interval=0.001, concurrency=1)
+    c["scraping"].update(request_interval=0.001, minimum_interval=0, concurrency=1)
     db = connect(c, True)
     yield c, db
     db.close()

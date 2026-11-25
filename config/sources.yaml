@@ -44,9 +44,49 @@ remax:
 plusvalia:
   name: Plusvalía
   base: https://www.plusvalia.com
-  enabled: false
-  status: Búsquedas con herramientas externas restringidas
+  enabled: true
+  status: Fichas públicas y catálogos HTML. CSV histórico de procedencia pendiente.
   terms: https://www.plusvalia.com/terminos.bum
+  seeds:
+    - [sector, https://www.plusvalia.com/venta/departamentos/pichincha/quito/ponceano]
+    - [sector, https://www.plusvalia.com/venta/departamentos/pichincha/quito/norte-de-quito]
+    - [sector, https://www.plusvalia.com/venta/casas/pichincha/quito/norte-de-quito]
+    - [sector, https://www.plusvalia.com/venta/casas/pichincha/quito/q-norte]
+  sitemap:
+    index: '^/sitemaps_https\.xml$'
+    children: '^/sitemap_list_https_\d+\.xml\.gz$'
+    catalogs: '/venta/(casas|departamentos)/pichincha/quito/(norte-de-quito|carcelen|ponceano|el-condado|cotocollao|kennedy|cochapamba|jipijapa|san-isidro-del-inca|monteserrin|quito-tenis|la-concepcion|rumipamba|comite-del-pueblo)(/[^/]+)?'
+    max_catalogs: 90
+    max_files: 2
+tupropiedad:
+  name: TuPropiedad.ec
+  base: https://tupropiedad.ec
+  enabled: true
+  status: Catálogo y ficha pública con mapa
+  seeds:
+    - [sector, https://tupropiedad.ec/mas-propiedades/departamentos-de-venta-en-el-norte-de-quito/]
+pichincha:
+  name: Pichincha Inmobiliario
+  base: https://bienesinmuebles.pichincha.com
+  enabled: true
+  status: Catálogo y fichas públicas con rótulos
+  seeds:
+    - [sector, https://bienesinmuebles.pichincha.com/propiedades/departamento/quito]
+    - [sector, https://bienesinmuebles.pichincha.com/propiedades/casa/quito]
+  sitemap:
+    index: '^/sitemap\.xml$'
+    children: '^/sitemap[^/]*\.xml$'
+    details: '/propiedades/(casa|departamento)/quito/[^/]+/?'
+    max_details: 75
+    max_files: 2
+icasas:
+  name: iCasas Ecuador
+  base: https://www.icasas.ec
+  enabled: true
+  status: Fichas públicas HTML con ubicación textual
+  terms: https://www.lifullconnect.com/aviso-legal-direct/
+  seeds:
+    - [sector, https://www.icasas.ec/venta/departamentos/quito/norte-quito]
 mercadolibre:
   name: Mercado Libre Inmuebles Ecuador
   base: https://inmuebles.mercadolibre.com.ec
