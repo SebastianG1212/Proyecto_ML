@@ -9,5 +9,11 @@ __pycache__/
 *.tmp
 data/history/
 data/**/history/
+data/training/.remediacion-*/
 docs/history/
 reports/history/
+
+.venv-modelo/
+resultados/modelo_2026-11-30/cache/
+resultados/modelo_2026-11-30/*.parquet
+resultados/modelo_2026-11-30/*.joblib

@@ -1,6 +1,7 @@
 types: [casa, departamento]
 price_range: [12000, 5000000]
 area_range: [10, 5000]
+growth_area_fields: [construction_m2, land_m2, total_m2, usable_area_m2]
 max_bedrooms: 18
 max_bathrooms: 18
 max_parking_spaces: 24

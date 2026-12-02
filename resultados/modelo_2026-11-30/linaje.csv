@@ -1,0 +1,198 @@
+﻿receta,rasgo,origen,n,pearson,spearman
+base,property_type,property_type,982,,
+base,sector_normalized,sector_normalized,977,,
+base,parish,parish,977,,
+base,construction_m2,construction_m2,710,0.7459213632013814,0.8256777089955087
+base,land_m2,land_m2,66,0.8556703373389236,0.7766526161375913
+base,total_m2,total_m2,945,0.714571008543871,0.7996636031979245
+base,bedrooms,bedrooms,976,0.2817760127920448,0.41068064212753314
+base,full_bathrooms,full_bathrooms,673,0.4142101096766458,0.6339508386081676
+base,half_bathrooms,half_bathrooms,569,0.21552362881577164,0.2920155943548613
+base,parking_spaces,parking_spaces,838,0.5090907156604867,0.7417735618231399
+base,age_years,age_years,587,-0.014292585310162186,-0.009052533409972908
+base,property_condition,property_condition,130,,
+base,hoa_monthly_usd,hoa_monthly_usd,435,0.10330069491457343,0.41929791781734005
+base,elevator,elevator,982,,
+base,gated,gated,982,,
+base,security_24h,security_24h,982,,
+base,terrace,terrace,982,,
+base,balcony,balcony,982,,
+base,patio,patio,982,,
+base,storage,storage,982,,
+base,pool,pool,982,,
+base,gym,gym,982,,
+base,latitude,latitude,680,-0.25786670737124734,-0.4136371741047416
+base,longitude,longitude,680,0.0077120341691151745,-0.04460047933711041
+base,dist_intercambiador_la_y_km,dist_intercambiador_la_y_km,680,-0.22598110569773172,-0.3613123070907558
+base,dist_bicentenario_km,dist_bicentenario_km,680,-0.023830667153874583,0.03145668861051096
+base,dist_borde_norte_carolina_km,dist_borde_norte_carolina_km,680,-0.2381614968715874,-0.382104632759563
+base,dist_metro_labrador_km,dist_metro_labrador_km,680,-0.17579017061376684,-0.28677817196715133
+base,dist_metro_inaquito_km,dist_metro_inaquito_km,680,-0.23870984200193798,-0.38252397868847693
+base,dist_metro_jipijapa_km,dist_metro_jipijapa_km,680,-0.21972325417900013,-0.3562259987767227
+base,dist_north_la_y_km,dist_north_la_y_km,680,-0.2578667073712475,-0.4136371741047416
+base,pin_disponible,latitude,982,0.09513196664684716,0.0839965573218423
+base,construction_m2_is_null,construction_m2,982,-0.0037500304747801983,0.031676808867399195
+base,land_m2_is_null,land_m2,982,-0.267468502143123,-0.25946140372944665
+base,total_m2_is_null,total_m2,982,0.008344621777407347,0.056296322005619286
+base,bedrooms_is_null,bedrooms,982,0.022732826985124903,0.01989199015565854
+base,full_bathrooms_is_null,full_bathrooms,982,0.03694053962655666,0.08968622906985034
+base,half_bathrooms_is_null,half_bathrooms,982,-0.08224841918493066,-0.20141950093869487
+base,parking_spaces_is_null,parking_spaces,982,0.009018986492688317,-0.024388062830647598
+base,age_years_is_null,age_years,982,0.01746495426696862,0.06876762976781706
+base,hoa_monthly_usd_is_null,hoa_monthly_usd,982,0.050926823055652645,0.09695608940464626
+ninguna,property_type,property_type,982,,
+ninguna,sector_normalized,sector_normalized,977,,
+ninguna,parish,parish,977,,
+ninguna,construction_m2,construction_m2,710,0.7459213632013814,0.8256777089955087
+ninguna,land_m2,land_m2,66,0.8556703373389236,0.7766526161375913
+ninguna,total_m2,total_m2,945,0.714571008543871,0.7996636031979245
+ninguna,bedrooms,bedrooms,976,0.2817760127920448,0.41068064212753314
+ninguna,full_bathrooms,full_bathrooms,673,0.4142101096766458,0.6339508386081676
+ninguna,half_bathrooms,half_bathrooms,569,0.21552362881577164,0.2920155943548613
+ninguna,parking_spaces,parking_spaces,838,0.5090907156604867,0.7417735618231399
+ninguna,age_years,age_years,587,-0.014292585310162186,-0.009052533409972908
+ninguna,property_condition,property_condition,130,,
+ninguna,hoa_monthly_usd,hoa_monthly_usd,435,0.10330069491457343,0.41929791781734005
+ninguna,elevator,elevator,982,,
+ninguna,gated,gated,982,,
+ninguna,security_24h,security_24h,982,,
+ninguna,terrace,terrace,982,,
+ninguna,balcony,balcony,982,,
+ninguna,patio,patio,982,,
+ninguna,storage,storage,982,,
+ninguna,pool,pool,982,,
+ninguna,gym,gym,982,,
+ninguna,latitude,latitude,680,-0.25786670737124734,-0.4136371741047416
+ninguna,longitude,longitude,680,0.0077120341691151745,-0.04460047933711041
+ninguna,pin_disponible,latitude,982,0.09513196664684716,0.0839965573218423
+ninguna,construction_m2_is_null,construction_m2,982,-0.0037500304747801983,0.031676808867399195
+ninguna,land_m2_is_null,land_m2,982,-0.267468502143123,-0.25946140372944665
+ninguna,total_m2_is_null,total_m2,982,0.008344621777407347,0.056296322005619286
+ninguna,bedrooms_is_null,bedrooms,982,0.022732826985124903,0.01989199015565854
+ninguna,full_bathrooms_is_null,full_bathrooms,982,0.03694053962655666,0.08968622906985034
+ninguna,half_bathrooms_is_null,half_bathrooms,982,-0.08224841918493066,-0.20141950093869487
+ninguna,parking_spaces_is_null,parking_spaces,982,0.009018986492688317,-0.024388062830647598
+ninguna,age_years_is_null,age_years,982,0.01746495426696862,0.06876762976781706
+ninguna,hoa_monthly_usd_is_null,hoa_monthly_usd,982,0.050926823055652645,0.09695608940464626
+ninguna,area_efectiva_m2,construction_m2 + total_m2 + property_type,710,0.7459213632013814,0.8256777089955087
+ninguna,area_efectiva_origen,construction_m2 + total_m2 + property_type,982,,
+ninguna,m2_dormitorio,construction_m2 + total_m2 + property_type + bedrooms,709,0.6792954613133579,0.7794077504765894
+ninguna,banos_totales,full_bathrooms + half_bathrooms,507,0.38305230411069713,0.6284982177892982
+ninguna,area_por_casa,construction_m2 + total_m2 + property_type,710,0.5939292835453625,0.4929491372000003
+casa,property_type,property_type,982,,
+casa,sector_normalized,sector_normalized,977,,
+casa,parish,parish,977,,
+casa,construction_m2,construction_m2,710,0.7459213632013814,0.8256777089955087
+casa,land_m2,land_m2,66,0.8556703373389236,0.7766526161375913
+casa,total_m2,total_m2,945,0.714571008543871,0.7996636031979245
+casa,bedrooms,bedrooms,976,0.2817760127920448,0.41068064212753314
+casa,full_bathrooms,full_bathrooms,673,0.4142101096766458,0.6339508386081676
+casa,half_bathrooms,half_bathrooms,569,0.21552362881577164,0.2920155943548613
+casa,parking_spaces,parking_spaces,838,0.5090907156604867,0.7417735618231399
+casa,age_years,age_years,587,-0.014292585310162186,-0.009052533409972908
+casa,property_condition,property_condition,130,,
+casa,hoa_monthly_usd,hoa_monthly_usd,435,0.10330069491457343,0.41929791781734005
+casa,elevator,elevator,982,,
+casa,gated,gated,982,,
+casa,security_24h,security_24h,982,,
+casa,terrace,terrace,982,,
+casa,balcony,balcony,982,,
+casa,patio,patio,982,,
+casa,storage,storage,982,,
+casa,pool,pool,982,,
+casa,gym,gym,982,,
+casa,latitude,latitude,680,-0.25786670737124734,-0.4136371741047416
+casa,longitude,longitude,680,0.0077120341691151745,-0.04460047933711041
+casa,pin_disponible,latitude,982,0.09513196664684716,0.0839965573218423
+casa,construction_m2_is_null,construction_m2,982,-0.0037500304747801983,0.031676808867399195
+casa,land_m2_is_null,land_m2,982,-0.267468502143123,-0.25946140372944665
+casa,total_m2_is_null,total_m2,982,0.008344621777407347,0.056296322005619286
+casa,bedrooms_is_null,bedrooms,982,0.022732826985124903,0.01989199015565854
+casa,full_bathrooms_is_null,full_bathrooms,982,0.03694053962655666,0.08968622906985034
+casa,half_bathrooms_is_null,half_bathrooms,982,-0.08224841918493066,-0.20141950093869487
+casa,parking_spaces_is_null,parking_spaces,982,0.009018986492688317,-0.024388062830647598
+casa,age_years_is_null,age_years,982,0.01746495426696862,0.06876762976781706
+casa,hoa_monthly_usd_is_null,hoa_monthly_usd,982,0.050926823055652645,0.09695608940464626
+casa,area_efectiva_m2,construction_m2 + total_m2 + property_type,782,0.6414249642835086,0.8234727544183661
+casa,area_efectiva_origen,construction_m2 + total_m2 + property_type,982,,
+casa,m2_dormitorio,construction_m2 + total_m2 + property_type + bedrooms,779,0.5478607817554376,0.7800037954087614
+casa,banos_totales,full_bathrooms + half_bathrooms,507,0.38305230411069713,0.6284982177892982
+casa,area_por_casa,construction_m2 + total_m2 + property_type,782,0.5487072193774067,0.5171947107957532
+departamento,property_type,property_type,982,,
+departamento,sector_normalized,sector_normalized,977,,
+departamento,parish,parish,977,,
+departamento,construction_m2,construction_m2,710,0.7459213632013814,0.8256777089955087
+departamento,land_m2,land_m2,66,0.8556703373389236,0.7766526161375913
+departamento,total_m2,total_m2,945,0.714571008543871,0.7996636031979245
+departamento,bedrooms,bedrooms,976,0.2817760127920448,0.41068064212753314
+departamento,full_bathrooms,full_bathrooms,673,0.4142101096766458,0.6339508386081676
+departamento,half_bathrooms,half_bathrooms,569,0.21552362881577164,0.2920155943548613
+departamento,parking_spaces,parking_spaces,838,0.5090907156604867,0.7417735618231399
+departamento,age_years,age_years,587,-0.014292585310162186,-0.009052533409972908
+departamento,property_condition,property_condition,130,,
+departamento,hoa_monthly_usd,hoa_monthly_usd,435,0.10330069491457343,0.41929791781734005
+departamento,elevator,elevator,982,,
+departamento,gated,gated,982,,
+departamento,security_24h,security_24h,982,,
+departamento,terrace,terrace,982,,
+departamento,balcony,balcony,982,,
+departamento,patio,patio,982,,
+departamento,storage,storage,982,,
+departamento,pool,pool,982,,
+departamento,gym,gym,982,,
+departamento,latitude,latitude,680,-0.25786670737124734,-0.4136371741047416
+departamento,longitude,longitude,680,0.0077120341691151745,-0.04460047933711041
+departamento,pin_disponible,latitude,982,0.09513196664684716,0.0839965573218423
+departamento,construction_m2_is_null,construction_m2,982,-0.0037500304747801983,0.031676808867399195
+departamento,land_m2_is_null,land_m2,982,-0.267468502143123,-0.25946140372944665
+departamento,total_m2_is_null,total_m2,982,0.008344621777407347,0.056296322005619286
+departamento,bedrooms_is_null,bedrooms,982,0.022732826985124903,0.01989199015565854
+departamento,full_bathrooms_is_null,full_bathrooms,982,0.03694053962655666,0.08968622906985034
+departamento,half_bathrooms_is_null,half_bathrooms,982,-0.08224841918493066,-0.20141950093869487
+departamento,parking_spaces_is_null,parking_spaces,982,0.009018986492688317,-0.024388062830647598
+departamento,age_years_is_null,age_years,982,0.01746495426696862,0.06876762976781706
+departamento,hoa_monthly_usd_is_null,hoa_monthly_usd,982,0.050926823055652645,0.09695608940464626
+departamento,area_efectiva_m2,construction_m2 + total_m2 + property_type,910,0.7442012970745382,0.8106682901774873
+departamento,area_efectiva_origen,construction_m2 + total_m2 + property_type,982,,
+departamento,m2_dormitorio,construction_m2 + total_m2 + property_type + bedrooms,906,0.6692802632595689,0.7663196724701454
+departamento,banos_totales,full_bathrooms + half_bathrooms,507,0.38305230411069713,0.6284982177892982
+departamento,area_por_casa,construction_m2 + total_m2 + property_type,910,0.5636648470730972,0.39261774464056987
+ambos,property_type,property_type,982,,
+ambos,sector_normalized,sector_normalized,977,,
+ambos,parish,parish,977,,
+ambos,construction_m2,construction_m2,710,0.7459213632013814,0.8256777089955087
+ambos,land_m2,land_m2,66,0.8556703373389236,0.7766526161375913
+ambos,total_m2,total_m2,945,0.714571008543871,0.7996636031979245
+ambos,bedrooms,bedrooms,976,0.2817760127920448,0.41068064212753314
+ambos,full_bathrooms,full_bathrooms,673,0.4142101096766458,0.6339508386081676
+ambos,half_bathrooms,half_bathrooms,569,0.21552362881577164,0.2920155943548613
+ambos,parking_spaces,parking_spaces,838,0.5090907156604867,0.7417735618231399
+ambos,age_years,age_years,587,-0.014292585310162186,-0.009052533409972908
+ambos,property_condition,property_condition,130,,
+ambos,hoa_monthly_usd,hoa_monthly_usd,435,0.10330069491457343,0.41929791781734005
+ambos,elevator,elevator,982,,
+ambos,gated,gated,982,,
+ambos,security_24h,security_24h,982,,
+ambos,terrace,terrace,982,,
+ambos,balcony,balcony,982,,
+ambos,patio,patio,982,,
+ambos,storage,storage,982,,
+ambos,pool,pool,982,,
+ambos,gym,gym,982,,
+ambos,latitude,latitude,680,-0.25786670737124734,-0.4136371741047416
+ambos,longitude,longitude,680,0.0077120341691151745,-0.04460047933711041
+ambos,pin_disponible,latitude,982,0.09513196664684716,0.0839965573218423
+ambos,construction_m2_is_null,construction_m2,982,-0.0037500304747801983,0.031676808867399195
+ambos,land_m2_is_null,land_m2,982,-0.267468502143123,-0.25946140372944665
+ambos,total_m2_is_null,total_m2,982,0.008344621777407347,0.056296322005619286
+ambos,bedrooms_is_null,bedrooms,982,0.022732826985124903,0.01989199015565854
+ambos,full_bathrooms_is_null,full_bathrooms,982,0.03694053962655666,0.08968622906985034
+ambos,half_bathrooms_is_null,half_bathrooms,982,-0.08224841918493066,-0.20141950093869487
+ambos,parking_spaces_is_null,parking_spaces,982,0.009018986492688317,-0.024388062830647598
+ambos,age_years_is_null,age_years,982,0.01746495426696862,0.06876762976781706
+ambos,hoa_monthly_usd_is_null,hoa_monthly_usd,982,0.050926823055652645,0.09695608940464626
+ambos,area_efectiva_m2,construction_m2 + total_m2 + property_type,982,0.6481114862024729,0.8086774262226369
+ambos,area_efectiva_origen,construction_m2 + total_m2 + property_type,982,,
+ambos,m2_dormitorio,construction_m2 + total_m2 + property_type + bedrooms,976,0.5525904997158692,0.7681905831436561
+ambos,banos_totales,full_bathrooms + half_bathrooms,507,0.38305230411069713,0.6284982177892982
+ambos,area_por_casa,construction_m2 + total_m2 + property_type,982,0.5275954059748464,0.4162842130091386

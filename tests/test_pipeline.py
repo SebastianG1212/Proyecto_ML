@@ -128,7 +128,7 @@ def test_network_retry_and_access_stop(monkeypatch, project):
         r.status_code = e
         r.url = url
         r._content = b"ok"
-        r.headers["Retry-After"] = "0"
+        r.headers["Retry-After"] = "1" if e == 429 else "0"
         return r
 
     monkeypatch.setattr(requests.Session, "get", mock)

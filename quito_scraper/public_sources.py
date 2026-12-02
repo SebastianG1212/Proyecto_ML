@@ -103,24 +103,28 @@ def coordinates_encoded(doc, name):
 
 def parsed_feature_map(label_values):
     data = {}
+    area_labels = {
+        "total_area_raw": {"tot", "superficie total", "area", "superficie", "area total"},
+        "construction_area_raw": {"cub", "superficie cubierta", "total construido", "superficie construida",
+                                  "area construida", "area de construccion"},
+        "land_area_raw": {"terreno", "area del terreno", "area de terreno", "superficie del terreno", "area de lote"},
+        "usable_area_raw": {"area util", "superficie util", "area habitable", "superficie habitable"},
+        "terrace_area_raw": {"area de terraza", "superficie de terraza"},
+        "patio_area_raw": {"area de patio", "superficie de patio"},
+    }
+    area_keys = {label: key for key, labels in area_labels.items() for label in labels}
     for label, value in label_values:
         key = fold(label).strip(" .:")
         unit = re.fullmatch(r"\s*(-?\d+(?:[.,]\d+)*)\s*(?:m\s*[²2]|años?)\s*", str(value), re.I)
         v = number(unit[1] if unit else value)
         if v is None:
             continue
-        if key in {"tot", "superficie total", "area", "superficie"}:
-            data["total_area_raw"] = f"{v:g} m²"
-        elif key in {
-            "cub",
-            "superficie cubierta",
-            "total construido",
-            "superficie construida",
-            "area construida",
-        }:
-            data["construction_area_raw"] = f"{v:g} m²"
-        elif key in {"terreno", "area del terreno", "superficie del terreno"}:
-            data["land_area_raw"] = f"{v:g} m²"
+        if key in area_keys:
+            raw_key = area_keys[key]
+            data[raw_key] = f"{v:g} m²"
+            # Una cantidad JSON numérica ya distingue milésimas de separadores de miles.
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                data.setdefault("structured_areas_m2", {})[raw_key] = v
         elif key in {"banos", "bano", "banos completos", "bano completo"}:
             data["bathrooms"] = v
         elif key in {"medio bano", "medio banos", "medios banos", "bano social", "banos sociales"}:
@@ -131,6 +135,10 @@ def parsed_feature_map(label_values):
             data["parking_spaces"] = v
         elif key in {"antiguedad", "anos"}:
             data["age_years_declared"] = v
+        elif key in {"piso de la unidad", "planta del departamento", "numero de piso", "piso"}:
+            data["unit_floor_declared"] = v
+        elif key in {"plantas de la casa", "pisos de la casa", "numero de plantas", "numero de pisos"}:
+            data["floors_declared"] = v
     return data
 
 
@@ -235,11 +243,10 @@ def tupropiedad_detail(content, url):
     title = clean_text(selected(doc, "#main h1"))
     if not table or not title:
         raise ValueError("Ficha TuPropiedad sin tabla o título")
-    labels = {"id", "precio", "tipo", "detalle de mercado", "ubicacion", "banos", "dormitorios", "area"}
     fields = {}
     for row in table.select("tr"):
         key = fold(selected(row, "th")).rstrip(":")
-        if key in labels:
+        if key:
             fields[key] = selected(row, "td")
     blocks = doc.select(".property-detail p")
     desc = clean_text("\n".join(text(p) for p in blocks))

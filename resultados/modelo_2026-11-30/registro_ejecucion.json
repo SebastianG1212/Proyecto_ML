@@ -1,0 +1,35 @@
+{
+  "controles_reproduccion": [
+    "Se comprobó por hash el sello oficial sin invocar predicciones.",
+    "El doble uso se rechazó en un fixture temporal. Se ensayó por separado la recuperación con vectores vinculados a la reserva y el bloqueo sin vectores.",
+    "Se añadieron comprobaciones de huellas y recuperación a la ruta de custodia para futuras ejecuciones; los artefactos y las predicciones oficiales conservan sus bytes originales."
+  ],
+  "entorno": {
+    "PyYAML": "6.0.2",
+    "ipykernel": "6.29.5",
+    "joblib": "1.5.1",
+    "matplotlib": "3.10.3",
+    "nbconvert": "7.16.6",
+    "nbformat": "5.10.4",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "python": "3.13.5",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "incidencias": [
+    "Corrección de nombre de índice en el agregado por tipo de F0, antes de G1 y de todo ajuste.",
+    "C21: diferencia bootstrap puntual calculada antes de anidar IC; recuperación desde ambos vectores congelados, ninguna nueva predicción.",
+    "R2 y R3: dos recetas cuadráticas coinciden y se volvieron a ajustar. La bitácora preserva los tiempos reales y distingue 26 recetas competitivas diferentes en 28 evaluaciones."
+  ],
+  "inicio_proceso": "2026-12-02T16:20:33.915601+00:00",
+  "plan_utc": "2026-12-02T16:02:10.828370+00:00",
+  "pruebas_repositorio": {
+    "aprobadas": 85,
+    "total": 85
+  },
+  "reproduccion": "solo agregados y vectores congelados",
+  "sello_utc": "2026-12-02T16:23:47.040609+00:00"
+}

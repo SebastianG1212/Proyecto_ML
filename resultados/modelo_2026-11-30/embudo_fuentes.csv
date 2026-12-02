@@ -1,0 +1,10 @@
+﻿source,urls_descubiertas,urls_detalle_solicitadas,fichas_leidas,retiradas_404_410,bloqueos,causa_pausa,errores_ficha,errores_http_o_red,errores_catalogo,errores_http_o_red_observados,urls_cola_no_leidas,identidades_inventario,descartes_por_regla,verificadas,netas_nuevas_verificadas,netas_nuevas_de_adquisicion,previo,actual
+ac,16,0,0,0,0,,0,0,0,0,0,16,16,0,0,0,1,0
+arriendayvende,235,159,159,0,0,,0,0,0,0,0,235,222,13,6,5,10,13
+doomos,184,105,105,0,0,,0,0,0,0,0,185,168,17,7,1,15,17
+geo,592,211,211,0,0,,0,0,0,0,0,2197,1854,343,44,12,463,343
+icasas,622,434,432,0,0,,2,0,0,0,0,633,582,51,25,25,32,51
+pichincha,32,1,1,0,0,,0,0,0,0,0,32,29,3,0,0,3,3
+plusvalia,322,1114,1013,101,0,,0,0,0,3,0,1624,930,694,25,18,1136,694
+tupropiedad,221,149,149,0,0,,0,0,0,0,0,222,178,44,27,27,24,44
+virtux,27,4,4,0,0,,0,0,0,0,0,36,33,3,0,0,5,3

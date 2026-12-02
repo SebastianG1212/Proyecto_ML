@@ -1,0 +1,18 @@
+# Puntos en WGS84. Coordenadas del Metro a partir de la tabla 1-1 del PMA de mayo de 2023.
+metro_fuente: https://documents1.worldbank.org/curated/en/099121823114527125/pdf/P1444890b67b720c40a08d022cc34756331.pdf
+parques_fuente: https://geoquito.quito.gob.ec/server/rest/services/Hosted/cobertura_verde_parque_a_2025/FeatureServer/0/query
+dist_bicentenario_km:
+  point: [-0.140181314147, -78.488160057763]
+  basis: Centroide del polígono municipal Bicentenario
+dist_borde_norte_carolina_km:
+  point: [-0.176521200141, -78.483761199777]
+  basis: Vértice de latitud máxima del polígono municipal La Carolina
+dist_metro_labrador_km:
+  point: [-0.155051798857, -78.486361185467]
+  utm_17s: [779794.42, 9982845.50]
+dist_metro_inaquito_km:
+  point: [-0.177047682678, -78.483289340773]
+  utm_17s: [780136.26, 9980411.89]
+dist_metro_jipijapa_km:
+  point: [-0.164942429642, -78.483659018508]
+  utm_17s: [780095.26, 9981751.19]

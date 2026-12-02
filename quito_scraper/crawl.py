@@ -131,9 +131,6 @@ class Client:
             )
             if challenge:
                 self.stop(f"Desafío de acceso en {url}", max(after, 3600))
-            if r.status_code == 429 and 0 < after <= 30 and attempt < min(self.cfg["retries"], 2):
-                time.sleep(max(2 ** (attempt + 1), after))
-                continue
             if r.status_code in (401, 403, 429) or (r.status_code == 503 and after):
                 self.stop(f"HTTP {r.status_code} en {url}", max(after, 3600))
             if r.is_redirect:

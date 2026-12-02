@@ -1,0 +1,15 @@
+{
+  "artefactos": {
+    "baseline.joblib": "d7bc90541736d82f7e932066b6436c129e7affcbe1064f955d660fe97f94f212",
+    "comparacion_pareada.csv": "fa8ae45dd7ff237829271b6d8d0aaccbde3ad520aa07fcbd618f92199566c8be",
+    "especificaciones.json": "58691b8e4962c28baff786dc80e216b15fc79d54eb967613189ff43d8721f45f",
+    "folds_train.parquet": "3a9fe50793f14ad5050f78f45124a429cde2c563e30d7a9886ad8c55bfff78c8",
+    "modelo_final.joblib": "26261b135ac33d9190414c5f1a1b91d8537ea72480ab5ce630bbaf72db54b59d",
+    "permutaciones.parquet": "7f9921b8ba2cd826df991b127e9cc6d6752c2d07d96d246665ba6d9ddbb0eebc",
+    "segmentacion.json": "6f82139345be0ce5f0a77e5b0f665c454d14105b598690d21d7fb64f4f550047"
+  },
+  "modelo": "ridge-fa1bf7e41110",
+  "n_ajuste": 982,
+  "plan": "b1c76a5c0e7cf94688a934a956b2000ce259221f66bb34afc615e9a672cbe3fe",
+  "utc": "2026-12-02T16:23:46.948369+00:00"
+}

@@ -1,0 +1,16 @@
+﻿source,kind,status,requests
+ac,audit,200,15
+ac,detail,200,48
+ac,page,200,9
+ac,robots,200,9
+geo,audit,200,174
+geo,detail,,8
+geo,detail,200,1956
+geo,page,,6
+geo,page,200,327
+geo,page,500,1
+geo,robots,200,8
+virtux,audit,200,51
+virtux,detail,200,52
+virtux,page,200,6
+virtux,robots,200,8

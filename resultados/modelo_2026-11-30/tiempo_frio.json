@@ -1,0 +1,22 @@
+{
+  "entorno": {
+    "PyYAML": "6.0.2",
+    "ipykernel": "6.29.5",
+    "joblib": "1.5.1",
+    "matplotlib": "3.10.3",
+    "nbconvert": "7.16.6",
+    "nbformat": "5.10.4",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "python": "3.13.5",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "inicio_nbconvert": "2026-12-02T16:20:33.915601+00:00",
+  "nota": "Medido desde la apertura del log del proceso hasta el sello. La primera ejecución se interrumpió en C21; no es un tiempo integral sin incidencias.",
+  "predicciones_selladas": "2026-12-02T16:23:47.040609+00:00",
+  "reparacion_descriptiva_segundos": 2.418099100003019,
+  "segundos_hasta_test": 193.125008
+}

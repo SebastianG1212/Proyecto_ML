@@ -1,0 +1,2516 @@
+{
+  "G1": true,
+  "T1": {
+    "V1": {
+      "accion": "Mantener asignación efectiva de 15,92 % (objetivo original 18 %, admisible 15–20 %).",
+      "denominador": 1168,
+      "esperado": "1168 × 50; 982/186; 370/612 y 69/117; seed 20261125; grupos unitarios",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V1",
+      "metodo": "SHA sobre bytes, cruce por identidad, crosstab y unicidad",
+      "observado": {
+        "auditor": "PASA",
+        "dtypes": {
+          "Int64": 7,
+          "boolean": 9,
+          "float64": 16,
+          "string": 4
+        },
+        "hashes": {
+          "auditoria/cobertura_por_fuente_tipo.csv": "724bcf24f8d23fcfbbda3a6f83438527897c51ef7bf229bec951aad7ea5ceedf",
+          "auditoria/corridas.csv": "0ce74a2d6adaeba0a12e02bf35d032b55b36de1ac4854e2aa8c5953e23bc12d2",
+          "auditoria/embudo_fuentes.csv": "4853a54054335536937e6f63e1dc0825a9931498b7e2e14f9d529241806fca31",
+          "auditoria/embudo_reglas.csv": "edc9af9afd68eb6b40a57fd575be4014dc8741cf55d37ce919dbccf39fd3ed45",
+          "auditoria/entradas_esperadas.csv": "e50160b25490644f4d01c2d2e99ed012796859906a2b65f3486348c305087dfb",
+          "auditoria/estratos_split.csv": "28dd25660966aa2f3c55cd047e473d151bc34e8b49cf3a4608c72edf95112fa0",
+          "auditoria/ledger_filas.csv": "0e9f5e225888874ac6e30b0b57772a9d3fc644a940823137bfaac5d1b7c4c54c",
+          "auditoria/pares_decisiones.csv": "541a1742c7cc3795724c2bea735bf0f8127c86c41e7e88afacf4e9353c47b436",
+          "auditoria/resumen_ejecutivo.json": "5afd8878a03f2099a9c8c59789b52fb7f90a908809ac032bcb85d3b45ebc0aa8",
+          "auditoria/validacion.json": "c24c6d70d35bdde97a5c3c29ce685acf57cba8f41dcf0c51192a3df069e55ab7",
+          "colab_handoff.json": "d8571f7ae66472790e70e6fedb9148a7569a0a4a9ab210c36bb3df5ab2b3edc7",
+          "data_dictionary.csv": "9059bc7af22f85c7b8571d6093438fd7eefa89030d8c8ee36f374c8446b80fa2",
+          "feature_schema.yaml": "e920f82f7f07274ad88951f8a70fba97601ffc7c86b5cd02aa92486728364a51",
+          "informe.md": "985286986b3d7cb7794800f3836de06e23ec1db4eee6ba460e4440227dbe4249",
+          "split_map.csv": "537118a9d5f8ba2bd7f74af5977f007c1f034283bc951b95c5afe9e4d4466405",
+          "viviendas_limpias.csv": "7b8b197d784c5a38d408628c24d7c7b3eb0b6efdb6b73e7880a009d8ba70d87e"
+        },
+        "mapa": true,
+        "orden_mapa": true,
+        "seed": 20261125,
+        "shape": [
+          1168,
+          50
+        ],
+        "tipos": {
+          "test": {
+            "casa": 69,
+            "departamento": 117
+          },
+          "train": {
+            "casa": 370,
+            "departamento": 612
+          }
+        }
+      }
+    },
+    "V10": {
+      "accion": "G2 comprueba la huella antes del smoke.",
+      "denominador": 1,
+      "esperado": "V10.a/b literal anterior a CV",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V10",
+      "metodo": "registro previo a ajuste",
+      "observado": {
+        "regla": "1. En cada ronda compara como máximo tres familias declaradas. Usa el menor RMSE medio de validación en USD. Calcula el error estándar del mejor con el método especificado de antemano (por defecto, varianza corregida de §5.3). Entre configuraciones a un error estándar del mínimo, aplica el orden de simplicidad predeclarado y después el menor RMSE. Usa por defecto lineal, bosque y boosting, y la versión conjunta más sencilla dentro de cada familia. Reporta además MAE, MAPE, MdAPE y MPE.\n2. Mide el avance entre rondas sobre las **mismas viviendas y folds de train**, por MAPE y MdAPE de R25.a/c. Una ronda solo sustituye a la referencia aceptada si mejora al menos una de esas dos métricas en **≥0,5 puntos porcentuales**, el RMSE no sube más de **5 % relativo** y `abs(MPE_nuevo) ≤ abs(MPE_referencia)`. Compara con la última referencia aceptada. Registra también las rondas rechazadas.\n3. Usa RMSE como scorer de refit por defecto. Si planteas tuning por MAPE en alguna ronda, fija ahora la ronda, el candidato y la forma de resolver el refit. Mantén la selección intrarronda y las salvaguardas anteriores. Elige al final el representante de la última ronda aceptada según esta regla y congélalo antes de F3.\n4. **V10.b.** Una variante por tipo, mezcla o stacking usa únicamente las familias declaradas, se contabiliza como variante en la bitácora y recibe su presupuesto. La mediana de R8 es el control de referencia. El contraste R12 entre las dos familias obligatorias se mantiene con independencia del ganador. Una alternativa exploratoria con fuente nunca es elegible.",
+        "sha256": "83499dade91e9259d04bf89e30be10078a37cd9f6d34b53f46b3f9017d5db0bf",
+        "sin_cv": true
+      }
+    },
+    "V11": {
+      "accion": "C08/C10/C16 verificar finitud, ancho y nombres por fold.",
+      "denominador": 36,
+      "esperado": "imputación, varianza y filtro dentro de cada fold",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V11",
+      "metodo": "tipos del contrato",
+      "observado": {
+        "booleanas": 9,
+        "categoricas": 4,
+        "numericas": 23
+      }
+    },
+    "V12": {
+      "accion": "Revalidar digest y matriz en C04.",
+      "denominador": 4,
+      "esperado": "G1 y G2 separados",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V12",
+      "metodo": "evaluación al terminar T1",
+      "observado": {
+        "bloqueantes": [
+          "V1",
+          "V5",
+          "V10",
+          "V15"
+        ]
+      }
+    },
+    "V13": {
+      "accion": "Evitar imputación modal; varianza por fold.",
+      "denominador": 1168,
+      "esperado": "9 triestados; 7 sin negación",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V13",
+      "metodo": "conteo de literales y NA",
+      "observado": {
+        "balcony": {
+          "NA": 1101,
+          "no": 0,
+          "si": 67
+        },
+        "elevator": {
+          "NA": 1015,
+          "no": 63,
+          "si": 90
+        },
+        "gated": {
+          "NA": 1167,
+          "no": 0,
+          "si": 1
+        },
+        "gym": {
+          "NA": 1147,
+          "no": 0,
+          "si": 21
+        },
+        "patio": {
+          "NA": 1107,
+          "no": 0,
+          "si": 61
+        },
+        "pool": {
+          "NA": 1151,
+          "no": 0,
+          "si": 17
+        },
+        "security_24h": {
+          "NA": 1125,
+          "no": 0,
+          "si": 43
+        },
+        "storage": {
+          "NA": 1103,
+          "no": 1,
+          "si": 64
+        },
+        "terrace": {
+          "NA": 1098,
+          "no": 0,
+          "si": 70
+        }
+      }
+    },
+    "V14": {
+      "accion": "Bloque espacial reducido y única bandera de pin.",
+      "denominador": 680,
+      "esperado": "9 columnas con igual máscara, 351 sin pin",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V14",
+      "metodo": "VIF por OLS con constante, infinito si tolerancia <1e-12",
+      "observado": {
+        "VIF": {
+          "dist_bicentenario_km": 25.17181342106573,
+          "dist_borde_norte_carolina_km": 1787894.133693992,
+          "dist_intercambiador_la_y_km": 12787.251946741608,
+          "dist_metro_inaquito_km": 1643638.7238918743,
+          "dist_metro_jipijapa_km": 5623.479661148311,
+          "dist_metro_labrador_km": 575.9878075699669,
+          "dist_north_la_y_km": "infinito",
+          "latitude": "infinito",
+          "longitude": 7.442147425610997
+        },
+        "mascara_igual": true,
+        "nulos": 351,
+        "pearson": {
+          "dist_bicentenario_km": {
+            "dist_bicentenario_km": 1.0,
+            "dist_borde_norte_carolina_km": 0.7032565828511407,
+            "dist_intercambiador_la_y_km": 0.7427656154638149,
+            "dist_metro_inaquito_km": 0.7003640894351,
+            "dist_metro_jipijapa_km": 0.7501481329337074,
+            "dist_metro_labrador_km": 0.8538597869304169,
+            "dist_north_la_y_km": 0.6432973116076726,
+            "latitude": 0.6432973116076722,
+            "longitude": 0.3417439107051953
+          },
+          "dist_borde_norte_carolina_km": {
+            "dist_bicentenario_km": 0.7032565828511407,
+            "dist_borde_norte_carolina_km": 1.0,
+            "dist_intercambiador_la_y_km": 0.9941754156128771,
+            "dist_metro_inaquito_km": 0.9999521126876003,
+            "dist_metro_jipijapa_km": 0.9966946980467671,
+            "dist_metro_labrador_km": 0.9651175500973717,
+            "dist_north_la_y_km": 0.9908238192274896,
+            "latitude": 0.9908238192274913,
+            "longitude": 0.10207909909551717
+          },
+          "dist_intercambiador_la_y_km": {
+            "dist_bicentenario_km": 0.7427656154638149,
+            "dist_borde_norte_carolina_km": 0.9941754156128771,
+            "dist_intercambiador_la_y_km": 1.0,
+            "dist_metro_inaquito_km": 0.9931082231036364,
+            "dist_metro_jipijapa_km": 0.9962142071693358,
+            "dist_metro_labrador_km": 0.9791274796516866,
+            "dist_north_la_y_km": 0.9743460260857151,
+            "latitude": 0.9743460260857161,
+            "longitude": 0.18632259594566347
+          },
+          "dist_metro_inaquito_km": {
+            "dist_bicentenario_km": 0.7003640894351,
+            "dist_borde_norte_carolina_km": 0.9999521126876003,
+            "dist_intercambiador_la_y_km": 0.9931082231036364,
+            "dist_metro_inaquito_km": 1.0,
+            "dist_metro_jipijapa_km": 0.9963255622973783,
+            "dist_metro_labrador_km": 0.9637072154528479,
+            "dist_north_la_y_km": 0.9916176400256173,
+            "latitude": 0.9916176400256178,
+            "longitude": 0.09363125764769348
+          },
+          "dist_metro_jipijapa_km": {
+            "dist_bicentenario_km": 0.7501481329337074,
+            "dist_borde_norte_carolina_km": 0.9966946980467671,
+            "dist_intercambiador_la_y_km": 0.9962142071693358,
+            "dist_metro_inaquito_km": 0.9963255622973783,
+            "dist_metro_jipijapa_km": 1.0,
+            "dist_metro_labrador_km": 0.9816215944225444,
+            "dist_north_la_y_km": 0.979445274314101,
+            "latitude": 0.9794452743141011,
+            "longitude": 0.12126348072043486
+          },
+          "dist_metro_labrador_km": {
+            "dist_bicentenario_km": 0.8538597869304169,
+            "dist_borde_norte_carolina_km": 0.9651175500973717,
+            "dist_intercambiador_la_y_km": 0.9791274796516866,
+            "dist_metro_inaquito_km": 0.9637072154528479,
+            "dist_metro_jipijapa_km": 0.9816215944225444,
+            "dist_metro_labrador_km": 1.0,
+            "dist_north_la_y_km": 0.9338905655491794,
+            "latitude": 0.9338905655491796,
+            "longitude": 0.21251829314547968
+          },
+          "dist_north_la_y_km": {
+            "dist_bicentenario_km": 0.6432973116076726,
+            "dist_borde_norte_carolina_km": 0.9908238192274896,
+            "dist_intercambiador_la_y_km": 0.9743460260857151,
+            "dist_metro_inaquito_km": 0.9916176400256173,
+            "dist_metro_jipijapa_km": 0.979445274314101,
+            "dist_metro_labrador_km": 0.9338905655491794,
+            "dist_north_la_y_km": 1.0,
+            "latitude": 1.0000000000000007,
+            "longitude": 0.04877113210330878
+          },
+          "latitude": {
+            "dist_bicentenario_km": 0.6432973116076722,
+            "dist_borde_norte_carolina_km": 0.9908238192274913,
+            "dist_intercambiador_la_y_km": 0.9743460260857161,
+            "dist_metro_inaquito_km": 0.9916176400256178,
+            "dist_metro_jipijapa_km": 0.9794452743141011,
+            "dist_metro_labrador_km": 0.9338905655491796,
+            "dist_north_la_y_km": 1.0000000000000007,
+            "latitude": 1.0,
+            "longitude": 0.048771132103318036
+          },
+          "longitude": {
+            "dist_bicentenario_km": 0.3417439107051953,
+            "dist_borde_norte_carolina_km": 0.10207909909551717,
+            "dist_intercambiador_la_y_km": 0.18632259594566347,
+            "dist_metro_inaquito_km": 0.09363125764769348,
+            "dist_metro_jipijapa_km": 0.12126348072043486,
+            "dist_metro_labrador_km": 0.21251829314547968,
+            "dist_north_la_y_km": 0.04877113210330878,
+            "latitude": 0.048771132103318036,
+            "longitude": 1.0
+          }
+        },
+        "spearman": {
+          "dist_bicentenario_km": {
+            "dist_bicentenario_km": 1.0,
+            "dist_borde_norte_carolina_km": 0.5165359112344847,
+            "dist_intercambiador_la_y_km": 0.5892059675891804,
+            "dist_metro_inaquito_km": 0.5106508100262386,
+            "dist_metro_jipijapa_km": 0.5715105916174451,
+            "dist_metro_labrador_km": 0.7274095006115422,
+            "dist_north_la_y_km": 0.43437402174573664,
+            "latitude": 0.43437402174573664,
+            "longitude": 0.34673472859523624
+          },
+          "dist_borde_norte_carolina_km": {
+            "dist_bicentenario_km": 0.5165359112344847,
+            "dist_borde_norte_carolina_km": 1.0,
+            "dist_intercambiador_la_y_km": 0.9908027094096893,
+            "dist_metro_inaquito_km": 0.9998909268878884,
+            "dist_metro_jipijapa_km": 0.9942019511950871,
+            "dist_metro_labrador_km": 0.9363466415251489,
+            "dist_north_la_y_km": 0.9832018626390524,
+            "latitude": 0.9832018626390524,
+            "longitude": 0.12278949719030827
+          },
+          "dist_intercambiador_la_y_km": {
+            "dist_bicentenario_km": 0.5892059675891804,
+            "dist_borde_norte_carolina_km": 0.9908027094096893,
+            "dist_intercambiador_la_y_km": 1.0,
+            "dist_metro_inaquito_km": 0.9890647144742233,
+            "dist_metro_jipijapa_km": 0.9956929859806322,
+            "dist_metro_labrador_km": 0.9694415914629567,
+            "dist_north_la_y_km": 0.9580238913245563,
+            "latitude": 0.9580238913245563,
+            "longitude": 0.20980957715754056
+          },
+          "dist_metro_inaquito_km": {
+            "dist_bicentenario_km": 0.5106508100262386,
+            "dist_borde_norte_carolina_km": 0.9998909268878884,
+            "dist_intercambiador_la_y_km": 0.9890647144742233,
+            "dist_metro_inaquito_km": 1.0,
+            "dist_metro_jipijapa_km": 0.9933270764497946,
+            "dist_metro_labrador_km": 0.9328817955830961,
+            "dist_north_la_y_km": 0.9845200138955638,
+            "latitude": 0.9845200138955638,
+            "longitude": 0.11352831965292005
+          },
+          "dist_metro_jipijapa_km": {
+            "dist_bicentenario_km": 0.5715105916174451,
+            "dist_borde_norte_carolina_km": 0.9942019511950871,
+            "dist_intercambiador_la_y_km": 0.9956929859806322,
+            "dist_metro_inaquito_km": 0.9933270764497946,
+            "dist_metro_jipijapa_km": 1.0,
+            "dist_metro_labrador_km": 0.9642542833904167,
+            "dist_north_la_y_km": 0.9604280986157582,
+            "latitude": 0.9604280986157582,
+            "longitude": 0.1512663577470296
+          },
+          "dist_metro_labrador_km": {
+            "dist_bicentenario_km": 0.7274095006115422,
+            "dist_borde_norte_carolina_km": 0.9363466415251489,
+            "dist_intercambiador_la_y_km": 0.9694415914629567,
+            "dist_metro_inaquito_km": 0.9328817955830961,
+            "dist_metro_jipijapa_km": 0.9642542833904167,
+            "dist_metro_labrador_km": 1.0,
+            "dist_north_la_y_km": 0.8728919249734975,
+            "latitude": 0.8728919249734975,
+            "longitude": 0.26426885186903637
+          },
+          "dist_north_la_y_km": {
+            "dist_bicentenario_km": 0.43437402174573664,
+            "dist_borde_norte_carolina_km": 0.9832018626390524,
+            "dist_intercambiador_la_y_km": 0.9580238913245563,
+            "dist_metro_inaquito_km": 0.9845200138955638,
+            "dist_metro_jipijapa_km": 0.9604280986157582,
+            "dist_metro_labrador_km": 0.8728919249734975,
+            "dist_north_la_y_km": 1.0,
+            "latitude": 1.0,
+            "longitude": 0.057234667527547925
+          },
+          "latitude": {
+            "dist_bicentenario_km": 0.43437402174573664,
+            "dist_borde_norte_carolina_km": 0.9832018626390524,
+            "dist_intercambiador_la_y_km": 0.9580238913245563,
+            "dist_metro_inaquito_km": 0.9845200138955638,
+            "dist_metro_jipijapa_km": 0.9604280986157582,
+            "dist_metro_labrador_km": 0.8728919249734975,
+            "dist_north_la_y_km": 1.0,
+            "latitude": 1.0,
+            "longitude": 0.057234667527547925
+          },
+          "longitude": {
+            "dist_bicentenario_km": 0.34673472859523624,
+            "dist_borde_norte_carolina_km": 0.12278949719030827,
+            "dist_intercambiador_la_y_km": 0.20980957715754056,
+            "dist_metro_inaquito_km": 0.11352831965292005,
+            "dist_metro_jipijapa_km": 0.1512663577470296,
+            "dist_metro_labrador_km": 0.26426885186903637,
+            "dist_north_la_y_km": 0.057234667527547925,
+            "latitude": 0.057234667527547925,
+            "longitude": 1.0
+          }
+        }
+      }
+    },
+    "V15": {
+      "accion": "Auditar cada derivada antes y después de la transformación.",
+      "denominador": 1168,
+      "esperado": "lista idéntica en 3 contratos, geo_basis/geo_band excluidas",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V15",
+      "metodo": "parseo explícito de permiso y cruce territorial",
+      "observado": {
+        "autorizadas": [
+          "property_type",
+          "sector_normalized",
+          "parish",
+          "construction_m2",
+          "land_m2",
+          "total_m2",
+          "usable_area_m2",
+          "terrace_area_m2",
+          "patio_area_m2",
+          "bedrooms",
+          "full_bathrooms",
+          "half_bathrooms",
+          "parking_spaces",
+          "age_years",
+          "property_condition",
+          "unit_floor",
+          "floors",
+          "hoa_monthly_usd",
+          "elevator",
+          "gated",
+          "security_24h",
+          "terrace",
+          "balcony",
+          "patio",
+          "storage",
+          "pool",
+          "gym",
+          "latitude",
+          "longitude",
+          "dist_intercambiador_la_y_km",
+          "dist_bicentenario_km",
+          "dist_borde_norte_carolina_km",
+          "dist_metro_labrador_km",
+          "dist_metro_inaquito_km",
+          "dist_metro_jipijapa_km",
+          "dist_north_la_y_km"
+        ],
+        "geografia": [
+          {
+            "geo_band": "norte",
+            "geo_basis": "direccion_y_parroquia_norte",
+            "n": 1,
+            "pin": false,
+            "source": "doomos"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "direccion_y_parroquia_norte",
+            "n": 4,
+            "pin": false,
+            "source": "geo"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "direccion_y_parroquia_norte",
+            "n": 33,
+            "pin": false,
+            "source": "plusvalia"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "direccion_y_parroquia_norte",
+            "n": 1,
+            "pin": false,
+            "source": "tupropiedad"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "dos_parroquias_integramente_al_norte",
+            "n": 1,
+            "pin": false,
+            "source": "arriendayvende"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "dos_parroquias_integramente_al_norte",
+            "n": 4,
+            "pin": false,
+            "source": "plusvalia"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_integramente_al_norte",
+            "n": 51,
+            "pin": false,
+            "source": "icasas"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_integramente_al_norte",
+            "n": 3,
+            "pin": false,
+            "source": "pichincha"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_pin_compartido",
+            "n": 4,
+            "pin": false,
+            "source": "doomos"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_pin_compartido",
+            "n": 46,
+            "pin": false,
+            "source": "geo"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_pin_compartido",
+            "n": 200,
+            "pin": false,
+            "source": "plusvalia"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "parroquia_pin_compartido",
+            "n": 3,
+            "pin": false,
+            "source": "tupropiedad"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 12,
+            "pin": true,
+            "source": "arriendayvende"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 12,
+            "pin": true,
+            "source": "doomos"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 293,
+            "pin": true,
+            "source": "geo"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 457,
+            "pin": true,
+            "source": "plusvalia"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 40,
+            "pin": true,
+            "source": "tupropiedad"
+          },
+          {
+            "geo_band": "norte",
+            "geo_basis": "pin_urbano",
+            "n": 3,
+            "pin": true,
+            "source": "virtux"
+          }
+        ]
+      }
+    },
+    "V16": {
+      "accion": "Interpretar como dispersión con cobertura limitada.",
+      "denominador": 982,
+      "esperado": "11 grupos / 64 viviendas; 25,13 % y 21,32 %",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V16",
+      "metodo": "bandas izquierdas 10 m²; mediana leave-one-out; MAD sin escalar",
+      "observado": {
+        "MAD_mediana": 0.16129032258064516,
+        "MAPE": 25.12671969740893,
+        "MdAPE": 21.31691919191919,
+        "cobertura": 6.517311608961304,
+        "grupos": [
+          {
+            "MAD_rel": 0.055793991416309016,
+            "MAPE": 11.629264372314196,
+            "banda": 80.0,
+            "dormitorios": 3,
+            "n": 5,
+            "parroquia": "Carcelén",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.19751592870392773,
+            "MAPE": 22.628496579933035,
+            "banda": 90.0,
+            "dormitorios": 3,
+            "n": 8,
+            "parroquia": "Carcelén",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.16129032258064516,
+            "MAPE": 18.645573060712785,
+            "banda": 120.0,
+            "dormitorios": 3,
+            "n": 5,
+            "parroquia": "Carcelén",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.029411764705882353,
+            "MAPE": 10.427901169589148,
+            "banda": 90.0,
+            "dormitorios": 3,
+            "n": 5,
+            "parroquia": "Cotocollao",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.1498371335504886,
+            "MAPE": 31.26119743269349,
+            "banda": 130.0,
+            "dormitorios": 3,
+            "n": 6,
+            "parroquia": "Jipijapa",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.21348314606741572,
+            "MAPE": 35.153865255580214,
+            "banda": 90.0,
+            "dormitorios": 3,
+            "n": 5,
+            "parroquia": "Kennedy",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.14204003813155386,
+            "MAPE": 23.9944051596566,
+            "banda": 90.0,
+            "dormitorios": 2,
+            "n": 5,
+            "parroquia": "Ponceano",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.23529411764705882,
+            "MAPE": 30.51633257704209,
+            "banda": 80.0,
+            "dormitorios": 3,
+            "n": 7,
+            "parroquia": "Ponceano",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.1934782608695652,
+            "MAPE": 36.04375982372041,
+            "banda": 100.0,
+            "dormitorios": 3,
+            "n": 5,
+            "parroquia": "Ponceano",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.19811320754716982,
+            "MAPE": 31.68088895052305,
+            "banda": 110.0,
+            "dormitorios": 3,
+            "n": 6,
+            "parroquia": "Ponceano",
+            "tipo": "departamento"
+          },
+          {
+            "MAD_rel": 0.1,
+            "MAPE": 22.33448534974952,
+            "banda": 120.0,
+            "dormitorios": 3,
+            "n": 7,
+            "parroquia": "Ponceano",
+            "tipo": "departamento"
+          }
+        ],
+        "n": 64
+      }
+    },
+    "V17": {
+      "accion": "Ablación de indicadores incluso tras parada, C12.",
+      "denominador": 1168,
+      "esperado": "construcción Geo 70,85 %, Plusvalía 1,44 %; baños iCasas 72,55 %",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V17",
+      "metodo": "porcentajes dentro del portal",
+      "observado": [
+        {
+          "construction_m2": 0.0,
+          "full_bathrooms": 76.923076923077,
+          "latitude": 7.692307692308,
+          "source": "arriendayvende"
+        },
+        {
+          "construction_m2": 88.235294117647,
+          "full_bathrooms": 88.235294117647,
+          "latitude": 29.411764705882,
+          "source": "doomos"
+        },
+        {
+          "construction_m2": 70.845481049563,
+          "full_bathrooms": 83.965014577259,
+          "latitude": 14.577259475219,
+          "source": "geo"
+        },
+        {
+          "construction_m2": 82.352941176471,
+          "full_bathrooms": 72.549019607843,
+          "latitude": 100.0,
+          "source": "icasas"
+        },
+        {
+          "construction_m2": 0.0,
+          "full_bathrooms": 100.0,
+          "latitude": 100.0,
+          "source": "pichincha"
+        },
+        {
+          "construction_m2": 1.440922190202,
+          "full_bathrooms": 0.0,
+          "latitude": 34.149855907781,
+          "source": "plusvalia"
+        },
+        {
+          "construction_m2": 79.545454545455,
+          "full_bathrooms": 90.909090909091,
+          "latitude": 9.090909090909,
+          "source": "tupropiedad"
+        },
+        {
+          "construction_m2": 0.0,
+          "full_bathrooms": 33.333333333333,
+          "latitude": 0.0,
+          "source": "virtux"
+        }
+      ]
+    },
+    "V18": {
+      "accion": "C12 contrasta relleno por tipo con origen.",
+      "denominador": 1168,
+      "esperado": "casa 35/98; 2 de 64 aditivos; departamento 147 de 461",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V18",
+      "metodo": "igualdad y tolerancia 1 m² para suma",
+      "observado": {
+        "casa": {
+          "ambos": 315,
+          "mediana_ratio": 1.1666666666666667,
+          "suma_aprox": 2,
+          "total_eq_construccion": 98,
+          "total_eq_terreno": 35,
+          "tres": 64
+        },
+        "departamento": {
+          "ambos": 461,
+          "mediana_ratio": 1.1282051282051282,
+          "suma_aprox": 0,
+          "total_eq_construccion": 147,
+          "total_eq_terreno": 0,
+          "tres": 1
+        }
+      }
+    },
+    "V19": {
+      "accion": "Conservar diccionario sellado.",
+      "denominador": 1168,
+      "esperado": "50 columnas I50 en orden",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V19",
+      "metodo": "comparación de tipos, roles, permisos y nulos",
+      "observado": [
+        {
+          "columna": "property_id",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "canonical_url",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "source",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "source_listing_id",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "capture_date",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "capture_at",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "snapshot_id",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "price_currency",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "price_usd",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "objetivo",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "geo_band",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "geo_basis",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "quality_flags",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "excluida",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "property_type",
+          "nulos": 0,
+          "permiso": true,
+          "porcentaje": 0.0,
+          "rol": "predictor cat.",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "sector_normalized",
+          "nulos": 5,
+          "permiso": true,
+          "porcentaje": 0.4280821917808219,
+          "rol": "predictor cat.",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "parish",
+          "nulos": 5,
+          "permiso": true,
+          "porcentaje": 0.4280821917808219,
+          "rol": "predictor cat.",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "construction_m2",
+          "nulos": 345,
+          "permiso": true,
+          "porcentaje": 29.53767123287671,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "land_m2",
+          "nulos": 1083,
+          "permiso": true,
+          "porcentaje": 92.72260273972603,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "total_m2",
+          "nulos": 47,
+          "permiso": true,
+          "porcentaje": 4.023972602739726,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "usable_area_m2",
+          "nulos": 1052,
+          "permiso": true,
+          "porcentaje": 90.06849315068493,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "terrace_area_m2",
+          "nulos": 1129,
+          "permiso": true,
+          "porcentaje": 96.66095890410959,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "patio_area_m2",
+          "nulos": 1143,
+          "permiso": true,
+          "porcentaje": 97.85958904109589,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "bedrooms",
+          "nulos": 9,
+          "permiso": true,
+          "porcentaje": 0.7705479452054794,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "full_bathrooms",
+          "nulos": 394,
+          "permiso": true,
+          "porcentaje": 33.73287671232877,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "half_bathrooms",
+          "nulos": 516,
+          "permiso": true,
+          "porcentaje": 44.178082191780824,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "parking_spaces",
+          "nulos": 191,
+          "permiso": true,
+          "porcentaje": 16.352739726027398,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "age_years",
+          "nulos": 482,
+          "permiso": true,
+          "porcentaje": 41.26712328767123,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "property_condition",
+          "nulos": 1025,
+          "permiso": true,
+          "porcentaje": 87.7568493150685,
+          "rol": "predictor cat.",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "unit_floor",
+          "nulos": 1150,
+          "permiso": true,
+          "porcentaje": 98.45890410958904,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "floors",
+          "nulos": 1152,
+          "permiso": true,
+          "porcentaje": 98.63013698630137,
+          "rol": "predictor num.",
+          "tipo": "Int64",
+          "verificado": true
+        },
+        {
+          "columna": "hoa_monthly_usd",
+          "nulos": 665,
+          "permiso": true,
+          "porcentaje": 56.93493150684932,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "elevator",
+          "nulos": 1015,
+          "permiso": true,
+          "porcentaje": 86.90068493150685,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "gated",
+          "nulos": 1167,
+          "permiso": true,
+          "porcentaje": 99.91438356164383,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "security_24h",
+          "nulos": 1125,
+          "permiso": true,
+          "porcentaje": 96.31849315068493,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "terrace",
+          "nulos": 1098,
+          "permiso": true,
+          "porcentaje": 94.0068493150685,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "balcony",
+          "nulos": 1101,
+          "permiso": true,
+          "porcentaje": 94.26369863013699,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "patio",
+          "nulos": 1107,
+          "permiso": true,
+          "porcentaje": 94.77739726027397,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "storage",
+          "nulos": 1103,
+          "permiso": true,
+          "porcentaje": 94.43493150684931,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "pool",
+          "nulos": 1151,
+          "permiso": true,
+          "porcentaje": 98.54452054794521,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "gym",
+          "nulos": 1147,
+          "permiso": true,
+          "porcentaje": 98.20205479452055,
+          "rol": "predictor bool.",
+          "tipo": "boolean",
+          "verificado": true
+        },
+        {
+          "columna": "latitude",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "longitude",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_intercambiador_la_y_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_bicentenario_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_borde_norte_carolina_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_metro_labrador_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_metro_inaquito_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_metro_jipijapa_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "dist_north_la_y_km",
+          "nulos": 351,
+          "permiso": true,
+          "porcentaje": 30.051369863013697,
+          "rol": "predictor num.",
+          "tipo": "float64",
+          "verificado": true
+        },
+        {
+          "columna": "split_group",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "partición",
+          "tipo": "string",
+          "verificado": true
+        },
+        {
+          "columna": "split",
+          "nulos": 0,
+          "permiso": false,
+          "porcentaje": 0.0,
+          "rol": "partición",
+          "tipo": "string",
+          "verificado": true
+        }
+      ]
+    },
+    "V2": {
+      "accion": "Sensibilidad con máscara privada sobre vectores congelados C18/C21.",
+      "denominador": 1861,
+      "esperado": "65 confirmar, 1667 reservar, 129 distintos; un cruce distinto",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V2",
+      "metodo": "cruce por ambos miembros; claves exactas y distancias simétricas en campos homólogos",
+      "observado": {
+        "bloques_con_banos_conocidos": 338,
+        "casi_pares": 2,
+        "cobertura_mascara": {
+          "test": 3,
+          "train": 4
+        },
+        "cruces": {
+          "property_id": {
+            "confirmar": {
+              "ambos": 13,
+              "cruce": 0,
+              "distintos": 0
+            },
+            "distintos": {
+              "ambos": 49,
+              "cruce": 1,
+              "distintos": 49
+            },
+            "reservar": {
+              "ambos": 0,
+              "cruce": 0,
+              "distintos": 0
+            }
+          },
+          "snapshot_id": {
+            "confirmar": {
+              "ambos": 0,
+              "cruce": 0,
+              "distintos": 0
+            },
+            "distintos": {
+              "ambos": 49,
+              "cruce": 1,
+              "distintos": 49
+            },
+            "reservar": {
+              "ambos": 0,
+              "cruce": 0,
+              "distintos": 0
+            }
+          }
+        },
+        "dimensiones_casi_pares": {
+          "construction_m2": 0,
+          "land_m2": 0,
+          "patio_area_m2": 0,
+          "terrace_area_m2": 0,
+          "total_m2": 2,
+          "usable_area_m2": 0
+        },
+        "grupos_clave": 5,
+        "grupos_completos": 0,
+        "grupos_cruzados": 1,
+        "grupos_multifuente": 3,
+        "n_pares_area_comparable": 337,
+        "pares": {
+          "confirmar": 65,
+          "distintos": 129,
+          "reservar": 1667
+        },
+        "por_numero_areas": {
+          "1": 2
+        },
+        "unicos": {
+          "canonical_url": 1168,
+          "property_id": 1168,
+          "snapshot_id": 1168,
+          "split_group": 1168
+        }
+      }
+    },
+    "V3": {
+      "accion": "Terreno estructural en departamentos, baños con dos componentes, categoría desconocida.",
+      "denominador": 1168,
+      "esperado": "I50; ocho departamentos con terreno; 197 con medio baño omitido",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V3",
+      "metodo": "Conteos por tipo y fuente",
+      "observado": {
+        "ambas_areas_ausentes": 0,
+        "departamentos_terreno": {
+          "arriendayvende": 6,
+          "pichincha": 1,
+          "plusvalia": 1
+        },
+        "localizacion_ausente": "{('train', 'dos_parroquias_integramente_al_norte'): 5}",
+        "medio_omitido": 197,
+        "nulos": {
+          "age_years": 482,
+          "balcony": 1101,
+          "bedrooms": 9,
+          "canonical_url": 0,
+          "capture_at": 0,
+          "capture_date": 0,
+          "construction_m2": 345,
+          "dist_bicentenario_km": 351,
+          "dist_borde_norte_carolina_km": 351,
+          "dist_intercambiador_la_y_km": 351,
+          "dist_metro_inaquito_km": 351,
+          "dist_metro_jipijapa_km": 351,
+          "dist_metro_labrador_km": 351,
+          "dist_north_la_y_km": 351,
+          "elevator": 1015,
+          "floors": 1152,
+          "full_bathrooms": 394,
+          "gated": 1167,
+          "geo_band": 0,
+          "geo_basis": 0,
+          "gym": 1147,
+          "half_bathrooms": 516,
+          "hoa_monthly_usd": 665,
+          "land_m2": 1083,
+          "latitude": 351,
+          "longitude": 351,
+          "parish": 5,
+          "parking_spaces": 191,
+          "patio": 1107,
+          "patio_area_m2": 1143,
+          "pool": 1151,
+          "price_currency": 0,
+          "price_usd": 0,
+          "property_condition": 1025,
+          "property_id": 0,
+          "property_type": 0,
+          "quality_flags": 0,
+          "sector_normalized": 5,
+          "security_24h": 1125,
+          "snapshot_id": 0,
+          "source": 0,
+          "source_listing_id": 0,
+          "split": 0,
+          "split_group": 0,
+          "storage": 1103,
+          "terrace": 1098,
+          "terrace_area_m2": 1129,
+          "total_m2": 47,
+          "unit_floor": 1150,
+          "usable_area_m2": 1052
+        },
+        "nulos_fuente_tipo": [
+          {
+            "age_years": 1,
+            "balcony": 1,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 0,
+            "dist_borde_norte_carolina_km": 0,
+            "dist_intercambiador_la_y_km": 0,
+            "dist_metro_inaquito_km": 0,
+            "dist_metro_jipijapa_km": 0,
+            "dist_metro_labrador_km": 0,
+            "dist_north_la_y_km": 0,
+            "elevator": 1,
+            "floors": 1,
+            "full_bathrooms": 0,
+            "gated": 1,
+            "gym": 1,
+            "half_bathrooms": 0,
+            "hoa_monthly_usd": 1,
+            "land_m2": 0,
+            "latitude": 0,
+            "longitude": 0,
+            "parish": 0,
+            "parking_spaces": 0,
+            "patio": 1,
+            "patio_area_m2": 1,
+            "pool": 1,
+            "property_condition": 1,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 1,
+            "source": "arriendayvende",
+            "storage": 1,
+            "terrace": 1,
+            "terrace_area_m2": 1,
+            "tipo": "casa",
+            "total_m2": 1,
+            "unit_floor": 1,
+            "usable_area_m2": 1
+          },
+          {
+            "age_years": 11,
+            "balcony": 10,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 1,
+            "dist_borde_norte_carolina_km": 1,
+            "dist_intercambiador_la_y_km": 1,
+            "dist_metro_inaquito_km": 1,
+            "dist_metro_jipijapa_km": 1,
+            "dist_metro_labrador_km": 1,
+            "dist_north_la_y_km": 1,
+            "elevator": 8,
+            "floors": 12,
+            "full_bathrooms": 10,
+            "gated": 12,
+            "gym": 11,
+            "half_bathrooms": 10,
+            "hoa_monthly_usd": 11,
+            "land_m2": 6,
+            "latitude": 1,
+            "longitude": 1,
+            "parish": 1,
+            "parking_spaces": 3,
+            "patio": 12,
+            "patio_area_m2": 12,
+            "pool": 12,
+            "property_condition": 12,
+            "property_type": 0,
+            "sector_normalized": 1,
+            "security_24h": 12,
+            "source": "arriendayvende",
+            "storage": 11,
+            "terrace": 12,
+            "terrace_area_m2": 12,
+            "tipo": "departamento",
+            "total_m2": 12,
+            "unit_floor": 12,
+            "usable_area_m2": 8
+          },
+          {
+            "age_years": 4,
+            "balcony": 4,
+            "bedrooms": 0,
+            "construction_m2": 3,
+            "dist_bicentenario_km": 0,
+            "dist_borde_norte_carolina_km": 0,
+            "dist_intercambiador_la_y_km": 0,
+            "dist_metro_inaquito_km": 0,
+            "dist_metro_jipijapa_km": 0,
+            "dist_metro_labrador_km": 0,
+            "dist_north_la_y_km": 0,
+            "elevator": 3,
+            "floors": 3,
+            "full_bathrooms": 3,
+            "gated": 4,
+            "gym": 4,
+            "half_bathrooms": 3,
+            "hoa_monthly_usd": 2,
+            "land_m2": 4,
+            "latitude": 0,
+            "longitude": 0,
+            "parish": 0,
+            "parking_spaces": 0,
+            "patio": 4,
+            "patio_area_m2": 3,
+            "pool": 4,
+            "property_condition": 4,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 4,
+            "source": "doomos",
+            "storage": 4,
+            "terrace": 4,
+            "terrace_area_m2": 4,
+            "tipo": "casa",
+            "total_m2": 0,
+            "unit_floor": 4,
+            "usable_area_m2": 4
+          },
+          {
+            "age_years": 10,
+            "balcony": 13,
+            "bedrooms": 0,
+            "construction_m2": 12,
+            "dist_bicentenario_km": 5,
+            "dist_borde_norte_carolina_km": 5,
+            "dist_intercambiador_la_y_km": 5,
+            "dist_metro_inaquito_km": 5,
+            "dist_metro_jipijapa_km": 5,
+            "dist_metro_labrador_km": 5,
+            "dist_north_la_y_km": 5,
+            "elevator": 12,
+            "floors": 13,
+            "full_bathrooms": 12,
+            "gated": 13,
+            "gym": 13,
+            "half_bathrooms": 12,
+            "hoa_monthly_usd": 13,
+            "land_m2": 13,
+            "latitude": 5,
+            "longitude": 5,
+            "parish": 0,
+            "parking_spaces": 1,
+            "patio": 12,
+            "patio_area_m2": 13,
+            "pool": 13,
+            "property_condition": 9,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 10,
+            "source": "doomos",
+            "storage": 13,
+            "terrace": 13,
+            "terrace_area_m2": 13,
+            "tipo": "departamento",
+            "total_m2": 1,
+            "unit_floor": 13,
+            "usable_area_m2": 13
+          },
+          {
+            "age_years": 96,
+            "balcony": 110,
+            "bedrooms": 3,
+            "construction_m2": 71,
+            "dist_bicentenario_km": 16,
+            "dist_borde_norte_carolina_km": 16,
+            "dist_intercambiador_la_y_km": 16,
+            "dist_metro_inaquito_km": 16,
+            "dist_metro_jipijapa_km": 16,
+            "dist_metro_labrador_km": 16,
+            "dist_north_la_y_km": 16,
+            "elevator": 110,
+            "floors": 107,
+            "full_bathrooms": 91,
+            "gated": 111,
+            "gym": 111,
+            "half_bathrooms": 83,
+            "hoa_monthly_usd": 100,
+            "land_m2": 91,
+            "latitude": 16,
+            "longitude": 16,
+            "parish": 0,
+            "parking_spaces": 52,
+            "patio": 106,
+            "patio_area_m2": 110,
+            "pool": 109,
+            "property_condition": 100,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 108,
+            "source": "geo",
+            "storage": 105,
+            "terrace": 107,
+            "terrace_area_m2": 107,
+            "tipo": "casa",
+            "total_m2": 4,
+            "unit_floor": 111,
+            "usable_area_m2": 106
+          },
+          {
+            "age_years": 203,
+            "balcony": 218,
+            "bedrooms": 3,
+            "construction_m2": 172,
+            "dist_bicentenario_km": 34,
+            "dist_borde_norte_carolina_km": 34,
+            "dist_intercambiador_la_y_km": 34,
+            "dist_metro_inaquito_km": 34,
+            "dist_metro_jipijapa_km": 34,
+            "dist_metro_labrador_km": 34,
+            "dist_north_la_y_km": 34,
+            "elevator": 189,
+            "floors": 232,
+            "full_bathrooms": 197,
+            "gated": 232,
+            "gym": 229,
+            "half_bathrooms": 169,
+            "hoa_monthly_usd": 208,
+            "land_m2": 232,
+            "latitude": 34,
+            "longitude": 34,
+            "parish": 0,
+            "parking_spaces": 74,
+            "patio": 220,
+            "patio_area_m2": 225,
+            "pool": 228,
+            "property_condition": 193,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 222,
+            "source": "geo",
+            "storage": 227,
+            "terrace": 220,
+            "terrace_area_m2": 222,
+            "tipo": "departamento",
+            "total_m2": 1,
+            "unit_floor": 226,
+            "usable_area_m2": 203
+          },
+          {
+            "age_years": 43,
+            "balcony": 48,
+            "bedrooms": 1,
+            "construction_m2": 42,
+            "dist_bicentenario_km": 51,
+            "dist_borde_norte_carolina_km": 51,
+            "dist_intercambiador_la_y_km": 51,
+            "dist_metro_inaquito_km": 51,
+            "dist_metro_jipijapa_km": 51,
+            "dist_metro_labrador_km": 51,
+            "dist_north_la_y_km": 51,
+            "elevator": 43,
+            "floors": 51,
+            "full_bathrooms": 37,
+            "gated": 51,
+            "gym": 47,
+            "half_bathrooms": 39,
+            "hoa_monthly_usd": 46,
+            "land_m2": 51,
+            "latitude": 51,
+            "longitude": 51,
+            "parish": 0,
+            "parking_spaces": 19,
+            "patio": 50,
+            "patio_area_m2": 49,
+            "pool": 50,
+            "property_condition": 42,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 42,
+            "source": "icasas",
+            "storage": 48,
+            "terrace": 50,
+            "terrace_area_m2": 51,
+            "tipo": "departamento",
+            "total_m2": 0,
+            "unit_floor": 49,
+            "usable_area_m2": 44
+          },
+          {
+            "age_years": 1,
+            "balcony": 1,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 1,
+            "dist_borde_norte_carolina_km": 1,
+            "dist_intercambiador_la_y_km": 1,
+            "dist_metro_inaquito_km": 1,
+            "dist_metro_jipijapa_km": 1,
+            "dist_metro_labrador_km": 1,
+            "dist_north_la_y_km": 1,
+            "elevator": 1,
+            "floors": 1,
+            "full_bathrooms": 1,
+            "gated": 1,
+            "gym": 1,
+            "half_bathrooms": 0,
+            "hoa_monthly_usd": 1,
+            "land_m2": 0,
+            "latitude": 1,
+            "longitude": 1,
+            "parish": 0,
+            "parking_spaces": 0,
+            "patio": 1,
+            "patio_area_m2": 1,
+            "pool": 1,
+            "property_condition": 1,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 1,
+            "source": "pichincha",
+            "storage": 1,
+            "terrace": 1,
+            "terrace_area_m2": 1,
+            "tipo": "casa",
+            "total_m2": 1,
+            "unit_floor": 1,
+            "usable_area_m2": 1
+          },
+          {
+            "age_years": 2,
+            "balcony": 2,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 2,
+            "dist_borde_norte_carolina_km": 2,
+            "dist_intercambiador_la_y_km": 2,
+            "dist_metro_inaquito_km": 2,
+            "dist_metro_jipijapa_km": 2,
+            "dist_metro_labrador_km": 2,
+            "dist_north_la_y_km": 2,
+            "elevator": 1,
+            "floors": 2,
+            "full_bathrooms": 2,
+            "gated": 2,
+            "gym": 2,
+            "half_bathrooms": 1,
+            "hoa_monthly_usd": 2,
+            "land_m2": 1,
+            "latitude": 2,
+            "longitude": 2,
+            "parish": 0,
+            "parking_spaces": 2,
+            "patio": 2,
+            "patio_area_m2": 2,
+            "pool": 2,
+            "property_condition": 2,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 2,
+            "source": "pichincha",
+            "storage": 2,
+            "terrace": 1,
+            "terrace_area_m2": 2,
+            "tipo": "departamento",
+            "total_m2": 2,
+            "unit_floor": 2,
+            "usable_area_m2": 2
+          },
+          {
+            "age_years": 18,
+            "balcony": 290,
+            "bedrooms": 0,
+            "construction_m2": 7,
+            "dist_bicentenario_km": 102,
+            "dist_borde_norte_carolina_km": 102,
+            "dist_intercambiador_la_y_km": 102,
+            "dist_metro_inaquito_km": 102,
+            "dist_metro_jipijapa_km": 102,
+            "dist_metro_labrador_km": 102,
+            "dist_north_la_y_km": 102,
+            "elevator": 297,
+            "floors": 289,
+            "full_bathrooms": 0,
+            "gated": 298,
+            "gym": 296,
+            "half_bathrooms": 21,
+            "hoa_monthly_usd": 129,
+            "land_m2": 250,
+            "latitude": 102,
+            "longitude": 102,
+            "parish": 1,
+            "parking_spaces": 5,
+            "patio": 276,
+            "patio_area_m2": 290,
+            "pool": 293,
+            "property_condition": 278,
+            "property_type": 0,
+            "sector_normalized": 1,
+            "security_24h": 285,
+            "source": "plusvalia",
+            "storage": 284,
+            "terrace": 285,
+            "terrace_area_m2": 292,
+            "tipo": "casa",
+            "total_m2": 22,
+            "unit_floor": 299,
+            "usable_area_m2": 282
+          },
+          {
+            "age_years": 52,
+            "balcony": 361,
+            "bedrooms": 0,
+            "construction_m2": 3,
+            "dist_bicentenario_km": 135,
+            "dist_borde_norte_carolina_km": 135,
+            "dist_intercambiador_la_y_km": 135,
+            "dist_metro_inaquito_km": 135,
+            "dist_metro_jipijapa_km": 135,
+            "dist_metro_labrador_km": 135,
+            "dist_north_la_y_km": 135,
+            "elevator": 305,
+            "floors": 394,
+            "full_bathrooms": 0,
+            "gated": 395,
+            "gym": 387,
+            "half_bathrooms": 138,
+            "hoa_monthly_usd": 107,
+            "land_m2": 394,
+            "latitude": 135,
+            "longitude": 135,
+            "parish": 3,
+            "parking_spaces": 12,
+            "patio": 377,
+            "patio_area_m2": 390,
+            "pool": 391,
+            "property_condition": 340,
+            "property_type": 0,
+            "sector_normalized": 3,
+            "security_24h": 391,
+            "source": "plusvalia",
+            "storage": 361,
+            "terrace": 360,
+            "terrace_area_m2": 378,
+            "tipo": "departamento",
+            "total_m2": 3,
+            "unit_floor": 385,
+            "usable_area_m2": 343
+          },
+          {
+            "age_years": 19,
+            "balcony": 20,
+            "bedrooms": 1,
+            "construction_m2": 15,
+            "dist_bicentenario_km": 3,
+            "dist_borde_norte_carolina_km": 3,
+            "dist_intercambiador_la_y_km": 3,
+            "dist_metro_inaquito_km": 3,
+            "dist_metro_jipijapa_km": 3,
+            "dist_metro_labrador_km": 3,
+            "dist_north_la_y_km": 3,
+            "elevator": 21,
+            "floors": 21,
+            "full_bathrooms": 19,
+            "gated": 21,
+            "gym": 21,
+            "half_bathrooms": 19,
+            "hoa_monthly_usd": 21,
+            "land_m2": 17,
+            "latitude": 3,
+            "longitude": 3,
+            "parish": 0,
+            "parking_spaces": 14,
+            "patio": 21,
+            "patio_area_m2": 21,
+            "pool": 21,
+            "property_condition": 20,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 21,
+            "source": "tupropiedad",
+            "storage": 21,
+            "terrace": 20,
+            "terrace_area_m2": 21,
+            "tipo": "casa",
+            "total_m2": 0,
+            "unit_floor": 21,
+            "usable_area_m2": 21
+          },
+          {
+            "age_years": 22,
+            "balcony": 21,
+            "bedrooms": 1,
+            "construction_m2": 20,
+            "dist_bicentenario_km": 1,
+            "dist_borde_norte_carolina_km": 1,
+            "dist_intercambiador_la_y_km": 1,
+            "dist_metro_inaquito_km": 1,
+            "dist_metro_jipijapa_km": 1,
+            "dist_metro_labrador_km": 1,
+            "dist_north_la_y_km": 1,
+            "elevator": 21,
+            "floors": 23,
+            "full_bathrooms": 21,
+            "gated": 23,
+            "gym": 22,
+            "half_bathrooms": 19,
+            "hoa_monthly_usd": 22,
+            "land_m2": 23,
+            "latitude": 1,
+            "longitude": 1,
+            "parish": 0,
+            "parking_spaces": 8,
+            "patio": 22,
+            "patio_area_m2": 23,
+            "pool": 23,
+            "property_condition": 20,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 23,
+            "source": "tupropiedad",
+            "storage": 23,
+            "terrace": 22,
+            "terrace_area_m2": 22,
+            "tipo": "departamento",
+            "total_m2": 0,
+            "unit_floor": 23,
+            "usable_area_m2": 21
+          },
+          {
+            "age_years": 0,
+            "balcony": 2,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 0,
+            "dist_borde_norte_carolina_km": 0,
+            "dist_intercambiador_la_y_km": 0,
+            "dist_metro_inaquito_km": 0,
+            "dist_metro_jipijapa_km": 0,
+            "dist_metro_labrador_km": 0,
+            "dist_north_la_y_km": 0,
+            "elevator": 2,
+            "floors": 2,
+            "full_bathrooms": 1,
+            "gated": 2,
+            "gym": 2,
+            "half_bathrooms": 1,
+            "hoa_monthly_usd": 2,
+            "land_m2": 0,
+            "latitude": 0,
+            "longitude": 0,
+            "parish": 0,
+            "parking_spaces": 1,
+            "patio": 2,
+            "patio_area_m2": 2,
+            "pool": 2,
+            "property_condition": 2,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 2,
+            "source": "virtux",
+            "storage": 1,
+            "terrace": 2,
+            "terrace_area_m2": 2,
+            "tipo": "casa",
+            "total_m2": 0,
+            "unit_floor": 2,
+            "usable_area_m2": 2
+          },
+          {
+            "age_years": 0,
+            "balcony": 0,
+            "bedrooms": 0,
+            "construction_m2": 0,
+            "dist_bicentenario_km": 0,
+            "dist_borde_norte_carolina_km": 0,
+            "dist_intercambiador_la_y_km": 0,
+            "dist_metro_inaquito_km": 0,
+            "dist_metro_jipijapa_km": 0,
+            "dist_metro_labrador_km": 0,
+            "dist_north_la_y_km": 0,
+            "elevator": 1,
+            "floors": 1,
+            "full_bathrooms": 0,
+            "gated": 1,
+            "gym": 0,
+            "half_bathrooms": 1,
+            "hoa_monthly_usd": 0,
+            "land_m2": 1,
+            "latitude": 0,
+            "longitude": 0,
+            "parish": 0,
+            "parking_spaces": 0,
+            "patio": 1,
+            "patio_area_m2": 1,
+            "pool": 1,
+            "property_condition": 1,
+            "property_type": 0,
+            "sector_normalized": 0,
+            "security_24h": 1,
+            "source": "virtux",
+            "storage": 1,
+            "terrace": 0,
+            "terrace_area_m2": 1,
+            "tipo": "departamento",
+            "total_m2": 0,
+            "unit_floor": 1,
+            "usable_area_m2": 1
+          }
+        ],
+        "split_terreno": {
+          "test": 4,
+          "train": 4
+        }
+      }
+    },
+    "V4": {
+      "accion": "C12 desplazamientos OOF y C18/C21 errores por fuente.",
+      "denominador": 1168,
+      "esperado": "1037/1168 de dos portales",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V4",
+      "metodo": "Frecuencias de fuente",
+      "observado": {
+        "arriendayvende": 13,
+        "doomos": 17,
+        "geo": 343,
+        "icasas": 51,
+        "pichincha": 3,
+        "plusvalia": 694,
+        "tupropiedad": 44,
+        "virtux": 3
+      }
+    },
+    "V5": {
+      "accion": "Verificar linaje y columnas transformadas C07–C19.",
+      "denominador": 982,
+      "esperado": "X autorizada; inyección rechazada; revisar |r|≥0,95 con n≥20",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V5",
+      "metodo": "Lista blanca, inspección de cadenas estructuradas y correlaciones train",
+      "observado": {
+        "correlaciones": [
+          {
+            "n": 710,
+            "pearson": 0.7459213632013814,
+            "spearman": 0.8256777089955087,
+            "variable": "construction_m2"
+          },
+          {
+            "n": 70,
+            "pearson": 0.8571649577621563,
+            "spearman": 0.802628477342817,
+            "variable": "land_m2"
+          },
+          {
+            "n": 945,
+            "pearson": 0.714571008543871,
+            "spearman": 0.7996636031979245,
+            "variable": "total_m2"
+          },
+          {
+            "n": 96,
+            "pearson": 0.72431356809753,
+            "spearman": 0.758208026389566,
+            "variable": "usable_area_m2"
+          },
+          {
+            "n": 31,
+            "pearson": 0.1979711432931749,
+            "spearman": 0.36048046132687056,
+            "variable": "terrace_area_m2"
+          },
+          {
+            "n": 24,
+            "pearson": 0.3825033874016672,
+            "spearman": 0.4045287168164117,
+            "variable": "patio_area_m2"
+          },
+          {
+            "n": 976,
+            "pearson": 0.2817760127920448,
+            "spearman": 0.41068064212753314,
+            "variable": "bedrooms"
+          },
+          {
+            "n": 673,
+            "pearson": 0.4142101096766458,
+            "spearman": 0.6339508386081676,
+            "variable": "full_bathrooms"
+          },
+          {
+            "n": 569,
+            "pearson": 0.21552362881577164,
+            "spearman": 0.2920155943548613,
+            "variable": "half_bathrooms"
+          },
+          {
+            "n": 838,
+            "pearson": 0.5090907156604867,
+            "spearman": 0.7417735618231399,
+            "variable": "parking_spaces"
+          },
+          {
+            "n": 587,
+            "pearson": -0.014292585310162186,
+            "spearman": -0.009052533409972908,
+            "variable": "age_years"
+          },
+          {
+            "n": 15,
+            "pearson": -0.18634622131800918,
+            "spearman": -0.21578306884064807,
+            "variable": "unit_floor"
+          },
+          {
+            "n": 13,
+            "pearson": 0.01125500342497326,
+            "spearman": -0.1267731382092775,
+            "variable": "floors"
+          },
+          {
+            "n": 435,
+            "pearson": 0.10330069491457343,
+            "spearman": 0.41929791781734005,
+            "variable": "hoa_monthly_usd"
+          },
+          {
+            "n": 680,
+            "pearson": -0.25786670737124734,
+            "spearman": -0.4136371741047416,
+            "variable": "latitude"
+          },
+          {
+            "n": 680,
+            "pearson": 0.0077120341691151745,
+            "spearman": -0.04460047933711041,
+            "variable": "longitude"
+          },
+          {
+            "n": 680,
+            "pearson": -0.22598110569773172,
+            "spearman": -0.3613123070907558,
+            "variable": "dist_intercambiador_la_y_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.023830667153874583,
+            "spearman": 0.03145668861051096,
+            "variable": "dist_bicentenario_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.2381614968715874,
+            "spearman": -0.382104632759563,
+            "variable": "dist_borde_norte_carolina_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.17579017061376684,
+            "spearman": -0.28677817196715133,
+            "variable": "dist_metro_labrador_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.23870984200193798,
+            "spearman": -0.38252397868847693,
+            "variable": "dist_metro_inaquito_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.21972325417900013,
+            "spearman": -0.3562259987767227,
+            "variable": "dist_metro_jipijapa_km"
+          },
+          {
+            "n": 680,
+            "pearson": -0.2578667073712475,
+            "spearman": -0.4136371741047416,
+            "variable": "dist_north_la_y_km"
+          }
+        ],
+        "negativa": true,
+        "prohibidas": [
+          "price_usd",
+          "price_currency",
+          "precio_por_m2",
+          "precio_por_m2_construido",
+          "precio_por_m2_total",
+          "price_per_m2",
+          "usd_m2",
+          "quality_flags",
+          "price_source",
+          "price_date",
+          "price_changed",
+          "canonical_url",
+          "url",
+          "property_id",
+          "source_listing_id",
+          "listing_id",
+          "internal_id",
+          "snapshot_id",
+          "run_id",
+          "split_group",
+          "split",
+          "matrix_row",
+          "source",
+          "sources",
+          "*_source",
+          "capture_date",
+          "capture_at",
+          "scraped_at_utc",
+          "geo_band",
+          "geo_basis",
+          "construction_year",
+          "title",
+          "description",
+          "address",
+          "address_hint",
+          "sector_raw",
+          "features_json",
+          "text",
+          "texto_crudo",
+          "raw_text",
+          "html",
+          "price_quantile"
+        ],
+        "vocabulario": {
+          "parish": [
+            "Carcelén",
+            "Cochapamba",
+            "Comité del Pueblo",
+            "Cotocollao",
+            "El Condado",
+            "Iñaquito",
+            "Jipijapa",
+            "Kennedy",
+            "La Concepción",
+            "Ponceano",
+            "Rumipamba",
+            "San Isidro del Inca"
+          ],
+          "property_condition": [
+            "a estrenar",
+            "buen estado",
+            "nueva",
+            "para remodelar",
+            "remodelada"
+          ],
+          "property_type": [
+            "casa",
+            "departamento"
+          ],
+          "sector_normalized": [
+            "Carcelén",
+            "Cochapamba",
+            "Comité del Pueblo",
+            "Cotocollao",
+            "El Batán",
+            "El Bosque",
+            "El Condado",
+            "El Pinar",
+            "Iñaquito",
+            "Jipijapa",
+            "Kennedy",
+            "La Concepción",
+            "Monteserrín",
+            "Ponceano",
+            "Ponceano Alto",
+            "Quito Tenis",
+            "Rumipamba",
+            "San Carlos",
+            "San Isidro del Inca"
+          ]
+        }
+      }
+    },
+    "V6": {
+      "accion": "Conservar colas; sensibilidad del máximo en C18.",
+      "denominador": 1168,
+      "esperado": "29.000–4.000.000 USD; asimetría muestral 9,74/10,55/4,08",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V6",
+      "metodo": "skew muestral pandas; test 4,04 con momento poblacional",
+      "observado": {
+        "ambos": 82,
+        "constantes": {
+          "geo_band": {
+            "norte": 1168
+          },
+          "price_currency": {
+            "USD": 1168
+          },
+          "quality_flags": {
+            "[]": 1168
+          }
+        },
+        "construccion_mayor_terreno": 32,
+        "construccion_mayor_total": {
+          "casa": 6,
+          "departamento": 9
+        },
+        "log_train": 0.7480013971039595,
+        "maximo": {
+          "sector_normalized": "Quito Tenis",
+          "split": "train"
+        },
+        "ocho_dormitorios": 15,
+        "rango": [
+          29000.0,
+          4000000.0
+        ],
+        "skew": {
+          "global": 9.74107257559389,
+          "test": 4.077581577314932,
+          "train": 10.545166013799982
+        }
+      }
+    },
+    "V7": {
+      "accion": "Q4 usa denominador del estrato; diagnóstico posterior con bordes exclusivos de train.",
+      "denominador": 1168,
+      "esperado": "10 estratos iguales a los dos sellos",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V7",
+      "metodo": "qcut dentro de tipo, IC binomial exacto descriptivo",
+      "observado": [
+        {
+          "IC_inf": 12.596683911812,
+          "IC_sup": 30.386771516812,
+          "pct_test": 20.454545454545,
+          "price_quantile": 1,
+          "property_type": "casa",
+          "test": 18,
+          "total": 88,
+          "train": 70
+        },
+        {
+          "IC_inf": 6.408319754704,
+          "IC_sup": 21.266158728956,
+          "pct_test": 12.5,
+          "price_quantile": 2,
+          "property_type": "casa",
+          "test": 11,
+          "total": 88,
+          "train": 77
+        },
+        {
+          "IC_inf": 9.086399849875,
+          "IC_sup": 25.523271499193,
+          "pct_test": 16.091954022989,
+          "price_quantile": 3,
+          "property_type": "casa",
+          "test": 14,
+          "total": 87,
+          "train": 73
+        },
+        {
+          "IC_inf": 5.521445699977,
+          "IC_sup": 19.694081390654,
+          "pct_test": 11.23595505618,
+          "price_quantile": 4,
+          "property_type": "casa",
+          "test": 10,
+          "total": 89,
+          "train": 79
+        },
+        {
+          "IC_inf": 10.893255898917,
+          "IC_sup": 28.140420064748,
+          "pct_test": 18.390804597701,
+          "price_quantile": 5,
+          "property_type": "casa",
+          "test": 16,
+          "total": 87,
+          "train": 71
+        },
+        {
+          "IC_inf": 13.456041373173,
+          "IC_sup": 26.462746860978,
+          "pct_test": 19.354838709677,
+          "price_quantile": 1,
+          "property_type": "departamento",
+          "test": 30,
+          "total": 155,
+          "train": 125
+        },
+        {
+          "IC_inf": 9.326132719466,
+          "IC_sup": 21.567994113609,
+          "pct_test": 14.685314685315,
+          "price_quantile": 2,
+          "property_type": "departamento",
+          "test": 21,
+          "total": 143,
+          "train": 122
+        },
+        {
+          "IC_inf": 11.387236854112,
+          "IC_sup": 24.592597986073,
+          "pct_test": 17.26618705036,
+          "price_quantile": 3,
+          "property_type": "departamento",
+          "test": 24,
+          "total": 139,
+          "train": 115
+        },
+        {
+          "IC_inf": 6.306901823526,
+          "IC_sup": 16.961944995132,
+          "pct_test": 10.810810810811,
+          "price_quantile": 4,
+          "property_type": "departamento",
+          "test": 16,
+          "total": 148,
+          "train": 132
+        },
+        {
+          "IC_inf": 12.146567970815,
+          "IC_sup": 25.325495614156,
+          "pct_test": 18.055555555556,
+          "price_quantile": 5,
+          "property_type": "departamento",
+          "test": 26,
+          "total": 144,
+          "train": 118
+        }
+      ]
+    },
+    "V8": {
+      "accion": "Modelo conjunto con tipo.",
+      "denominador": 982,
+      "esperado": "370 casas/612 departamentos en train",
+      "estado": "PASA",
+      "evidencia": "fase0_resultados.json#V8",
+      "metodo": "conteo en train",
+      "observado": {
+        "casa": 370,
+        "departamento": 612
+      }
+    },
+    "V9": {
+      "accion": "No inferir tendencias temporales por la mezcla de portales.",
+      "denominador": 1168,
+      "esperado": "285/203/680; medianas 139900/128000/120000",
+      "estado": "ALERTA",
+      "evidencia": "fase0_resultados.json#V9",
+      "metodo": "conteo y mediana por fecha",
+      "observado": {
+        "fechas": [
+          {
+            "capture_date": "2026-11-21",
+            "median": 139900.0,
+            "size": 285
+          },
+          {
+            "capture_date": "2026-11-25",
+            "median": 128000.0,
+            "size": 203
+          },
+          {
+            "capture_date": "2026-11-30",
+            "median": 120000.0,
+            "size": 680
+          }
+        ],
+        "fuente_fecha": [
+          {
+            "arriendayvende": 0,
+            "capture_date": "2026-11-21",
+            "doomos": 0,
+            "geo": 285,
+            "icasas": 0,
+            "pichincha": 0,
+            "plusvalia": 0,
+            "tupropiedad": 0,
+            "virtux": 0
+          },
+          {
+            "arriendayvende": 8,
+            "capture_date": "2026-11-25",
+            "doomos": 16,
+            "geo": 44,
+            "icasas": 26,
+            "pichincha": 3,
+            "plusvalia": 87,
+            "tupropiedad": 17,
+            "virtux": 2
+          },
+          {
+            "arriendayvende": 5,
+            "capture_date": "2026-11-30",
+            "doomos": 1,
+            "geo": 14,
+            "icasas": 25,
+            "pichincha": 0,
+            "plusvalia": 607,
+            "tupropiedad": 27,
+            "virtux": 1
+          }
+        ],
+        "train": [
+          {
+            "arriendayvende": 0,
+            "capture_date": "2026-11-21",
+            "doomos": 0,
+            "geo": 251,
+            "icasas": 0,
+            "pichincha": 0,
+            "plusvalia": 0,
+            "tupropiedad": 0,
+            "virtux": 0
+          },
+          {
+            "arriendayvende": 8,
+            "capture_date": "2026-11-25",
+            "doomos": 14,
+            "geo": 43,
+            "icasas": 24,
+            "pichincha": 3,
+            "plusvalia": 81,
+            "tupropiedad": 16,
+            "virtux": 1
+          },
+          {
+            "arriendayvende": 0,
+            "capture_date": "2026-11-30",
+            "doomos": 1,
+            "geo": 6,
+            "icasas": 2,
+            "pichincha": 0,
+            "plusvalia": 530,
+            "tupropiedad": 1,
+            "virtux": 1
+          }
+        ]
+      }
+    }
+  },
+  "discrepancias": [
+    "V6: skew muestral 4,08 frente al poblacional 4,04.",
+    "V4/V15: source solo lateral.",
+    "V7: Q4 tiene dos denominadores.",
+    "V17: 72,55 % redondeado a 73 %."
+  ],
+  "hashes": {
+    "auditoria/cobertura_por_fuente_tipo.csv": "724bcf24f8d23fcfbbda3a6f83438527897c51ef7bf229bec951aad7ea5ceedf",
+    "auditoria/corridas.csv": "0ce74a2d6adaeba0a12e02bf35d032b55b36de1ac4854e2aa8c5953e23bc12d2",
+    "auditoria/embudo_fuentes.csv": "4853a54054335536937e6f63e1dc0825a9931498b7e2e14f9d529241806fca31",
+    "auditoria/embudo_reglas.csv": "edc9af9afd68eb6b40a57fd575be4014dc8741cf55d37ce919dbccf39fd3ed45",
+    "auditoria/entradas_esperadas.csv": "e50160b25490644f4d01c2d2e99ed012796859906a2b65f3486348c305087dfb",
+    "auditoria/estratos_split.csv": "28dd25660966aa2f3c55cd047e473d151bc34e8b49cf3a4608c72edf95112fa0",
+    "auditoria/ledger_filas.csv": "0e9f5e225888874ac6e30b0b57772a9d3fc644a940823137bfaac5d1b7c4c54c",
+    "auditoria/pares_decisiones.csv": "541a1742c7cc3795724c2bea735bf0f8127c86c41e7e88afacf4e9353c47b436",
+    "auditoria/resumen_ejecutivo.json": "5afd8878a03f2099a9c8c59789b52fb7f90a908809ac032bcb85d3b45ebc0aa8",
+    "auditoria/validacion.json": "c24c6d70d35bdde97a5c3c29ce685acf57cba8f41dcf0c51192a3df069e55ab7",
+    "colab_handoff.json": "d8571f7ae66472790e70e6fedb9148a7569a0a4a9ab210c36bb3df5ab2b3edc7",
+    "data_dictionary.csv": "9059bc7af22f85c7b8571d6093438fd7eefa89030d8c8ee36f374c8446b80fa2",
+    "feature_schema.yaml": "e920f82f7f07274ad88951f8a70fba97601ffc7c86b5cd02aa92486728364a51",
+    "informe.md": "985286986b3d7cb7794800f3836de06e23ec1db4eee6ba460e4440227dbe4249",
+    "split_map.csv": "537118a9d5f8ba2bd7f74af5977f007c1f034283bc951b95c5afe9e4d4466405",
+    "viviendas_limpias.csv": "7b8b197d784c5a38d408628c24d7c7b3eb0b6efdb6b73e7880a009d8ba70d87e"
+  }
+}

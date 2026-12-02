@@ -1,0 +1,14 @@
+{
+  "estado": "completo",
+  "huellas": {
+    "baseline": "d7bc90541736d82f7e932066b6436c129e7affcbe1064f955d660fe97f94f212",
+    "datos": "7b8b197d784c5a38d408628c24d7c7b3eb0b6efdb6b73e7880a009d8ba70d87e",
+    "freeze": "e828a505c1718e0cb46356fe0add0cfa3597a376453b4ee0b81f7d69a090ba7b",
+    "mapa": "537118a9d5f8ba2bd7f74af5977f007c1f034283bc951b95c5afe9e4d4466405",
+    "modelo": "26261b135ac33d9190414c5f1a1b91d8537ea72480ab5ce630bbaf72db54b59d",
+    "n": 186,
+    "plan": "96e0525354f15bd8a55d11216ea521be9a1fa4d01d006cef51e28d3d10fb6f70"
+  },
+  "predicciones_sha": "a04acc8e83352476acc9ee1fe4d2ee96f9377c9b64761da6eb033397d31717c2",
+  "utc": "2026-12-02T16:23:47.040609+00:00"
+}

@@ -6,7 +6,7 @@ import re
 
 from .common import fold, sectors_in
 from .parsers import area_value, count_from, count_value, number
-from .processing import RAW_FOR_AREA, checks, normalize_one
+from .processing import AMENITY_LABELS, ANCILLARY_AREA, RAW_FOR_AREA, checks, normalize_one
 from .schema import AMENITIES
 from .training_import import MULTIPLE, clean_zone, meaningful_zone, previous_record
 
@@ -14,6 +14,9 @@ FIELD_ORIGINS = (
     "construction_m2",
     "total_m2",
     "land_m2",
+    "usable_area_m2",
+    "terrace_area_m2",
+    "patio_area_m2",
     "bedrooms",
     "full_bathrooms",
     "half_bathrooms",
@@ -116,10 +119,11 @@ def resolve_field_evidence(raw, row):
         row.update(half_bathrooms=int(half), half_bathrooms_source="text_parsed")
     elif row["half_bathrooms"] is not None:
         row["half_bathrooms_source"] = "text_parsed"
-    for key, original in RAW_FOR_AREA.items():
+    for key, original in {**RAW_FOR_AREA, **ANCILLARY_AREA}.items():
         if row.get(key) is not None:
             row[key + "_source"] = (
-                "structured" if area_value(raw.get(original)) is not None else "text_parsed"
+                "structured" if original in (raw.get("structured_areas_m2") or {})
+                or area_value(raw.get(original)) is not None else "text_parsed"
             )
     for key in ("bedrooms", "parking_spaces"):
         if row.get(key) is not None:
@@ -152,6 +156,9 @@ def resolve_field_evidence(raw, row):
     if raw.get("hoa_monthly_usd") is not None:
         row.update(hoa_monthly_usd=raw["hoa_monthly_usd"], hoa_monthly_usd_source="structured")
     row.update(describe_unit(raw.get("title") or "", raw.get("description") or ""))
+    floor = count_value(raw.get("unit_floor_declared"))
+    if floor is not None and floor == int(floor) and -10 <= floor <= 100:
+        row["unit_floor"] = int(floor)
     if row["is_preventa"] is None and fold(row.get("property_condition")) == "en construccion":
         row["is_preventa"] = True
     for key in (*EXTRA_OBSERVED, "floors", "property_condition", *AMENITIES):
@@ -159,29 +166,43 @@ def resolve_field_evidence(raw, row):
             row[key + "_source"] = "text_parsed"
     explicit_features = raw.get("features") or ()
     for k, label in AMENITIES.items():
-        if row.get(k) is True and (
+        labels = AMENITY_LABELS.get(k, (fold(label),))
+        if row.get(k) is not None and (
             isinstance(explicit_features, dict)
-            and any(fold(v) == fold(label) and b is True for v, b in explicit_features.items())
+            and any(
+                fold(v) in labels and fold(str(b)) in (
+                    {"si", "true", "1"} if row[k] else {"no", "false", "0"}
+                ) for v, b in explicit_features.items()
+            )
             or isinstance(explicit_features, list)
-            and fold(label) in {fold(v) for v in explicit_features}
+            and row[k] is True and any(fold(v) in labels for v in explicit_features)
         ):
             row[k + "_source"] = "structured"
+    if floor is not None and row.get("unit_floor") == floor:
+        row["unit_floor_source"] = "structured"
+    if raw.get("floors_declared") is not None and row.get("floors") == count_value(raw["floors_declared"]):
+        row["floors_source"] = "structured"
 
 
 def growth_validate(row, norm, config):
-    for stage, ok, _status, reason, details in checks(
-        {**norm, "location_status": "inside"}, config["validation"]
-    ):
-        if ok or stage == "ubicacion":
-            continue
+    validation = config["validation"]
+    price_low, price_high = validation["price_range"]
+    area_low, area_high = validation["area_range"]
+    price_usd = row["price_usd"]
+    numeric_flags = set()
+    if price_usd is not None and not (math.isfinite(price_usd) and price_low <= price_usd <= price_high):
+        numeric_flags.add("precio_atipico")
+    for field in validation.get("growth_area_fields", RAW_FOR_AREA):
+        value = row.get(field)
+        if value is not None and not (math.isfinite(value) and area_low <= value <= area_high):
+            numeric_flags.add(field + "_atipico")
+    row["quality_flags"].update(numeric_flags)
+    for stage, ok, _status, reason, details in checks({**norm, "location_status": "inside"}, validation):
         if stage == "consistencia":
-            hard = [
-                x
-                for x in details
-                if not (x == "precio_atipico" or x.endswith("_atipico") and x != "conteo_atipico")
-            ]
-            if hard:
-                return "consistencia", "|".join(hard)
+            row["quality_flags"].update(details)
+            if numeric_flags or not ok:
+                return stage, "|".join(sorted(numeric_flags | set(details)))
+        if ok or stage == "ubicacion":
             continue
         return stage, reason
     if (

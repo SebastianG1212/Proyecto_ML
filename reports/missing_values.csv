@@ -1,0 +1,1750 @@
+﻿scope,group,variable,n,missing,percent
+final,todos,internal_id,758,0,0.0
+final,todos,listing_id,758,0,0.0
+final,todos,source,758,0,0.0
+final,todos,source_listing_id,758,0,0.0
+final,todos,url,758,0,0.0
+final,todos,canonical_url,758,0,0.0
+final,todos,scraped_at_utc,758,0,0.0
+final,todos,scraped_at_local,758,0,0.0
+final,todos,published_at,758,5,0.66
+final,todos,updated_at,758,1,0.13
+final,todos,run_id,758,0,0.0
+final,todos,search_query_id,758,0,0.0
+final,todos,extractor_version,758,0,0.0
+final,todos,extraction_status,758,0,0.0
+final,todos,content_hash,758,0,0.0
+final,todos,title,758,0,0.0
+final,todos,description,758,18,2.37
+final,todos,property_type_raw,758,0,0.0
+final,todos,property_type,758,0,0.0
+final,todos,operation_raw,758,0,0.0
+final,todos,operation,758,0,0.0
+final,todos,price_raw,758,0,0.0
+final,todos,price_usd,758,0,0.0
+final,todos,price_currency,758,0,0.0
+final,todos,price_qualifier,758,0,0.0
+final,todos,construction_area_raw,758,555,73.22
+final,todos,usable_area_raw,758,695,91.69
+final,todos,construction_m2,758,555,73.22
+final,todos,land_area_raw,758,711,93.8
+final,todos,land_m2,758,711,93.8
+final,todos,total_area_raw,758,3,0.4
+final,todos,total_m2,758,3,0.4
+final,todos,usable_area_m2,758,695,91.69
+final,todos,terrace_area_m2,758,729,96.17
+final,todos,patio_area_m2,758,743,98.02
+final,todos,storage_area_m2,758,742,97.89
+final,todos,parking_area_m2,758,741,97.76
+final,todos,bedrooms,758,7,0.92
+final,todos,bathrooms,758,2,0.26
+final,todos,half_bathrooms,758,662,87.34
+final,todos,parking_spaces,758,297,39.18
+final,todos,age_raw,758,595,78.5
+final,todos,age_years,758,645,85.09
+final,todos,construction_year,758,726,95.78
+final,todos,floors,758,744,98.15
+final,todos,property_condition,758,708,93.4
+final,todos,hoa_monthly_usd,758,679,89.58
+final,todos,province,758,1,0.13
+final,todos,city,758,0,0.0
+final,todos,parish,758,0,0.0
+final,todos,sector_raw,758,458,60.42
+final,todos,sector_normalized,758,0,0.0
+final,todos,neighborhood,758,458,60.42
+final,todos,latitude,758,1,0.13
+final,todos,longitude,758,1,0.13
+final,todos,location_status,758,0,0.0
+final,todos,location_confidence,758,0,0.0
+final,todos,location_evidence,758,0,0.0
+final,todos,location_precision,758,0,0.0
+final,todos,features_json,758,0,0.0
+final,todos,missing_fields,758,0,0.0
+final,todos,quality_flags,758,0,0.0
+final,todos,validation_errors,758,0,0.0
+final,todos,classification_confidence,758,0,0.0
+final,todos,inclusion_status,758,0,0.0
+final,todos,exclusion_reason,758,758,100.0
+final,todos,property_id,758,0,0.0
+final,todos,duplicate_group_id,758,750,98.94
+final,todos,is_representative,758,0,0.0
+final,todos,member_listing_ids,758,0,0.0
+final,todos,source_prices_json,758,0,0.0
+final,todos,gated,758,758,100.0
+final,todos,security_24h,758,755,99.6
+final,todos,garden,758,741,97.76
+final,todos,patio,758,723,95.38
+final,todos,terrace,758,725,95.65
+final,todos,balcony,758,727,95.91
+final,todos,storage,758,745,98.28
+final,todos,communal_area,758,757,99.87
+final,todos,elevator,758,680,89.71
+final,todos,pool,758,748,98.68
+final,todos,gym,758,752,99.21
+final,todos,green_areas,758,745,98.28
+final,todos,furnished,758,758,100.0
+fuente_anuncios,ac,internal_id,16,0,0.0
+fuente_anuncios,ac,listing_id,16,0,0.0
+fuente_anuncios,ac,source,16,0,0.0
+fuente_anuncios,ac,source_listing_id,16,0,0.0
+fuente_anuncios,ac,url,16,0,0.0
+fuente_anuncios,ac,canonical_url,16,0,0.0
+fuente_anuncios,ac,scraped_at_utc,16,0,0.0
+fuente_anuncios,ac,scraped_at_local,16,0,0.0
+fuente_anuncios,ac,published_at,16,16,100.0
+fuente_anuncios,ac,updated_at,16,16,100.0
+fuente_anuncios,ac,run_id,16,0,0.0
+fuente_anuncios,ac,search_query_id,16,0,0.0
+fuente_anuncios,ac,extractor_version,16,0,0.0
+fuente_anuncios,ac,extraction_status,16,0,0.0
+fuente_anuncios,ac,content_hash,16,0,0.0
+fuente_anuncios,ac,title,16,0,0.0
+fuente_anuncios,ac,description,16,0,0.0
+fuente_anuncios,ac,property_type_raw,16,3,18.75
+fuente_anuncios,ac,property_type,16,0,0.0
+fuente_anuncios,ac,operation_raw,16,0,0.0
+fuente_anuncios,ac,operation,16,0,0.0
+fuente_anuncios,ac,price_raw,16,0,0.0
+fuente_anuncios,ac,price_usd,16,0,0.0
+fuente_anuncios,ac,price_currency,16,0,0.0
+fuente_anuncios,ac,price_qualifier,16,0,0.0
+fuente_anuncios,ac,construction_area_raw,16,14,87.5
+fuente_anuncios,ac,usable_area_raw,16,3,18.75
+fuente_anuncios,ac,construction_m2,16,14,87.5
+fuente_anuncios,ac,land_area_raw,16,9,56.25
+fuente_anuncios,ac,land_m2,16,9,56.25
+fuente_anuncios,ac,total_area_raw,16,5,31.25
+fuente_anuncios,ac,total_m2,16,5,31.25
+fuente_anuncios,ac,usable_area_m2,16,3,18.75
+fuente_anuncios,ac,terrace_area_m2,16,15,93.75
+fuente_anuncios,ac,patio_area_m2,16,15,93.75
+fuente_anuncios,ac,storage_area_m2,16,16,100.0
+fuente_anuncios,ac,parking_area_m2,16,16,100.0
+fuente_anuncios,ac,bedrooms,16,4,25.0
+fuente_anuncios,ac,bathrooms,16,5,31.25
+fuente_anuncios,ac,half_bathrooms,16,11,68.75
+fuente_anuncios,ac,parking_spaces,16,6,37.5
+fuente_anuncios,ac,age_raw,16,7,43.75
+fuente_anuncios,ac,age_years,16,7,43.75
+fuente_anuncios,ac,construction_year,16,13,81.25
+fuente_anuncios,ac,floors,16,15,93.75
+fuente_anuncios,ac,property_condition,16,14,87.5
+fuente_anuncios,ac,hoa_monthly_usd,16,9,56.25
+fuente_anuncios,ac,province,16,16,100.0
+fuente_anuncios,ac,city,16,2,12.5
+fuente_anuncios,ac,parish,16,15,93.75
+fuente_anuncios,ac,sector_raw,16,7,43.75
+fuente_anuncios,ac,sector_normalized,16,0,0.0
+fuente_anuncios,ac,neighborhood,16,7,43.75
+fuente_anuncios,ac,latitude,16,16,100.0
+fuente_anuncios,ac,longitude,16,16,100.0
+fuente_anuncios,ac,location_status,16,0,0.0
+fuente_anuncios,ac,location_confidence,16,0,0.0
+fuente_anuncios,ac,location_evidence,16,0,0.0
+fuente_anuncios,ac,location_precision,16,0,0.0
+fuente_anuncios,ac,features_json,16,0,0.0
+fuente_anuncios,ac,missing_fields,16,0,0.0
+fuente_anuncios,ac,quality_flags,16,0,0.0
+fuente_anuncios,ac,validation_errors,16,0,0.0
+fuente_anuncios,ac,classification_confidence,16,0,0.0
+fuente_anuncios,ac,inclusion_status,16,0,0.0
+fuente_anuncios,ac,exclusion_reason,16,1,6.25
+fuente_anuncios,ac,gated,16,16,100.0
+fuente_anuncios,ac,security_24h,16,16,100.0
+fuente_anuncios,ac,garden,16,16,100.0
+fuente_anuncios,ac,patio,16,16,100.0
+fuente_anuncios,ac,terrace,16,16,100.0
+fuente_anuncios,ac,balcony,16,14,87.5
+fuente_anuncios,ac,storage,16,16,100.0
+fuente_anuncios,ac,communal_area,16,8,50.0
+fuente_anuncios,ac,elevator,16,11,68.75
+fuente_anuncios,ac,pool,16,13,81.25
+fuente_anuncios,ac,gym,16,14,87.5
+fuente_anuncios,ac,green_areas,16,16,100.0
+fuente_anuncios,ac,furnished,16,16,100.0
+fuente_anuncios,geo,internal_id,1956,0,0.0
+fuente_anuncios,geo,listing_id,1956,0,0.0
+fuente_anuncios,geo,source,1956,0,0.0
+fuente_anuncios,geo,source_listing_id,1956,0,0.0
+fuente_anuncios,geo,url,1956,0,0.0
+fuente_anuncios,geo,canonical_url,1956,0,0.0
+fuente_anuncios,geo,scraped_at_utc,1956,0,0.0
+fuente_anuncios,geo,scraped_at_local,1956,0,0.0
+fuente_anuncios,geo,published_at,1956,0,0.0
+fuente_anuncios,geo,updated_at,1956,0,0.0
+fuente_anuncios,geo,run_id,1956,0,0.0
+fuente_anuncios,geo,search_query_id,1956,0,0.0
+fuente_anuncios,geo,extractor_version,1956,0,0.0
+fuente_anuncios,geo,extraction_status,1956,0,0.0
+fuente_anuncios,geo,content_hash,1956,0,0.0
+fuente_anuncios,geo,title,1956,0,0.0
+fuente_anuncios,geo,description,1956,43,2.2
+fuente_anuncios,geo,property_type_raw,1956,0,0.0
+fuente_anuncios,geo,property_type,1956,0,0.0
+fuente_anuncios,geo,operation_raw,1956,0,0.0
+fuente_anuncios,geo,operation,1956,0,0.0
+fuente_anuncios,geo,price_raw,1956,4,0.2
+fuente_anuncios,geo,price_usd,1956,67,3.43
+fuente_anuncios,geo,price_currency,1956,4,0.2
+fuente_anuncios,geo,price_qualifier,1956,0,0.0
+fuente_anuncios,geo,construction_area_raw,1956,1462,74.74
+fuente_anuncios,geo,usable_area_raw,1956,1795,91.77
+fuente_anuncios,geo,construction_m2,1956,1462,74.74
+fuente_anuncios,geo,land_area_raw,1956,1771,90.54
+fuente_anuncios,geo,land_m2,1956,1779,90.95
+fuente_anuncios,geo,total_area_raw,1956,231,11.81
+fuente_anuncios,geo,total_m2,1956,231,11.81
+fuente_anuncios,geo,usable_area_m2,1956,1795,91.77
+fuente_anuncios,geo,terrace_area_m2,1956,1888,96.52
+fuente_anuncios,geo,patio_area_m2,1956,1926,98.47
+fuente_anuncios,geo,storage_area_m2,1956,1906,97.44
+fuente_anuncios,geo,parking_area_m2,1956,1911,97.7
+fuente_anuncios,geo,bedrooms,1956,220,11.25
+fuente_anuncios,geo,bathrooms,1956,189,9.66
+fuente_anuncios,geo,half_bathrooms,1956,1762,90.08
+fuente_anuncios,geo,parking_spaces,1956,833,42.59
+fuente_anuncios,geo,age_raw,1956,1561,79.81
+fuente_anuncios,geo,age_years,1956,1666,85.17
+fuente_anuncios,geo,construction_year,1956,1885,96.37
+fuente_anuncios,geo,floors,1956,1919,98.11
+fuente_anuncios,geo,property_condition,1956,1848,94.48
+fuente_anuncios,geo,hoa_monthly_usd,1956,1740,88.96
+fuente_anuncios,geo,province,1956,4,0.2
+fuente_anuncios,geo,city,1956,4,0.2
+fuente_anuncios,geo,parish,1956,60,3.07
+fuente_anuncios,geo,sector_raw,1956,1002,51.23
+fuente_anuncios,geo,sector_normalized,1956,0,0.0
+fuente_anuncios,geo,neighborhood,1956,1002,51.23
+fuente_anuncios,geo,latitude,1956,4,0.2
+fuente_anuncios,geo,longitude,1956,4,0.2
+fuente_anuncios,geo,location_status,1956,0,0.0
+fuente_anuncios,geo,location_confidence,1956,0,0.0
+fuente_anuncios,geo,location_evidence,1956,0,0.0
+fuente_anuncios,geo,location_precision,1956,0,0.0
+fuente_anuncios,geo,features_json,1956,0,0.0
+fuente_anuncios,geo,missing_fields,1956,0,0.0
+fuente_anuncios,geo,quality_flags,1956,0,0.0
+fuente_anuncios,geo,validation_errors,1956,0,0.0
+fuente_anuncios,geo,classification_confidence,1956,0,0.0
+fuente_anuncios,geo,inclusion_status,1956,0,0.0
+fuente_anuncios,geo,exclusion_reason,1956,760,38.85
+fuente_anuncios,geo,gated,1956,1956,100.0
+fuente_anuncios,geo,security_24h,1956,1949,99.64
+fuente_anuncios,geo,garden,1956,1923,98.31
+fuente_anuncios,geo,patio,1956,1880,96.11
+fuente_anuncios,geo,terrace,1956,1872,95.71
+fuente_anuncios,geo,balcony,1956,1874,95.81
+fuente_anuncios,geo,storage,1956,1935,98.93
+fuente_anuncios,geo,communal_area,1956,1956,100.0
+fuente_anuncios,geo,elevator,1956,1793,91.67
+fuente_anuncios,geo,pool,1956,1925,98.42
+fuente_anuncios,geo,gym,1956,1944,99.39
+fuente_anuncios,geo,green_areas,1956,1934,98.88
+fuente_anuncios,geo,furnished,1956,1956,100.0
+fuente_anuncios,virtux,internal_id,30,0,0.0
+fuente_anuncios,virtux,listing_id,30,0,0.0
+fuente_anuncios,virtux,source,30,0,0.0
+fuente_anuncios,virtux,source_listing_id,30,1,3.33
+fuente_anuncios,virtux,url,30,0,0.0
+fuente_anuncios,virtux,canonical_url,30,0,0.0
+fuente_anuncios,virtux,scraped_at_utc,30,0,0.0
+fuente_anuncios,virtux,scraped_at_local,30,0,0.0
+fuente_anuncios,virtux,published_at,30,30,100.0
+fuente_anuncios,virtux,updated_at,30,0,0.0
+fuente_anuncios,virtux,run_id,30,0,0.0
+fuente_anuncios,virtux,search_query_id,30,0,0.0
+fuente_anuncios,virtux,extractor_version,30,0,0.0
+fuente_anuncios,virtux,extraction_status,30,0,0.0
+fuente_anuncios,virtux,content_hash,30,0,0.0
+fuente_anuncios,virtux,title,30,0,0.0
+fuente_anuncios,virtux,description,30,0,0.0
+fuente_anuncios,virtux,property_type_raw,30,0,0.0
+fuente_anuncios,virtux,property_type,30,0,0.0
+fuente_anuncios,virtux,operation_raw,30,0,0.0
+fuente_anuncios,virtux,operation,30,0,0.0
+fuente_anuncios,virtux,price_raw,30,0,0.0
+fuente_anuncios,virtux,price_usd,30,2,6.67
+fuente_anuncios,virtux,price_currency,30,0,0.0
+fuente_anuncios,virtux,price_qualifier,30,0,0.0
+fuente_anuncios,virtux,construction_area_raw,30,19,63.33
+fuente_anuncios,virtux,usable_area_raw,30,25,83.33
+fuente_anuncios,virtux,construction_m2,30,19,63.33
+fuente_anuncios,virtux,land_area_raw,30,22,73.33
+fuente_anuncios,virtux,land_m2,30,23,76.67
+fuente_anuncios,virtux,total_area_raw,30,0,0.0
+fuente_anuncios,virtux,total_m2,30,0,0.0
+fuente_anuncios,virtux,usable_area_m2,30,25,83.33
+fuente_anuncios,virtux,terrace_area_m2,30,28,93.33
+fuente_anuncios,virtux,patio_area_m2,30,29,96.67
+fuente_anuncios,virtux,storage_area_m2,30,30,100.0
+fuente_anuncios,virtux,parking_area_m2,30,28,93.33
+fuente_anuncios,virtux,bedrooms,30,8,26.67
+fuente_anuncios,virtux,bathrooms,30,7,23.33
+fuente_anuncios,virtux,half_bathrooms,30,23,76.67
+fuente_anuncios,virtux,parking_spaces,30,9,30.0
+fuente_anuncios,virtux,age_raw,30,9,30.0
+fuente_anuncios,virtux,age_years,30,9,30.0
+fuente_anuncios,virtux,construction_year,30,9,30.0
+fuente_anuncios,virtux,floors,30,30,100.0
+fuente_anuncios,virtux,property_condition,30,29,96.67
+fuente_anuncios,virtux,hoa_monthly_usd,30,25,83.33
+fuente_anuncios,virtux,province,30,0,0.0
+fuente_anuncios,virtux,city,30,0,0.0
+fuente_anuncios,virtux,parish,30,10,33.33
+fuente_anuncios,virtux,sector_raw,30,1,3.33
+fuente_anuncios,virtux,sector_normalized,30,0,0.0
+fuente_anuncios,virtux,neighborhood,30,1,3.33
+fuente_anuncios,virtux,latitude,30,0,0.0
+fuente_anuncios,virtux,longitude,30,0,0.0
+fuente_anuncios,virtux,location_status,30,0,0.0
+fuente_anuncios,virtux,location_confidence,30,0,0.0
+fuente_anuncios,virtux,location_evidence,30,0,0.0
+fuente_anuncios,virtux,location_precision,30,0,0.0
+fuente_anuncios,virtux,features_json,30,0,0.0
+fuente_anuncios,virtux,missing_fields,30,0,0.0
+fuente_anuncios,virtux,quality_flags,30,0,0.0
+fuente_anuncios,virtux,validation_errors,30,0,0.0
+fuente_anuncios,virtux,classification_confidence,30,0,0.0
+fuente_anuncios,virtux,inclusion_status,30,0,0.0
+fuente_anuncios,virtux,exclusion_reason,30,5,16.67
+fuente_anuncios,virtux,gated,30,30,100.0
+fuente_anuncios,virtux,security_24h,30,30,100.0
+fuente_anuncios,virtux,garden,30,25,83.33
+fuente_anuncios,virtux,patio,30,30,100.0
+fuente_anuncios,virtux,terrace,30,29,96.67
+fuente_anuncios,virtux,balcony,30,23,76.67
+fuente_anuncios,virtux,storage,30,29,96.67
+fuente_anuncios,virtux,communal_area,30,30,100.0
+fuente_anuncios,virtux,elevator,30,28,93.33
+fuente_anuncios,virtux,pool,30,27,90.0
+fuente_anuncios,virtux,gym,30,27,90.0
+fuente_anuncios,virtux,green_areas,30,19,63.33
+fuente_anuncios,virtux,furnished,30,30,100.0
+sector_final,Carcelén,internal_id,90,0,0.0
+sector_final,Carcelén,listing_id,90,0,0.0
+sector_final,Carcelén,source,90,0,0.0
+sector_final,Carcelén,source_listing_id,90,0,0.0
+sector_final,Carcelén,url,90,0,0.0
+sector_final,Carcelén,canonical_url,90,0,0.0
+sector_final,Carcelén,scraped_at_utc,90,0,0.0
+sector_final,Carcelén,scraped_at_local,90,0,0.0
+sector_final,Carcelén,published_at,90,0,0.0
+sector_final,Carcelén,updated_at,90,0,0.0
+sector_final,Carcelén,run_id,90,0,0.0
+sector_final,Carcelén,search_query_id,90,0,0.0
+sector_final,Carcelén,extractor_version,90,0,0.0
+sector_final,Carcelén,extraction_status,90,0,0.0
+sector_final,Carcelén,content_hash,90,0,0.0
+sector_final,Carcelén,title,90,0,0.0
+sector_final,Carcelén,description,90,2,2.22
+sector_final,Carcelén,property_type_raw,90,0,0.0
+sector_final,Carcelén,property_type,90,0,0.0
+sector_final,Carcelén,operation_raw,90,0,0.0
+sector_final,Carcelén,operation,90,0,0.0
+sector_final,Carcelén,price_raw,90,0,0.0
+sector_final,Carcelén,price_usd,90,0,0.0
+sector_final,Carcelén,price_currency,90,0,0.0
+sector_final,Carcelén,price_qualifier,90,0,0.0
+sector_final,Carcelén,construction_area_raw,90,69,76.67
+sector_final,Carcelén,usable_area_raw,90,86,95.56
+sector_final,Carcelén,construction_m2,90,69,76.67
+sector_final,Carcelén,land_area_raw,90,86,95.56
+sector_final,Carcelén,land_m2,90,86,95.56
+sector_final,Carcelén,total_area_raw,90,1,1.11
+sector_final,Carcelén,total_m2,90,1,1.11
+sector_final,Carcelén,usable_area_m2,90,86,95.56
+sector_final,Carcelén,terrace_area_m2,90,88,97.78
+sector_final,Carcelén,patio_area_m2,90,88,97.78
+sector_final,Carcelén,storage_area_m2,90,89,98.89
+sector_final,Carcelén,parking_area_m2,90,90,100.0
+sector_final,Carcelén,bedrooms,90,1,1.11
+sector_final,Carcelén,bathrooms,90,0,0.0
+sector_final,Carcelén,half_bathrooms,90,76,84.44
+sector_final,Carcelén,parking_spaces,90,44,48.89
+sector_final,Carcelén,age_raw,90,74,82.22
+sector_final,Carcelén,age_years,90,77,85.56
+sector_final,Carcelén,construction_year,90,86,95.56
+sector_final,Carcelén,floors,90,87,96.67
+sector_final,Carcelén,property_condition,90,87,96.67
+sector_final,Carcelén,hoa_monthly_usd,90,79,87.78
+sector_final,Carcelén,province,90,0,0.0
+sector_final,Carcelén,city,90,0,0.0
+sector_final,Carcelén,parish,90,0,0.0
+sector_final,Carcelén,sector_raw,90,72,80.0
+sector_final,Carcelén,sector_normalized,90,0,0.0
+sector_final,Carcelén,neighborhood,90,72,80.0
+sector_final,Carcelén,latitude,90,0,0.0
+sector_final,Carcelén,longitude,90,0,0.0
+sector_final,Carcelén,location_status,90,0,0.0
+sector_final,Carcelén,location_confidence,90,0,0.0
+sector_final,Carcelén,location_evidence,90,0,0.0
+sector_final,Carcelén,location_precision,90,0,0.0
+sector_final,Carcelén,features_json,90,0,0.0
+sector_final,Carcelén,missing_fields,90,0,0.0
+sector_final,Carcelén,quality_flags,90,0,0.0
+sector_final,Carcelén,validation_errors,90,0,0.0
+sector_final,Carcelén,classification_confidence,90,0,0.0
+sector_final,Carcelén,inclusion_status,90,0,0.0
+sector_final,Carcelén,exclusion_reason,90,90,100.0
+sector_final,Carcelén,property_id,90,0,0.0
+sector_final,Carcelén,duplicate_group_id,90,90,100.0
+sector_final,Carcelén,is_representative,90,0,0.0
+sector_final,Carcelén,member_listing_ids,90,0,0.0
+sector_final,Carcelén,source_prices_json,90,0,0.0
+sector_final,Carcelén,gated,90,90,100.0
+sector_final,Carcelén,security_24h,90,90,100.0
+sector_final,Carcelén,garden,90,89,98.89
+sector_final,Carcelén,patio,90,86,95.56
+sector_final,Carcelén,terrace,90,86,95.56
+sector_final,Carcelén,balcony,90,88,97.78
+sector_final,Carcelén,storage,90,89,98.89
+sector_final,Carcelén,communal_area,90,90,100.0
+sector_final,Carcelén,elevator,90,83,92.22
+sector_final,Carcelén,pool,90,90,100.0
+sector_final,Carcelén,gym,90,89,98.89
+sector_final,Carcelén,green_areas,90,90,100.0
+sector_final,Carcelén,furnished,90,90,100.0
+sector_final,Cochapamba,internal_id,38,0,0.0
+sector_final,Cochapamba,listing_id,38,0,0.0
+sector_final,Cochapamba,source,38,0,0.0
+sector_final,Cochapamba,source_listing_id,38,0,0.0
+sector_final,Cochapamba,url,38,0,0.0
+sector_final,Cochapamba,canonical_url,38,0,0.0
+sector_final,Cochapamba,scraped_at_utc,38,0,0.0
+sector_final,Cochapamba,scraped_at_local,38,0,0.0
+sector_final,Cochapamba,published_at,38,1,2.63
+sector_final,Cochapamba,updated_at,38,0,0.0
+sector_final,Cochapamba,run_id,38,0,0.0
+sector_final,Cochapamba,search_query_id,38,0,0.0
+sector_final,Cochapamba,extractor_version,38,0,0.0
+sector_final,Cochapamba,extraction_status,38,0,0.0
+sector_final,Cochapamba,content_hash,38,0,0.0
+sector_final,Cochapamba,title,38,0,0.0
+sector_final,Cochapamba,description,38,0,0.0
+sector_final,Cochapamba,property_type_raw,38,0,0.0
+sector_final,Cochapamba,property_type,38,0,0.0
+sector_final,Cochapamba,operation_raw,38,0,0.0
+sector_final,Cochapamba,operation,38,0,0.0
+sector_final,Cochapamba,price_raw,38,0,0.0
+sector_final,Cochapamba,price_usd,38,0,0.0
+sector_final,Cochapamba,price_currency,38,0,0.0
+sector_final,Cochapamba,price_qualifier,38,0,0.0
+sector_final,Cochapamba,construction_area_raw,38,26,68.42
+sector_final,Cochapamba,usable_area_raw,38,36,94.74
+sector_final,Cochapamba,construction_m2,38,26,68.42
+sector_final,Cochapamba,land_area_raw,38,33,86.84
+sector_final,Cochapamba,land_m2,38,33,86.84
+sector_final,Cochapamba,total_area_raw,38,1,2.63
+sector_final,Cochapamba,total_m2,38,1,2.63
+sector_final,Cochapamba,usable_area_m2,38,36,94.74
+sector_final,Cochapamba,terrace_area_m2,38,37,97.37
+sector_final,Cochapamba,patio_area_m2,38,37,97.37
+sector_final,Cochapamba,storage_area_m2,38,38,100.0
+sector_final,Cochapamba,parking_area_m2,38,38,100.0
+sector_final,Cochapamba,bedrooms,38,1,2.63
+sector_final,Cochapamba,bathrooms,38,0,0.0
+sector_final,Cochapamba,half_bathrooms,38,34,89.47
+sector_final,Cochapamba,parking_spaces,38,12,31.58
+sector_final,Cochapamba,age_raw,38,29,76.32
+sector_final,Cochapamba,age_years,38,33,86.84
+sector_final,Cochapamba,construction_year,38,35,92.11
+sector_final,Cochapamba,floors,38,35,92.11
+sector_final,Cochapamba,property_condition,38,34,89.47
+sector_final,Cochapamba,hoa_monthly_usd,38,36,94.74
+sector_final,Cochapamba,province,38,0,0.0
+sector_final,Cochapamba,city,38,0,0.0
+sector_final,Cochapamba,parish,38,0,0.0
+sector_final,Cochapamba,sector_raw,38,29,76.32
+sector_final,Cochapamba,sector_normalized,38,0,0.0
+sector_final,Cochapamba,neighborhood,38,29,76.32
+sector_final,Cochapamba,latitude,38,0,0.0
+sector_final,Cochapamba,longitude,38,0,0.0
+sector_final,Cochapamba,location_status,38,0,0.0
+sector_final,Cochapamba,location_confidence,38,0,0.0
+sector_final,Cochapamba,location_evidence,38,0,0.0
+sector_final,Cochapamba,location_precision,38,0,0.0
+sector_final,Cochapamba,features_json,38,0,0.0
+sector_final,Cochapamba,missing_fields,38,0,0.0
+sector_final,Cochapamba,quality_flags,38,0,0.0
+sector_final,Cochapamba,validation_errors,38,0,0.0
+sector_final,Cochapamba,classification_confidence,38,0,0.0
+sector_final,Cochapamba,inclusion_status,38,0,0.0
+sector_final,Cochapamba,exclusion_reason,38,38,100.0
+sector_final,Cochapamba,property_id,38,0,0.0
+sector_final,Cochapamba,duplicate_group_id,38,37,97.37
+sector_final,Cochapamba,is_representative,38,0,0.0
+sector_final,Cochapamba,member_listing_ids,38,0,0.0
+sector_final,Cochapamba,source_prices_json,38,0,0.0
+sector_final,Cochapamba,gated,38,38,100.0
+sector_final,Cochapamba,security_24h,38,37,97.37
+sector_final,Cochapamba,garden,38,37,97.37
+sector_final,Cochapamba,patio,38,37,97.37
+sector_final,Cochapamba,terrace,38,36,94.74
+sector_final,Cochapamba,balcony,38,38,100.0
+sector_final,Cochapamba,storage,38,38,100.0
+sector_final,Cochapamba,communal_area,38,38,100.0
+sector_final,Cochapamba,elevator,38,35,92.11
+sector_final,Cochapamba,pool,38,38,100.0
+sector_final,Cochapamba,gym,38,38,100.0
+sector_final,Cochapamba,green_areas,38,37,97.37
+sector_final,Cochapamba,furnished,38,38,100.0
+sector_final,Comité del Pueblo,internal_id,7,0,0.0
+sector_final,Comité del Pueblo,listing_id,7,0,0.0
+sector_final,Comité del Pueblo,source,7,0,0.0
+sector_final,Comité del Pueblo,source_listing_id,7,0,0.0
+sector_final,Comité del Pueblo,url,7,0,0.0
+sector_final,Comité del Pueblo,canonical_url,7,0,0.0
+sector_final,Comité del Pueblo,scraped_at_utc,7,0,0.0
+sector_final,Comité del Pueblo,scraped_at_local,7,0,0.0
+sector_final,Comité del Pueblo,published_at,7,0,0.0
+sector_final,Comité del Pueblo,updated_at,7,0,0.0
+sector_final,Comité del Pueblo,run_id,7,0,0.0
+sector_final,Comité del Pueblo,search_query_id,7,0,0.0
+sector_final,Comité del Pueblo,extractor_version,7,0,0.0
+sector_final,Comité del Pueblo,extraction_status,7,0,0.0
+sector_final,Comité del Pueblo,content_hash,7,0,0.0
+sector_final,Comité del Pueblo,title,7,0,0.0
+sector_final,Comité del Pueblo,description,7,1,14.29
+sector_final,Comité del Pueblo,property_type_raw,7,0,0.0
+sector_final,Comité del Pueblo,property_type,7,0,0.0
+sector_final,Comité del Pueblo,operation_raw,7,0,0.0
+sector_final,Comité del Pueblo,operation,7,0,0.0
+sector_final,Comité del Pueblo,price_raw,7,0,0.0
+sector_final,Comité del Pueblo,price_usd,7,0,0.0
+sector_final,Comité del Pueblo,price_currency,7,0,0.0
+sector_final,Comité del Pueblo,price_qualifier,7,0,0.0
+sector_final,Comité del Pueblo,construction_area_raw,7,6,85.71
+sector_final,Comité del Pueblo,usable_area_raw,7,6,85.71
+sector_final,Comité del Pueblo,construction_m2,7,6,85.71
+sector_final,Comité del Pueblo,land_area_raw,7,7,100.0
+sector_final,Comité del Pueblo,land_m2,7,7,100.0
+sector_final,Comité del Pueblo,total_area_raw,7,0,0.0
+sector_final,Comité del Pueblo,total_m2,7,0,0.0
+sector_final,Comité del Pueblo,usable_area_m2,7,6,85.71
+sector_final,Comité del Pueblo,terrace_area_m2,7,7,100.0
+sector_final,Comité del Pueblo,patio_area_m2,7,7,100.0
+sector_final,Comité del Pueblo,storage_area_m2,7,7,100.0
+sector_final,Comité del Pueblo,parking_area_m2,7,6,85.71
+sector_final,Comité del Pueblo,bedrooms,7,0,0.0
+sector_final,Comité del Pueblo,bathrooms,7,0,0.0
+sector_final,Comité del Pueblo,half_bathrooms,7,6,85.71
+sector_final,Comité del Pueblo,parking_spaces,7,4,57.14
+sector_final,Comité del Pueblo,age_raw,7,6,85.71
+sector_final,Comité del Pueblo,age_years,7,6,85.71
+sector_final,Comité del Pueblo,construction_year,7,7,100.0
+sector_final,Comité del Pueblo,floors,7,6,85.71
+sector_final,Comité del Pueblo,property_condition,7,7,100.0
+sector_final,Comité del Pueblo,hoa_monthly_usd,7,6,85.71
+sector_final,Comité del Pueblo,province,7,0,0.0
+sector_final,Comité del Pueblo,city,7,0,0.0
+sector_final,Comité del Pueblo,parish,7,0,0.0
+sector_final,Comité del Pueblo,sector_raw,7,6,85.71
+sector_final,Comité del Pueblo,sector_normalized,7,0,0.0
+sector_final,Comité del Pueblo,neighborhood,7,6,85.71
+sector_final,Comité del Pueblo,latitude,7,0,0.0
+sector_final,Comité del Pueblo,longitude,7,0,0.0
+sector_final,Comité del Pueblo,location_status,7,0,0.0
+sector_final,Comité del Pueblo,location_confidence,7,0,0.0
+sector_final,Comité del Pueblo,location_evidence,7,0,0.0
+sector_final,Comité del Pueblo,location_precision,7,0,0.0
+sector_final,Comité del Pueblo,features_json,7,0,0.0
+sector_final,Comité del Pueblo,missing_fields,7,0,0.0
+sector_final,Comité del Pueblo,quality_flags,7,0,0.0
+sector_final,Comité del Pueblo,validation_errors,7,0,0.0
+sector_final,Comité del Pueblo,classification_confidence,7,0,0.0
+sector_final,Comité del Pueblo,inclusion_status,7,0,0.0
+sector_final,Comité del Pueblo,exclusion_reason,7,7,100.0
+sector_final,Comité del Pueblo,property_id,7,0,0.0
+sector_final,Comité del Pueblo,duplicate_group_id,7,7,100.0
+sector_final,Comité del Pueblo,is_representative,7,0,0.0
+sector_final,Comité del Pueblo,member_listing_ids,7,0,0.0
+sector_final,Comité del Pueblo,source_prices_json,7,0,0.0
+sector_final,Comité del Pueblo,gated,7,7,100.0
+sector_final,Comité del Pueblo,security_24h,7,7,100.0
+sector_final,Comité del Pueblo,garden,7,7,100.0
+sector_final,Comité del Pueblo,patio,7,6,85.71
+sector_final,Comité del Pueblo,terrace,7,7,100.0
+sector_final,Comité del Pueblo,balcony,7,7,100.0
+sector_final,Comité del Pueblo,storage,7,7,100.0
+sector_final,Comité del Pueblo,communal_area,7,7,100.0
+sector_final,Comité del Pueblo,elevator,7,7,100.0
+sector_final,Comité del Pueblo,pool,7,7,100.0
+sector_final,Comité del Pueblo,gym,7,7,100.0
+sector_final,Comité del Pueblo,green_areas,7,7,100.0
+sector_final,Comité del Pueblo,furnished,7,7,100.0
+sector_final,Cotocollao,internal_id,24,0,0.0
+sector_final,Cotocollao,listing_id,24,0,0.0
+sector_final,Cotocollao,source,24,0,0.0
+sector_final,Cotocollao,source_listing_id,24,0,0.0
+sector_final,Cotocollao,url,24,0,0.0
+sector_final,Cotocollao,canonical_url,24,0,0.0
+sector_final,Cotocollao,scraped_at_utc,24,0,0.0
+sector_final,Cotocollao,scraped_at_local,24,0,0.0
+sector_final,Cotocollao,published_at,24,0,0.0
+sector_final,Cotocollao,updated_at,24,0,0.0
+sector_final,Cotocollao,run_id,24,0,0.0
+sector_final,Cotocollao,search_query_id,24,0,0.0
+sector_final,Cotocollao,extractor_version,24,0,0.0
+sector_final,Cotocollao,extraction_status,24,0,0.0
+sector_final,Cotocollao,content_hash,24,0,0.0
+sector_final,Cotocollao,title,24,0,0.0
+sector_final,Cotocollao,description,24,1,4.17
+sector_final,Cotocollao,property_type_raw,24,0,0.0
+sector_final,Cotocollao,property_type,24,0,0.0
+sector_final,Cotocollao,operation_raw,24,0,0.0
+sector_final,Cotocollao,operation,24,0,0.0
+sector_final,Cotocollao,price_raw,24,0,0.0
+sector_final,Cotocollao,price_usd,24,0,0.0
+sector_final,Cotocollao,price_currency,24,0,0.0
+sector_final,Cotocollao,price_qualifier,24,0,0.0
+sector_final,Cotocollao,construction_area_raw,24,16,66.67
+sector_final,Cotocollao,usable_area_raw,24,23,95.83
+sector_final,Cotocollao,construction_m2,24,16,66.67
+sector_final,Cotocollao,land_area_raw,24,24,100.0
+sector_final,Cotocollao,land_m2,24,24,100.0
+sector_final,Cotocollao,total_area_raw,24,0,0.0
+sector_final,Cotocollao,total_m2,24,0,0.0
+sector_final,Cotocollao,usable_area_m2,24,23,95.83
+sector_final,Cotocollao,terrace_area_m2,24,24,100.0
+sector_final,Cotocollao,patio_area_m2,24,24,100.0
+sector_final,Cotocollao,storage_area_m2,24,24,100.0
+sector_final,Cotocollao,parking_area_m2,24,23,95.83
+sector_final,Cotocollao,bedrooms,24,0,0.0
+sector_final,Cotocollao,bathrooms,24,0,0.0
+sector_final,Cotocollao,half_bathrooms,24,24,100.0
+sector_final,Cotocollao,parking_spaces,24,16,66.67
+sector_final,Cotocollao,age_raw,24,15,62.5
+sector_final,Cotocollao,age_years,24,22,91.67
+sector_final,Cotocollao,construction_year,24,24,100.0
+sector_final,Cotocollao,floors,24,24,100.0
+sector_final,Cotocollao,property_condition,24,17,70.83
+sector_final,Cotocollao,hoa_monthly_usd,24,23,95.83
+sector_final,Cotocollao,province,24,0,0.0
+sector_final,Cotocollao,city,24,0,0.0
+sector_final,Cotocollao,parish,24,0,0.0
+sector_final,Cotocollao,sector_raw,24,23,95.83
+sector_final,Cotocollao,sector_normalized,24,0,0.0
+sector_final,Cotocollao,neighborhood,24,23,95.83
+sector_final,Cotocollao,latitude,24,0,0.0
+sector_final,Cotocollao,longitude,24,0,0.0
+sector_final,Cotocollao,location_status,24,0,0.0
+sector_final,Cotocollao,location_confidence,24,0,0.0
+sector_final,Cotocollao,location_evidence,24,0,0.0
+sector_final,Cotocollao,location_precision,24,0,0.0
+sector_final,Cotocollao,features_json,24,0,0.0
+sector_final,Cotocollao,missing_fields,24,0,0.0
+sector_final,Cotocollao,quality_flags,24,0,0.0
+sector_final,Cotocollao,validation_errors,24,0,0.0
+sector_final,Cotocollao,classification_confidence,24,0,0.0
+sector_final,Cotocollao,inclusion_status,24,0,0.0
+sector_final,Cotocollao,exclusion_reason,24,24,100.0
+sector_final,Cotocollao,property_id,24,0,0.0
+sector_final,Cotocollao,duplicate_group_id,24,24,100.0
+sector_final,Cotocollao,is_representative,24,0,0.0
+sector_final,Cotocollao,member_listing_ids,24,0,0.0
+sector_final,Cotocollao,source_prices_json,24,0,0.0
+sector_final,Cotocollao,gated,24,24,100.0
+sector_final,Cotocollao,security_24h,24,24,100.0
+sector_final,Cotocollao,garden,24,24,100.0
+sector_final,Cotocollao,patio,24,24,100.0
+sector_final,Cotocollao,terrace,24,24,100.0
+sector_final,Cotocollao,balcony,24,24,100.0
+sector_final,Cotocollao,storage,24,24,100.0
+sector_final,Cotocollao,communal_area,24,24,100.0
+sector_final,Cotocollao,elevator,24,22,91.67
+sector_final,Cotocollao,pool,24,24,100.0
+sector_final,Cotocollao,gym,24,24,100.0
+sector_final,Cotocollao,green_areas,24,24,100.0
+sector_final,Cotocollao,furnished,24,24,100.0
+sector_final,El Bosque,internal_id,37,0,0.0
+sector_final,El Bosque,listing_id,37,0,0.0
+sector_final,El Bosque,source,37,0,0.0
+sector_final,El Bosque,source_listing_id,37,0,0.0
+sector_final,El Bosque,url,37,0,0.0
+sector_final,El Bosque,canonical_url,37,0,0.0
+sector_final,El Bosque,scraped_at_utc,37,0,0.0
+sector_final,El Bosque,scraped_at_local,37,0,0.0
+sector_final,El Bosque,published_at,37,0,0.0
+sector_final,El Bosque,updated_at,37,0,0.0
+sector_final,El Bosque,run_id,37,0,0.0
+sector_final,El Bosque,search_query_id,37,0,0.0
+sector_final,El Bosque,extractor_version,37,0,0.0
+sector_final,El Bosque,extraction_status,37,0,0.0
+sector_final,El Bosque,content_hash,37,0,0.0
+sector_final,El Bosque,title,37,0,0.0
+sector_final,El Bosque,description,37,1,2.7
+sector_final,El Bosque,property_type_raw,37,0,0.0
+sector_final,El Bosque,property_type,37,0,0.0
+sector_final,El Bosque,operation_raw,37,0,0.0
+sector_final,El Bosque,operation,37,0,0.0
+sector_final,El Bosque,price_raw,37,0,0.0
+sector_final,El Bosque,price_usd,37,0,0.0
+sector_final,El Bosque,price_currency,37,0,0.0
+sector_final,El Bosque,price_qualifier,37,0,0.0
+sector_final,El Bosque,construction_area_raw,37,30,81.08
+sector_final,El Bosque,usable_area_raw,37,35,94.59
+sector_final,El Bosque,construction_m2,37,30,81.08
+sector_final,El Bosque,land_area_raw,37,37,100.0
+sector_final,El Bosque,land_m2,37,37,100.0
+sector_final,El Bosque,total_area_raw,37,0,0.0
+sector_final,El Bosque,total_m2,37,0,0.0
+sector_final,El Bosque,usable_area_m2,37,35,94.59
+sector_final,El Bosque,terrace_area_m2,37,36,97.3
+sector_final,El Bosque,patio_area_m2,37,35,94.59
+sector_final,El Bosque,storage_area_m2,37,36,97.3
+sector_final,El Bosque,parking_area_m2,37,37,100.0
+sector_final,El Bosque,bedrooms,37,0,0.0
+sector_final,El Bosque,bathrooms,37,0,0.0
+sector_final,El Bosque,half_bathrooms,37,33,89.19
+sector_final,El Bosque,parking_spaces,37,8,21.62
+sector_final,El Bosque,age_raw,37,31,83.78
+sector_final,El Bosque,age_years,37,33,89.19
+sector_final,El Bosque,construction_year,37,35,94.59
+sector_final,El Bosque,floors,37,37,100.0
+sector_final,El Bosque,property_condition,37,35,94.59
+sector_final,El Bosque,hoa_monthly_usd,37,34,91.89
+sector_final,El Bosque,province,37,0,0.0
+sector_final,El Bosque,city,37,0,0.0
+sector_final,El Bosque,parish,37,0,0.0
+sector_final,El Bosque,sector_raw,37,17,45.95
+sector_final,El Bosque,sector_normalized,37,0,0.0
+sector_final,El Bosque,neighborhood,37,17,45.95
+sector_final,El Bosque,latitude,37,0,0.0
+sector_final,El Bosque,longitude,37,0,0.0
+sector_final,El Bosque,location_status,37,0,0.0
+sector_final,El Bosque,location_confidence,37,0,0.0
+sector_final,El Bosque,location_evidence,37,0,0.0
+sector_final,El Bosque,location_precision,37,0,0.0
+sector_final,El Bosque,features_json,37,0,0.0
+sector_final,El Bosque,missing_fields,37,0,0.0
+sector_final,El Bosque,quality_flags,37,0,0.0
+sector_final,El Bosque,validation_errors,37,0,0.0
+sector_final,El Bosque,classification_confidence,37,0,0.0
+sector_final,El Bosque,inclusion_status,37,0,0.0
+sector_final,El Bosque,exclusion_reason,37,37,100.0
+sector_final,El Bosque,property_id,37,0,0.0
+sector_final,El Bosque,duplicate_group_id,37,37,100.0
+sector_final,El Bosque,is_representative,37,0,0.0
+sector_final,El Bosque,member_listing_ids,37,0,0.0
+sector_final,El Bosque,source_prices_json,37,0,0.0
+sector_final,El Bosque,gated,37,37,100.0
+sector_final,El Bosque,security_24h,37,37,100.0
+sector_final,El Bosque,garden,37,35,94.59
+sector_final,El Bosque,patio,37,34,91.89
+sector_final,El Bosque,terrace,37,36,97.3
+sector_final,El Bosque,balcony,37,35,94.59
+sector_final,El Bosque,storage,37,37,100.0
+sector_final,El Bosque,communal_area,37,37,100.0
+sector_final,El Bosque,elevator,37,33,89.19
+sector_final,El Bosque,pool,37,36,97.3
+sector_final,El Bosque,gym,37,37,100.0
+sector_final,El Bosque,green_areas,37,37,100.0
+sector_final,El Bosque,furnished,37,37,100.0
+sector_final,El Condado,internal_id,101,0,0.0
+sector_final,El Condado,listing_id,101,0,0.0
+sector_final,El Condado,source,101,0,0.0
+sector_final,El Condado,source_listing_id,101,0,0.0
+sector_final,El Condado,url,101,0,0.0
+sector_final,El Condado,canonical_url,101,0,0.0
+sector_final,El Condado,scraped_at_utc,101,0,0.0
+sector_final,El Condado,scraped_at_local,101,0,0.0
+sector_final,El Condado,published_at,101,0,0.0
+sector_final,El Condado,updated_at,101,0,0.0
+sector_final,El Condado,run_id,101,0,0.0
+sector_final,El Condado,search_query_id,101,0,0.0
+sector_final,El Condado,extractor_version,101,0,0.0
+sector_final,El Condado,extraction_status,101,0,0.0
+sector_final,El Condado,content_hash,101,0,0.0
+sector_final,El Condado,title,101,0,0.0
+sector_final,El Condado,description,101,4,3.96
+sector_final,El Condado,property_type_raw,101,0,0.0
+sector_final,El Condado,property_type,101,0,0.0
+sector_final,El Condado,operation_raw,101,0,0.0
+sector_final,El Condado,operation,101,0,0.0
+sector_final,El Condado,price_raw,101,0,0.0
+sector_final,El Condado,price_usd,101,0,0.0
+sector_final,El Condado,price_currency,101,0,0.0
+sector_final,El Condado,price_qualifier,101,0,0.0
+sector_final,El Condado,construction_area_raw,101,72,71.29
+sector_final,El Condado,usable_area_raw,101,97,96.04
+sector_final,El Condado,construction_m2,101,72,71.29
+sector_final,El Condado,land_area_raw,101,93,92.08
+sector_final,El Condado,land_m2,101,93,92.08
+sector_final,El Condado,total_area_raw,101,0,0.0
+sector_final,El Condado,total_m2,101,0,0.0
+sector_final,El Condado,usable_area_m2,101,97,96.04
+sector_final,El Condado,terrace_area_m2,101,97,96.04
+sector_final,El Condado,patio_area_m2,101,98,97.03
+sector_final,El Condado,storage_area_m2,101,98,97.03
+sector_final,El Condado,parking_area_m2,101,98,97.03
+sector_final,El Condado,bedrooms,101,1,0.99
+sector_final,El Condado,bathrooms,101,1,0.99
+sector_final,El Condado,half_bathrooms,101,85,84.16
+sector_final,El Condado,parking_spaces,101,33,32.67
+sector_final,El Condado,age_raw,101,78,77.23
+sector_final,El Condado,age_years,101,84,83.17
+sector_final,El Condado,construction_year,101,95,94.06
+sector_final,El Condado,floors,101,99,98.02
+sector_final,El Condado,property_condition,101,95,94.06
+sector_final,El Condado,hoa_monthly_usd,101,89,88.12
+sector_final,El Condado,province,101,0,0.0
+sector_final,El Condado,city,101,0,0.0
+sector_final,El Condado,parish,101,0,0.0
+sector_final,El Condado,sector_raw,101,44,43.56
+sector_final,El Condado,sector_normalized,101,0,0.0
+sector_final,El Condado,neighborhood,101,44,43.56
+sector_final,El Condado,latitude,101,0,0.0
+sector_final,El Condado,longitude,101,0,0.0
+sector_final,El Condado,location_status,101,0,0.0
+sector_final,El Condado,location_confidence,101,0,0.0
+sector_final,El Condado,location_evidence,101,0,0.0
+sector_final,El Condado,location_precision,101,0,0.0
+sector_final,El Condado,features_json,101,0,0.0
+sector_final,El Condado,missing_fields,101,0,0.0
+sector_final,El Condado,quality_flags,101,0,0.0
+sector_final,El Condado,validation_errors,101,0,0.0
+sector_final,El Condado,classification_confidence,101,0,0.0
+sector_final,El Condado,inclusion_status,101,0,0.0
+sector_final,El Condado,exclusion_reason,101,101,100.0
+sector_final,El Condado,property_id,101,0,0.0
+sector_final,El Condado,duplicate_group_id,101,100,99.01
+sector_final,El Condado,is_representative,101,0,0.0
+sector_final,El Condado,member_listing_ids,101,0,0.0
+sector_final,El Condado,source_prices_json,101,0,0.0
+sector_final,El Condado,gated,101,101,100.0
+sector_final,El Condado,security_24h,101,101,100.0
+sector_final,El Condado,garden,101,97,96.04
+sector_final,El Condado,patio,101,97,96.04
+sector_final,El Condado,terrace,101,95,94.06
+sector_final,El Condado,balcony,101,96,95.05
+sector_final,El Condado,storage,101,97,96.04
+sector_final,El Condado,communal_area,101,101,100.0
+sector_final,El Condado,elevator,101,92,91.09
+sector_final,El Condado,pool,101,99,98.02
+sector_final,El Condado,gym,101,101,100.0
+sector_final,El Condado,green_areas,101,98,97.03
+sector_final,El Condado,furnished,101,101,100.0
+sector_final,Iñaquito,internal_id,2,0,0.0
+sector_final,Iñaquito,listing_id,2,0,0.0
+sector_final,Iñaquito,source,2,0,0.0
+sector_final,Iñaquito,source_listing_id,2,0,0.0
+sector_final,Iñaquito,url,2,0,0.0
+sector_final,Iñaquito,canonical_url,2,0,0.0
+sector_final,Iñaquito,scraped_at_utc,2,0,0.0
+sector_final,Iñaquito,scraped_at_local,2,0,0.0
+sector_final,Iñaquito,published_at,2,0,0.0
+sector_final,Iñaquito,updated_at,2,0,0.0
+sector_final,Iñaquito,run_id,2,0,0.0
+sector_final,Iñaquito,search_query_id,2,0,0.0
+sector_final,Iñaquito,extractor_version,2,0,0.0
+sector_final,Iñaquito,extraction_status,2,0,0.0
+sector_final,Iñaquito,content_hash,2,0,0.0
+sector_final,Iñaquito,title,2,0,0.0
+sector_final,Iñaquito,description,2,0,0.0
+sector_final,Iñaquito,property_type_raw,2,0,0.0
+sector_final,Iñaquito,property_type,2,0,0.0
+sector_final,Iñaquito,operation_raw,2,0,0.0
+sector_final,Iñaquito,operation,2,0,0.0
+sector_final,Iñaquito,price_raw,2,0,0.0
+sector_final,Iñaquito,price_usd,2,0,0.0
+sector_final,Iñaquito,price_currency,2,0,0.0
+sector_final,Iñaquito,price_qualifier,2,0,0.0
+sector_final,Iñaquito,construction_area_raw,2,1,50.0
+sector_final,Iñaquito,usable_area_raw,2,2,100.0
+sector_final,Iñaquito,construction_m2,2,1,50.0
+sector_final,Iñaquito,land_area_raw,2,2,100.0
+sector_final,Iñaquito,land_m2,2,2,100.0
+sector_final,Iñaquito,total_area_raw,2,0,0.0
+sector_final,Iñaquito,total_m2,2,0,0.0
+sector_final,Iñaquito,usable_area_m2,2,2,100.0
+sector_final,Iñaquito,terrace_area_m2,2,1,50.0
+sector_final,Iñaquito,patio_area_m2,2,2,100.0
+sector_final,Iñaquito,storage_area_m2,2,2,100.0
+sector_final,Iñaquito,parking_area_m2,2,2,100.0
+sector_final,Iñaquito,bedrooms,2,0,0.0
+sector_final,Iñaquito,bathrooms,2,0,0.0
+sector_final,Iñaquito,half_bathrooms,2,2,100.0
+sector_final,Iñaquito,parking_spaces,2,1,50.0
+sector_final,Iñaquito,age_raw,2,2,100.0
+sector_final,Iñaquito,age_years,2,2,100.0
+sector_final,Iñaquito,construction_year,2,2,100.0
+sector_final,Iñaquito,floors,2,2,100.0
+sector_final,Iñaquito,property_condition,2,2,100.0
+sector_final,Iñaquito,hoa_monthly_usd,2,1,50.0
+sector_final,Iñaquito,province,2,0,0.0
+sector_final,Iñaquito,city,2,0,0.0
+sector_final,Iñaquito,parish,2,0,0.0
+sector_final,Iñaquito,sector_raw,2,0,0.0
+sector_final,Iñaquito,sector_normalized,2,0,0.0
+sector_final,Iñaquito,neighborhood,2,0,0.0
+sector_final,Iñaquito,latitude,2,0,0.0
+sector_final,Iñaquito,longitude,2,0,0.0
+sector_final,Iñaquito,location_status,2,0,0.0
+sector_final,Iñaquito,location_confidence,2,0,0.0
+sector_final,Iñaquito,location_evidence,2,0,0.0
+sector_final,Iñaquito,location_precision,2,0,0.0
+sector_final,Iñaquito,features_json,2,0,0.0
+sector_final,Iñaquito,missing_fields,2,0,0.0
+sector_final,Iñaquito,quality_flags,2,0,0.0
+sector_final,Iñaquito,validation_errors,2,0,0.0
+sector_final,Iñaquito,classification_confidence,2,0,0.0
+sector_final,Iñaquito,inclusion_status,2,0,0.0
+sector_final,Iñaquito,exclusion_reason,2,2,100.0
+sector_final,Iñaquito,property_id,2,0,0.0
+sector_final,Iñaquito,duplicate_group_id,2,2,100.0
+sector_final,Iñaquito,is_representative,2,0,0.0
+sector_final,Iñaquito,member_listing_ids,2,0,0.0
+sector_final,Iñaquito,source_prices_json,2,0,0.0
+sector_final,Iñaquito,gated,2,2,100.0
+sector_final,Iñaquito,security_24h,2,2,100.0
+sector_final,Iñaquito,garden,2,2,100.0
+sector_final,Iñaquito,patio,2,1,50.0
+sector_final,Iñaquito,terrace,2,2,100.0
+sector_final,Iñaquito,balcony,2,1,50.0
+sector_final,Iñaquito,storage,2,2,100.0
+sector_final,Iñaquito,communal_area,2,2,100.0
+sector_final,Iñaquito,elevator,2,1,50.0
+sector_final,Iñaquito,pool,2,2,100.0
+sector_final,Iñaquito,gym,2,2,100.0
+sector_final,Iñaquito,green_areas,2,2,100.0
+sector_final,Iñaquito,furnished,2,2,100.0
+sector_final,Jipijapa,internal_id,25,0,0.0
+sector_final,Jipijapa,listing_id,25,0,0.0
+sector_final,Jipijapa,source,25,0,0.0
+sector_final,Jipijapa,source_listing_id,25,0,0.0
+sector_final,Jipijapa,url,25,0,0.0
+sector_final,Jipijapa,canonical_url,25,0,0.0
+sector_final,Jipijapa,scraped_at_utc,25,0,0.0
+sector_final,Jipijapa,scraped_at_local,25,0,0.0
+sector_final,Jipijapa,published_at,25,0,0.0
+sector_final,Jipijapa,updated_at,25,0,0.0
+sector_final,Jipijapa,run_id,25,0,0.0
+sector_final,Jipijapa,search_query_id,25,0,0.0
+sector_final,Jipijapa,extractor_version,25,0,0.0
+sector_final,Jipijapa,extraction_status,25,0,0.0
+sector_final,Jipijapa,content_hash,25,0,0.0
+sector_final,Jipijapa,title,25,0,0.0
+sector_final,Jipijapa,description,25,0,0.0
+sector_final,Jipijapa,property_type_raw,25,0,0.0
+sector_final,Jipijapa,property_type,25,0,0.0
+sector_final,Jipijapa,operation_raw,25,0,0.0
+sector_final,Jipijapa,operation,25,0,0.0
+sector_final,Jipijapa,price_raw,25,0,0.0
+sector_final,Jipijapa,price_usd,25,0,0.0
+sector_final,Jipijapa,price_currency,25,0,0.0
+sector_final,Jipijapa,price_qualifier,25,0,0.0
+sector_final,Jipijapa,construction_area_raw,25,20,80.0
+sector_final,Jipijapa,usable_area_raw,25,23,92.0
+sector_final,Jipijapa,construction_m2,25,20,80.0
+sector_final,Jipijapa,land_area_raw,25,23,92.0
+sector_final,Jipijapa,land_m2,25,23,92.0
+sector_final,Jipijapa,total_area_raw,25,0,0.0
+sector_final,Jipijapa,total_m2,25,0,0.0
+sector_final,Jipijapa,usable_area_m2,25,23,92.0
+sector_final,Jipijapa,terrace_area_m2,25,24,96.0
+sector_final,Jipijapa,patio_area_m2,25,25,100.0
+sector_final,Jipijapa,storage_area_m2,25,24,96.0
+sector_final,Jipijapa,parking_area_m2,25,24,96.0
+sector_final,Jipijapa,bedrooms,25,0,0.0
+sector_final,Jipijapa,bathrooms,25,0,0.0
+sector_final,Jipijapa,half_bathrooms,25,22,88.0
+sector_final,Jipijapa,parking_spaces,25,14,56.0
+sector_final,Jipijapa,age_raw,25,19,76.0
+sector_final,Jipijapa,age_years,25,19,76.0
+sector_final,Jipijapa,construction_year,25,24,96.0
+sector_final,Jipijapa,floors,25,25,100.0
+sector_final,Jipijapa,property_condition,25,25,100.0
+sector_final,Jipijapa,hoa_monthly_usd,25,22,88.0
+sector_final,Jipijapa,province,25,0,0.0
+sector_final,Jipijapa,city,25,0,0.0
+sector_final,Jipijapa,parish,25,0,0.0
+sector_final,Jipijapa,sector_raw,25,16,64.0
+sector_final,Jipijapa,sector_normalized,25,0,0.0
+sector_final,Jipijapa,neighborhood,25,16,64.0
+sector_final,Jipijapa,latitude,25,0,0.0
+sector_final,Jipijapa,longitude,25,0,0.0
+sector_final,Jipijapa,location_status,25,0,0.0
+sector_final,Jipijapa,location_confidence,25,0,0.0
+sector_final,Jipijapa,location_evidence,25,0,0.0
+sector_final,Jipijapa,location_precision,25,0,0.0
+sector_final,Jipijapa,features_json,25,0,0.0
+sector_final,Jipijapa,missing_fields,25,0,0.0
+sector_final,Jipijapa,quality_flags,25,0,0.0
+sector_final,Jipijapa,validation_errors,25,0,0.0
+sector_final,Jipijapa,classification_confidence,25,0,0.0
+sector_final,Jipijapa,inclusion_status,25,0,0.0
+sector_final,Jipijapa,exclusion_reason,25,25,100.0
+sector_final,Jipijapa,property_id,25,0,0.0
+sector_final,Jipijapa,duplicate_group_id,25,25,100.0
+sector_final,Jipijapa,is_representative,25,0,0.0
+sector_final,Jipijapa,member_listing_ids,25,0,0.0
+sector_final,Jipijapa,source_prices_json,25,0,0.0
+sector_final,Jipijapa,gated,25,25,100.0
+sector_final,Jipijapa,security_24h,25,25,100.0
+sector_final,Jipijapa,garden,25,25,100.0
+sector_final,Jipijapa,patio,25,24,96.0
+sector_final,Jipijapa,terrace,25,25,100.0
+sector_final,Jipijapa,balcony,25,24,96.0
+sector_final,Jipijapa,storage,25,25,100.0
+sector_final,Jipijapa,communal_area,25,25,100.0
+sector_final,Jipijapa,elevator,25,20,80.0
+sector_final,Jipijapa,pool,25,25,100.0
+sector_final,Jipijapa,gym,25,25,100.0
+sector_final,Jipijapa,green_areas,25,25,100.0
+sector_final,Jipijapa,furnished,25,25,100.0
+sector_final,Kennedy,internal_id,58,0,0.0
+sector_final,Kennedy,listing_id,58,0,0.0
+sector_final,Kennedy,source,58,0,0.0
+sector_final,Kennedy,source_listing_id,58,0,0.0
+sector_final,Kennedy,url,58,0,0.0
+sector_final,Kennedy,canonical_url,58,0,0.0
+sector_final,Kennedy,scraped_at_utc,58,0,0.0
+sector_final,Kennedy,scraped_at_local,58,0,0.0
+sector_final,Kennedy,published_at,58,0,0.0
+sector_final,Kennedy,updated_at,58,0,0.0
+sector_final,Kennedy,run_id,58,0,0.0
+sector_final,Kennedy,search_query_id,58,0,0.0
+sector_final,Kennedy,extractor_version,58,0,0.0
+sector_final,Kennedy,extraction_status,58,0,0.0
+sector_final,Kennedy,content_hash,58,0,0.0
+sector_final,Kennedy,title,58,0,0.0
+sector_final,Kennedy,description,58,0,0.0
+sector_final,Kennedy,property_type_raw,58,0,0.0
+sector_final,Kennedy,property_type,58,0,0.0
+sector_final,Kennedy,operation_raw,58,0,0.0
+sector_final,Kennedy,operation,58,0,0.0
+sector_final,Kennedy,price_raw,58,0,0.0
+sector_final,Kennedy,price_usd,58,0,0.0
+sector_final,Kennedy,price_currency,58,0,0.0
+sector_final,Kennedy,price_qualifier,58,0,0.0
+sector_final,Kennedy,construction_area_raw,58,43,74.14
+sector_final,Kennedy,usable_area_raw,58,51,87.93
+sector_final,Kennedy,construction_m2,58,43,74.14
+sector_final,Kennedy,land_area_raw,58,56,96.55
+sector_final,Kennedy,land_m2,58,56,96.55
+sector_final,Kennedy,total_area_raw,58,1,1.72
+sector_final,Kennedy,total_m2,58,1,1.72
+sector_final,Kennedy,usable_area_m2,58,51,87.93
+sector_final,Kennedy,terrace_area_m2,58,57,98.28
+sector_final,Kennedy,patio_area_m2,58,58,100.0
+sector_final,Kennedy,storage_area_m2,58,55,94.83
+sector_final,Kennedy,parking_area_m2,58,56,96.55
+sector_final,Kennedy,bedrooms,58,1,1.72
+sector_final,Kennedy,bathrooms,58,0,0.0
+sector_final,Kennedy,half_bathrooms,58,49,84.48
+sector_final,Kennedy,parking_spaces,58,16,27.59
+sector_final,Kennedy,age_raw,58,46,79.31
+sector_final,Kennedy,age_years,58,53,91.38
+sector_final,Kennedy,construction_year,58,57,98.28
+sector_final,Kennedy,floors,58,57,98.28
+sector_final,Kennedy,property_condition,58,51,87.93
+sector_final,Kennedy,hoa_monthly_usd,58,54,93.1
+sector_final,Kennedy,province,58,0,0.0
+sector_final,Kennedy,city,58,0,0.0
+sector_final,Kennedy,parish,58,0,0.0
+sector_final,Kennedy,sector_raw,58,42,72.41
+sector_final,Kennedy,sector_normalized,58,0,0.0
+sector_final,Kennedy,neighborhood,58,42,72.41
+sector_final,Kennedy,latitude,58,0,0.0
+sector_final,Kennedy,longitude,58,0,0.0
+sector_final,Kennedy,location_status,58,0,0.0
+sector_final,Kennedy,location_confidence,58,0,0.0
+sector_final,Kennedy,location_evidence,58,0,0.0
+sector_final,Kennedy,location_precision,58,0,0.0
+sector_final,Kennedy,features_json,58,0,0.0
+sector_final,Kennedy,missing_fields,58,0,0.0
+sector_final,Kennedy,quality_flags,58,0,0.0
+sector_final,Kennedy,validation_errors,58,0,0.0
+sector_final,Kennedy,classification_confidence,58,0,0.0
+sector_final,Kennedy,inclusion_status,58,0,0.0
+sector_final,Kennedy,exclusion_reason,58,58,100.0
+sector_final,Kennedy,property_id,58,0,0.0
+sector_final,Kennedy,duplicate_group_id,58,57,98.28
+sector_final,Kennedy,is_representative,58,0,0.0
+sector_final,Kennedy,member_listing_ids,58,0,0.0
+sector_final,Kennedy,source_prices_json,58,0,0.0
+sector_final,Kennedy,gated,58,58,100.0
+sector_final,Kennedy,security_24h,58,57,98.28
+sector_final,Kennedy,garden,58,58,100.0
+sector_final,Kennedy,patio,58,54,93.1
+sector_final,Kennedy,terrace,58,55,94.83
+sector_final,Kennedy,balcony,58,56,96.55
+sector_final,Kennedy,storage,58,56,96.55
+sector_final,Kennedy,communal_area,58,58,100.0
+sector_final,Kennedy,elevator,58,51,87.93
+sector_final,Kennedy,pool,58,56,96.55
+sector_final,Kennedy,gym,58,58,100.0
+sector_final,Kennedy,green_areas,58,58,100.0
+sector_final,Kennedy,furnished,58,58,100.0
+sector_final,La Concepción,internal_id,35,0,0.0
+sector_final,La Concepción,listing_id,35,0,0.0
+sector_final,La Concepción,source,35,0,0.0
+sector_final,La Concepción,source_listing_id,35,0,0.0
+sector_final,La Concepción,url,35,0,0.0
+sector_final,La Concepción,canonical_url,35,0,0.0
+sector_final,La Concepción,scraped_at_utc,35,0,0.0
+sector_final,La Concepción,scraped_at_local,35,0,0.0
+sector_final,La Concepción,published_at,35,0,0.0
+sector_final,La Concepción,updated_at,35,0,0.0
+sector_final,La Concepción,run_id,35,0,0.0
+sector_final,La Concepción,search_query_id,35,0,0.0
+sector_final,La Concepción,extractor_version,35,0,0.0
+sector_final,La Concepción,extraction_status,35,0,0.0
+sector_final,La Concepción,content_hash,35,0,0.0
+sector_final,La Concepción,title,35,0,0.0
+sector_final,La Concepción,description,35,0,0.0
+sector_final,La Concepción,property_type_raw,35,0,0.0
+sector_final,La Concepción,property_type,35,0,0.0
+sector_final,La Concepción,operation_raw,35,0,0.0
+sector_final,La Concepción,operation,35,0,0.0
+sector_final,La Concepción,price_raw,35,0,0.0
+sector_final,La Concepción,price_usd,35,0,0.0
+sector_final,La Concepción,price_currency,35,0,0.0
+sector_final,La Concepción,price_qualifier,35,0,0.0
+sector_final,La Concepción,construction_area_raw,35,22,62.86
+sector_final,La Concepción,usable_area_raw,35,31,88.57
+sector_final,La Concepción,construction_m2,35,22,62.86
+sector_final,La Concepción,land_area_raw,35,30,85.71
+sector_final,La Concepción,land_m2,35,30,85.71
+sector_final,La Concepción,total_area_raw,35,0,0.0
+sector_final,La Concepción,total_m2,35,0,0.0
+sector_final,La Concepción,usable_area_m2,35,31,88.57
+sector_final,La Concepción,terrace_area_m2,35,34,97.14
+sector_final,La Concepción,patio_area_m2,35,35,100.0
+sector_final,La Concepción,storage_area_m2,35,35,100.0
+sector_final,La Concepción,parking_area_m2,35,34,97.14
+sector_final,La Concepción,bedrooms,35,0,0.0
+sector_final,La Concepción,bathrooms,35,0,0.0
+sector_final,La Concepción,half_bathrooms,35,28,80.0
+sector_final,La Concepción,parking_spaces,35,15,42.86
+sector_final,La Concepción,age_raw,35,29,82.86
+sector_final,La Concepción,age_years,35,31,88.57
+sector_final,La Concepción,construction_year,35,35,100.0
+sector_final,La Concepción,floors,35,35,100.0
+sector_final,La Concepción,property_condition,35,33,94.29
+sector_final,La Concepción,hoa_monthly_usd,35,33,94.29
+sector_final,La Concepción,province,35,0,0.0
+sector_final,La Concepción,city,35,0,0.0
+sector_final,La Concepción,parish,35,0,0.0
+sector_final,La Concepción,sector_raw,35,29,82.86
+sector_final,La Concepción,sector_normalized,35,0,0.0
+sector_final,La Concepción,neighborhood,35,29,82.86
+sector_final,La Concepción,latitude,35,0,0.0
+sector_final,La Concepción,longitude,35,0,0.0
+sector_final,La Concepción,location_status,35,0,0.0
+sector_final,La Concepción,location_confidence,35,0,0.0
+sector_final,La Concepción,location_evidence,35,0,0.0
+sector_final,La Concepción,location_precision,35,0,0.0
+sector_final,La Concepción,features_json,35,0,0.0
+sector_final,La Concepción,missing_fields,35,0,0.0
+sector_final,La Concepción,quality_flags,35,0,0.0
+sector_final,La Concepción,validation_errors,35,0,0.0
+sector_final,La Concepción,classification_confidence,35,0,0.0
+sector_final,La Concepción,inclusion_status,35,0,0.0
+sector_final,La Concepción,exclusion_reason,35,35,100.0
+sector_final,La Concepción,property_id,35,0,0.0
+sector_final,La Concepción,duplicate_group_id,35,35,100.0
+sector_final,La Concepción,is_representative,35,0,0.0
+sector_final,La Concepción,member_listing_ids,35,0,0.0
+sector_final,La Concepción,source_prices_json,35,0,0.0
+sector_final,La Concepción,gated,35,35,100.0
+sector_final,La Concepción,security_24h,35,35,100.0
+sector_final,La Concepción,garden,35,34,97.14
+sector_final,La Concepción,patio,35,34,97.14
+sector_final,La Concepción,terrace,35,34,97.14
+sector_final,La Concepción,balcony,35,34,97.14
+sector_final,La Concepción,storage,35,35,100.0
+sector_final,La Concepción,communal_area,35,35,100.0
+sector_final,La Concepción,elevator,35,31,88.57
+sector_final,La Concepción,pool,35,33,94.29
+sector_final,La Concepción,gym,35,35,100.0
+sector_final,La Concepción,green_areas,35,35,100.0
+sector_final,La Concepción,furnished,35,35,100.0
+sector_final,Monteserrín,internal_id,60,0,0.0
+sector_final,Monteserrín,listing_id,60,0,0.0
+sector_final,Monteserrín,source,60,0,0.0
+sector_final,Monteserrín,source_listing_id,60,0,0.0
+sector_final,Monteserrín,url,60,0,0.0
+sector_final,Monteserrín,canonical_url,60,0,0.0
+sector_final,Monteserrín,scraped_at_utc,60,0,0.0
+sector_final,Monteserrín,scraped_at_local,60,0,0.0
+sector_final,Monteserrín,published_at,60,0,0.0
+sector_final,Monteserrín,updated_at,60,0,0.0
+sector_final,Monteserrín,run_id,60,0,0.0
+sector_final,Monteserrín,search_query_id,60,0,0.0
+sector_final,Monteserrín,extractor_version,60,0,0.0
+sector_final,Monteserrín,extraction_status,60,0,0.0
+sector_final,Monteserrín,content_hash,60,0,0.0
+sector_final,Monteserrín,title,60,0,0.0
+sector_final,Monteserrín,description,60,1,1.67
+sector_final,Monteserrín,property_type_raw,60,0,0.0
+sector_final,Monteserrín,property_type,60,0,0.0
+sector_final,Monteserrín,operation_raw,60,0,0.0
+sector_final,Monteserrín,operation,60,0,0.0
+sector_final,Monteserrín,price_raw,60,0,0.0
+sector_final,Monteserrín,price_usd,60,0,0.0
+sector_final,Monteserrín,price_currency,60,0,0.0
+sector_final,Monteserrín,price_qualifier,60,0,0.0
+sector_final,Monteserrín,construction_area_raw,60,51,85.0
+sector_final,Monteserrín,usable_area_raw,60,52,86.67
+sector_final,Monteserrín,construction_m2,60,51,85.0
+sector_final,Monteserrín,land_area_raw,60,55,91.67
+sector_final,Monteserrín,land_m2,60,55,91.67
+sector_final,Monteserrín,total_area_raw,60,0,0.0
+sector_final,Monteserrín,total_m2,60,0,0.0
+sector_final,Monteserrín,usable_area_m2,60,52,86.67
+sector_final,Monteserrín,terrace_area_m2,60,54,90.0
+sector_final,Monteserrín,patio_area_m2,60,59,98.33
+sector_final,Monteserrín,storage_area_m2,60,59,98.33
+sector_final,Monteserrín,parking_area_m2,60,59,98.33
+sector_final,Monteserrín,bedrooms,60,0,0.0
+sector_final,Monteserrín,bathrooms,60,0,0.0
+sector_final,Monteserrín,half_bathrooms,60,56,93.33
+sector_final,Monteserrín,parking_spaces,60,30,50.0
+sector_final,Monteserrín,age_raw,60,47,78.33
+sector_final,Monteserrín,age_years,60,51,85.0
+sector_final,Monteserrín,construction_year,60,57,95.0
+sector_final,Monteserrín,floors,60,60,100.0
+sector_final,Monteserrín,property_condition,60,56,93.33
+sector_final,Monteserrín,hoa_monthly_usd,60,53,88.33
+sector_final,Monteserrín,province,60,0,0.0
+sector_final,Monteserrín,city,60,0,0.0
+sector_final,Monteserrín,parish,60,0,0.0
+sector_final,Monteserrín,sector_raw,60,25,41.67
+sector_final,Monteserrín,sector_normalized,60,0,0.0
+sector_final,Monteserrín,neighborhood,60,25,41.67
+sector_final,Monteserrín,latitude,60,0,0.0
+sector_final,Monteserrín,longitude,60,0,0.0
+sector_final,Monteserrín,location_status,60,0,0.0
+sector_final,Monteserrín,location_confidence,60,0,0.0
+sector_final,Monteserrín,location_evidence,60,0,0.0
+sector_final,Monteserrín,location_precision,60,0,0.0
+sector_final,Monteserrín,features_json,60,0,0.0
+sector_final,Monteserrín,missing_fields,60,0,0.0
+sector_final,Monteserrín,quality_flags,60,0,0.0
+sector_final,Monteserrín,validation_errors,60,0,0.0
+sector_final,Monteserrín,classification_confidence,60,0,0.0
+sector_final,Monteserrín,inclusion_status,60,0,0.0
+sector_final,Monteserrín,exclusion_reason,60,60,100.0
+sector_final,Monteserrín,property_id,60,0,0.0
+sector_final,Monteserrín,duplicate_group_id,60,60,100.0
+sector_final,Monteserrín,is_representative,60,0,0.0
+sector_final,Monteserrín,member_listing_ids,60,0,0.0
+sector_final,Monteserrín,source_prices_json,60,0,0.0
+sector_final,Monteserrín,gated,60,60,100.0
+sector_final,Monteserrín,security_24h,60,60,100.0
+sector_final,Monteserrín,garden,60,57,95.0
+sector_final,Monteserrín,patio,60,58,96.67
+sector_final,Monteserrín,terrace,60,54,90.0
+sector_final,Monteserrín,balcony,60,59,98.33
+sector_final,Monteserrín,storage,60,60,100.0
+sector_final,Monteserrín,communal_area,60,60,100.0
+sector_final,Monteserrín,elevator,60,56,93.33
+sector_final,Monteserrín,pool,60,60,100.0
+sector_final,Monteserrín,gym,60,59,98.33
+sector_final,Monteserrín,green_areas,60,58,96.67
+sector_final,Monteserrín,furnished,60,60,100.0
+sector_final,Ponceano,internal_id,102,0,0.0
+sector_final,Ponceano,listing_id,102,0,0.0
+sector_final,Ponceano,source,102,0,0.0
+sector_final,Ponceano,source_listing_id,102,0,0.0
+sector_final,Ponceano,url,102,0,0.0
+sector_final,Ponceano,canonical_url,102,0,0.0
+sector_final,Ponceano,scraped_at_utc,102,0,0.0
+sector_final,Ponceano,scraped_at_local,102,0,0.0
+sector_final,Ponceano,published_at,102,1,0.98
+sector_final,Ponceano,updated_at,102,1,0.98
+sector_final,Ponceano,run_id,102,0,0.0
+sector_final,Ponceano,search_query_id,102,0,0.0
+sector_final,Ponceano,extractor_version,102,0,0.0
+sector_final,Ponceano,extraction_status,102,0,0.0
+sector_final,Ponceano,content_hash,102,0,0.0
+sector_final,Ponceano,title,102,0,0.0
+sector_final,Ponceano,description,102,5,4.9
+sector_final,Ponceano,property_type_raw,102,0,0.0
+sector_final,Ponceano,property_type,102,0,0.0
+sector_final,Ponceano,operation_raw,102,0,0.0
+sector_final,Ponceano,operation,102,0,0.0
+sector_final,Ponceano,price_raw,102,0,0.0
+sector_final,Ponceano,price_usd,102,0,0.0
+sector_final,Ponceano,price_currency,102,0,0.0
+sector_final,Ponceano,price_qualifier,102,0,0.0
+sector_final,Ponceano,construction_area_raw,102,80,78.43
+sector_final,Ponceano,usable_area_raw,102,91,89.22
+sector_final,Ponceano,construction_m2,102,80,78.43
+sector_final,Ponceano,land_area_raw,102,97,95.1
+sector_final,Ponceano,land_m2,102,97,95.1
+sector_final,Ponceano,total_area_raw,102,0,0.0
+sector_final,Ponceano,total_m2,102,0,0.0
+sector_final,Ponceano,usable_area_m2,102,91,89.22
+sector_final,Ponceano,terrace_area_m2,102,98,96.08
+sector_final,Ponceano,patio_area_m2,102,98,96.08
+sector_final,Ponceano,storage_area_m2,102,99,97.06
+sector_final,Ponceano,parking_area_m2,102,99,97.06
+sector_final,Ponceano,bedrooms,102,0,0.0
+sector_final,Ponceano,bathrooms,102,0,0.0
+sector_final,Ponceano,half_bathrooms,102,92,90.2
+sector_final,Ponceano,parking_spaces,102,45,44.12
+sector_final,Ponceano,age_raw,102,80,78.43
+sector_final,Ponceano,age_years,102,83,81.37
+sector_final,Ponceano,construction_year,102,97,95.1
+sector_final,Ponceano,floors,102,101,99.02
+sector_final,Ponceano,property_condition,102,99,97.06
+sector_final,Ponceano,hoa_monthly_usd,102,90,88.24
+sector_final,Ponceano,province,102,1,0.98
+sector_final,Ponceano,city,102,0,0.0
+sector_final,Ponceano,parish,102,0,0.0
+sector_final,Ponceano,sector_raw,102,45,44.12
+sector_final,Ponceano,sector_normalized,102,0,0.0
+sector_final,Ponceano,neighborhood,102,45,44.12
+sector_final,Ponceano,latitude,102,1,0.98
+sector_final,Ponceano,longitude,102,1,0.98
+sector_final,Ponceano,location_status,102,0,0.0
+sector_final,Ponceano,location_confidence,102,0,0.0
+sector_final,Ponceano,location_evidence,102,0,0.0
+sector_final,Ponceano,location_precision,102,0,0.0
+sector_final,Ponceano,features_json,102,0,0.0
+sector_final,Ponceano,missing_fields,102,0,0.0
+sector_final,Ponceano,quality_flags,102,0,0.0
+sector_final,Ponceano,validation_errors,102,0,0.0
+sector_final,Ponceano,classification_confidence,102,0,0.0
+sector_final,Ponceano,inclusion_status,102,0,0.0
+sector_final,Ponceano,exclusion_reason,102,102,100.0
+sector_final,Ponceano,property_id,102,0,0.0
+sector_final,Ponceano,duplicate_group_id,102,100,98.04
+sector_final,Ponceano,is_representative,102,0,0.0
+sector_final,Ponceano,member_listing_ids,102,0,0.0
+sector_final,Ponceano,source_prices_json,102,0,0.0
+sector_final,Ponceano,gated,102,102,100.0
+sector_final,Ponceano,security_24h,102,102,100.0
+sector_final,Ponceano,garden,102,101,99.02
+sector_final,Ponceano,patio,102,99,97.06
+sector_final,Ponceano,terrace,102,98,96.08
+sector_final,Ponceano,balcony,102,99,97.06
+sector_final,Ponceano,storage,102,100,98.04
+sector_final,Ponceano,communal_area,102,101,99.02
+sector_final,Ponceano,elevator,102,87,85.29
+sector_final,Ponceano,pool,102,101,99.02
+sector_final,Ponceano,gym,102,100,98.04
+sector_final,Ponceano,green_areas,102,100,98.04
+sector_final,Ponceano,furnished,102,102,100.0
+sector_final,Ponceano Alto,internal_id,6,0,0.0
+sector_final,Ponceano Alto,listing_id,6,0,0.0
+sector_final,Ponceano Alto,source,6,0,0.0
+sector_final,Ponceano Alto,source_listing_id,6,0,0.0
+sector_final,Ponceano Alto,url,6,0,0.0
+sector_final,Ponceano Alto,canonical_url,6,0,0.0
+sector_final,Ponceano Alto,scraped_at_utc,6,0,0.0
+sector_final,Ponceano Alto,scraped_at_local,6,0,0.0
+sector_final,Ponceano Alto,published_at,6,0,0.0
+sector_final,Ponceano Alto,updated_at,6,0,0.0
+sector_final,Ponceano Alto,run_id,6,0,0.0
+sector_final,Ponceano Alto,search_query_id,6,0,0.0
+sector_final,Ponceano Alto,extractor_version,6,0,0.0
+sector_final,Ponceano Alto,extraction_status,6,0,0.0
+sector_final,Ponceano Alto,content_hash,6,0,0.0
+sector_final,Ponceano Alto,title,6,0,0.0
+sector_final,Ponceano Alto,description,6,0,0.0
+sector_final,Ponceano Alto,property_type_raw,6,0,0.0
+sector_final,Ponceano Alto,property_type,6,0,0.0
+sector_final,Ponceano Alto,operation_raw,6,0,0.0
+sector_final,Ponceano Alto,operation,6,0,0.0
+sector_final,Ponceano Alto,price_raw,6,0,0.0
+sector_final,Ponceano Alto,price_usd,6,0,0.0
+sector_final,Ponceano Alto,price_currency,6,0,0.0
+sector_final,Ponceano Alto,price_qualifier,6,0,0.0
+sector_final,Ponceano Alto,construction_area_raw,6,4,66.67
+sector_final,Ponceano Alto,usable_area_raw,6,3,50.0
+sector_final,Ponceano Alto,construction_m2,6,4,66.67
+sector_final,Ponceano Alto,land_area_raw,6,6,100.0
+sector_final,Ponceano Alto,land_m2,6,6,100.0
+sector_final,Ponceano Alto,total_area_raw,6,0,0.0
+sector_final,Ponceano Alto,total_m2,6,0,0.0
+sector_final,Ponceano Alto,usable_area_m2,6,3,50.0
+sector_final,Ponceano Alto,terrace_area_m2,6,6,100.0
+sector_final,Ponceano Alto,patio_area_m2,6,6,100.0
+sector_final,Ponceano Alto,storage_area_m2,6,6,100.0
+sector_final,Ponceano Alto,parking_area_m2,6,6,100.0
+sector_final,Ponceano Alto,bedrooms,6,0,0.0
+sector_final,Ponceano Alto,bathrooms,6,0,0.0
+sector_final,Ponceano Alto,half_bathrooms,6,5,83.33
+sector_final,Ponceano Alto,parking_spaces,6,1,16.67
+sector_final,Ponceano Alto,age_raw,6,5,83.33
+sector_final,Ponceano Alto,age_years,6,6,100.0
+sector_final,Ponceano Alto,construction_year,6,6,100.0
+sector_final,Ponceano Alto,floors,6,6,100.0
+sector_final,Ponceano Alto,property_condition,6,5,83.33
+sector_final,Ponceano Alto,hoa_monthly_usd,6,6,100.0
+sector_final,Ponceano Alto,province,6,0,0.0
+sector_final,Ponceano Alto,city,6,0,0.0
+sector_final,Ponceano Alto,parish,6,0,0.0
+sector_final,Ponceano Alto,sector_raw,6,1,16.67
+sector_final,Ponceano Alto,sector_normalized,6,0,0.0
+sector_final,Ponceano Alto,neighborhood,6,1,16.67
+sector_final,Ponceano Alto,latitude,6,0,0.0
+sector_final,Ponceano Alto,longitude,6,0,0.0
+sector_final,Ponceano Alto,location_status,6,0,0.0
+sector_final,Ponceano Alto,location_confidence,6,0,0.0
+sector_final,Ponceano Alto,location_evidence,6,0,0.0
+sector_final,Ponceano Alto,location_precision,6,0,0.0
+sector_final,Ponceano Alto,features_json,6,0,0.0
+sector_final,Ponceano Alto,missing_fields,6,0,0.0
+sector_final,Ponceano Alto,quality_flags,6,0,0.0
+sector_final,Ponceano Alto,validation_errors,6,0,0.0
+sector_final,Ponceano Alto,classification_confidence,6,0,0.0
+sector_final,Ponceano Alto,inclusion_status,6,0,0.0
+sector_final,Ponceano Alto,exclusion_reason,6,6,100.0
+sector_final,Ponceano Alto,property_id,6,0,0.0
+sector_final,Ponceano Alto,duplicate_group_id,6,6,100.0
+sector_final,Ponceano Alto,is_representative,6,0,0.0
+sector_final,Ponceano Alto,member_listing_ids,6,0,0.0
+sector_final,Ponceano Alto,source_prices_json,6,0,0.0
+sector_final,Ponceano Alto,gated,6,6,100.0
+sector_final,Ponceano Alto,security_24h,6,6,100.0
+sector_final,Ponceano Alto,garden,6,6,100.0
+sector_final,Ponceano Alto,patio,6,5,83.33
+sector_final,Ponceano Alto,terrace,6,6,100.0
+sector_final,Ponceano Alto,balcony,6,6,100.0
+sector_final,Ponceano Alto,storage,6,6,100.0
+sector_final,Ponceano Alto,communal_area,6,6,100.0
+sector_final,Ponceano Alto,elevator,6,3,50.0
+sector_final,Ponceano Alto,pool,6,6,100.0
+sector_final,Ponceano Alto,gym,6,6,100.0
+sector_final,Ponceano Alto,green_areas,6,6,100.0
+sector_final,Ponceano Alto,furnished,6,6,100.0
+sector_final,Quito Tenis,internal_id,74,0,0.0
+sector_final,Quito Tenis,listing_id,74,0,0.0
+sector_final,Quito Tenis,source,74,0,0.0
+sector_final,Quito Tenis,source_listing_id,74,0,0.0
+sector_final,Quito Tenis,url,74,0,0.0
+sector_final,Quito Tenis,canonical_url,74,0,0.0
+sector_final,Quito Tenis,scraped_at_utc,74,0,0.0
+sector_final,Quito Tenis,scraped_at_local,74,0,0.0
+sector_final,Quito Tenis,published_at,74,0,0.0
+sector_final,Quito Tenis,updated_at,74,0,0.0
+sector_final,Quito Tenis,run_id,74,0,0.0
+sector_final,Quito Tenis,search_query_id,74,0,0.0
+sector_final,Quito Tenis,extractor_version,74,0,0.0
+sector_final,Quito Tenis,extraction_status,74,0,0.0
+sector_final,Quito Tenis,content_hash,74,0,0.0
+sector_final,Quito Tenis,title,74,0,0.0
+sector_final,Quito Tenis,description,74,1,1.35
+sector_final,Quito Tenis,property_type_raw,74,0,0.0
+sector_final,Quito Tenis,property_type,74,0,0.0
+sector_final,Quito Tenis,operation_raw,74,0,0.0
+sector_final,Quito Tenis,operation,74,0,0.0
+sector_final,Quito Tenis,price_raw,74,0,0.0
+sector_final,Quito Tenis,price_usd,74,0,0.0
+sector_final,Quito Tenis,price_currency,74,0,0.0
+sector_final,Quito Tenis,price_qualifier,74,0,0.0
+sector_final,Quito Tenis,construction_area_raw,74,54,72.97
+sector_final,Quito Tenis,usable_area_raw,74,69,93.24
+sector_final,Quito Tenis,construction_m2,74,54,72.97
+sector_final,Quito Tenis,land_area_raw,74,71,95.95
+sector_final,Quito Tenis,land_m2,74,71,95.95
+sector_final,Quito Tenis,total_area_raw,74,0,0.0
+sector_final,Quito Tenis,total_m2,74,0,0.0
+sector_final,Quito Tenis,usable_area_m2,74,69,93.24
+sector_final,Quito Tenis,terrace_area_m2,74,71,95.95
+sector_final,Quito Tenis,patio_area_m2,74,73,98.65
+sector_final,Quito Tenis,storage_area_m2,74,73,98.65
+sector_final,Quito Tenis,parking_area_m2,74,74,100.0
+sector_final,Quito Tenis,bedrooms,74,3,4.05
+sector_final,Quito Tenis,bathrooms,74,1,1.35
+sector_final,Quito Tenis,half_bathrooms,74,63,85.14
+sector_final,Quito Tenis,parking_spaces,74,22,29.73
+sector_final,Quito Tenis,age_raw,74,59,79.73
+sector_final,Quito Tenis,age_years,74,64,86.49
+sector_final,Quito Tenis,construction_year,74,72,97.3
+sector_final,Quito Tenis,floors,74,74,100.0
+sector_final,Quito Tenis,property_condition,74,69,93.24
+sector_final,Quito Tenis,hoa_monthly_usd,74,65,87.84
+sector_final,Quito Tenis,province,74,0,0.0
+sector_final,Quito Tenis,city,74,0,0.0
+sector_final,Quito Tenis,parish,74,0,0.0
+sector_final,Quito Tenis,sector_raw,74,32,43.24
+sector_final,Quito Tenis,sector_normalized,74,0,0.0
+sector_final,Quito Tenis,neighborhood,74,32,43.24
+sector_final,Quito Tenis,latitude,74,0,0.0
+sector_final,Quito Tenis,longitude,74,0,0.0
+sector_final,Quito Tenis,location_status,74,0,0.0
+sector_final,Quito Tenis,location_confidence,74,0,0.0
+sector_final,Quito Tenis,location_evidence,74,0,0.0
+sector_final,Quito Tenis,location_precision,74,0,0.0
+sector_final,Quito Tenis,features_json,74,0,0.0
+sector_final,Quito Tenis,missing_fields,74,0,0.0
+sector_final,Quito Tenis,quality_flags,74,0,0.0
+sector_final,Quito Tenis,validation_errors,74,0,0.0
+sector_final,Quito Tenis,classification_confidence,74,0,0.0
+sector_final,Quito Tenis,inclusion_status,74,0,0.0
+sector_final,Quito Tenis,exclusion_reason,74,74,100.0
+sector_final,Quito Tenis,property_id,74,0,0.0
+sector_final,Quito Tenis,duplicate_group_id,74,73,98.65
+sector_final,Quito Tenis,is_representative,74,0,0.0
+sector_final,Quito Tenis,member_listing_ids,74,0,0.0
+sector_final,Quito Tenis,source_prices_json,74,0,0.0
+sector_final,Quito Tenis,gated,74,74,100.0
+sector_final,Quito Tenis,security_24h,74,73,98.65
+sector_final,Quito Tenis,garden,74,72,97.3
+sector_final,Quito Tenis,patio,74,71,95.95
+sector_final,Quito Tenis,terrace,74,72,97.3
+sector_final,Quito Tenis,balcony,74,70,94.59
+sector_final,Quito Tenis,storage,74,72,97.3
+sector_final,Quito Tenis,communal_area,74,74,100.0
+sector_final,Quito Tenis,elevator,74,69,93.24
+sector_final,Quito Tenis,pool,74,73,98.65
+sector_final,Quito Tenis,gym,74,74,100.0
+sector_final,Quito Tenis,green_areas,74,74,100.0
+sector_final,Quito Tenis,furnished,74,74,100.0
+sector_final,Rumipamba,internal_id,6,0,0.0
+sector_final,Rumipamba,listing_id,6,0,0.0
+sector_final,Rumipamba,source,6,0,0.0
+sector_final,Rumipamba,source_listing_id,6,0,0.0
+sector_final,Rumipamba,url,6,0,0.0
+sector_final,Rumipamba,canonical_url,6,0,0.0
+sector_final,Rumipamba,scraped_at_utc,6,0,0.0
+sector_final,Rumipamba,scraped_at_local,6,0,0.0
+sector_final,Rumipamba,published_at,6,0,0.0
+sector_final,Rumipamba,updated_at,6,0,0.0
+sector_final,Rumipamba,run_id,6,0,0.0
+sector_final,Rumipamba,search_query_id,6,0,0.0
+sector_final,Rumipamba,extractor_version,6,0,0.0
+sector_final,Rumipamba,extraction_status,6,0,0.0
+sector_final,Rumipamba,content_hash,6,0,0.0
+sector_final,Rumipamba,title,6,0,0.0
+sector_final,Rumipamba,description,6,0,0.0
+sector_final,Rumipamba,property_type_raw,6,0,0.0
+sector_final,Rumipamba,property_type,6,0,0.0
+sector_final,Rumipamba,operation_raw,6,0,0.0
+sector_final,Rumipamba,operation,6,0,0.0
+sector_final,Rumipamba,price_raw,6,0,0.0
+sector_final,Rumipamba,price_usd,6,0,0.0
+sector_final,Rumipamba,price_currency,6,0,0.0
+sector_final,Rumipamba,price_qualifier,6,0,0.0
+sector_final,Rumipamba,construction_area_raw,6,4,66.67
+sector_final,Rumipamba,usable_area_raw,6,5,83.33
+sector_final,Rumipamba,construction_m2,6,4,66.67
+sector_final,Rumipamba,land_area_raw,6,5,83.33
+sector_final,Rumipamba,land_m2,6,5,83.33
+sector_final,Rumipamba,total_area_raw,6,0,0.0
+sector_final,Rumipamba,total_m2,6,0,0.0
+sector_final,Rumipamba,usable_area_m2,6,5,83.33
+sector_final,Rumipamba,terrace_area_m2,6,6,100.0
+sector_final,Rumipamba,patio_area_m2,6,6,100.0
+sector_final,Rumipamba,storage_area_m2,6,6,100.0
+sector_final,Rumipamba,parking_area_m2,6,6,100.0
+sector_final,Rumipamba,bedrooms,6,0,0.0
+sector_final,Rumipamba,bathrooms,6,0,0.0
+sector_final,Rumipamba,half_bathrooms,6,6,100.0
+sector_final,Rumipamba,parking_spaces,6,1,16.67
+sector_final,Rumipamba,age_raw,6,6,100.0
+sector_final,Rumipamba,age_years,6,6,100.0
+sector_final,Rumipamba,construction_year,6,6,100.0
+sector_final,Rumipamba,floors,6,6,100.0
+sector_final,Rumipamba,property_condition,6,6,100.0
+sector_final,Rumipamba,hoa_monthly_usd,6,5,83.33
+sector_final,Rumipamba,province,6,0,0.0
+sector_final,Rumipamba,city,6,0,0.0
+sector_final,Rumipamba,parish,6,0,0.0
+sector_final,Rumipamba,sector_raw,6,4,66.67
+sector_final,Rumipamba,sector_normalized,6,0,0.0
+sector_final,Rumipamba,neighborhood,6,4,66.67
+sector_final,Rumipamba,latitude,6,0,0.0
+sector_final,Rumipamba,longitude,6,0,0.0
+sector_final,Rumipamba,location_status,6,0,0.0
+sector_final,Rumipamba,location_confidence,6,0,0.0
+sector_final,Rumipamba,location_evidence,6,0,0.0
+sector_final,Rumipamba,location_precision,6,0,0.0
+sector_final,Rumipamba,features_json,6,0,0.0
+sector_final,Rumipamba,missing_fields,6,0,0.0
+sector_final,Rumipamba,quality_flags,6,0,0.0
+sector_final,Rumipamba,validation_errors,6,0,0.0
+sector_final,Rumipamba,classification_confidence,6,0,0.0
+sector_final,Rumipamba,inclusion_status,6,0,0.0
+sector_final,Rumipamba,exclusion_reason,6,6,100.0
+sector_final,Rumipamba,property_id,6,0,0.0
+sector_final,Rumipamba,duplicate_group_id,6,6,100.0
+sector_final,Rumipamba,is_representative,6,0,0.0
+sector_final,Rumipamba,member_listing_ids,6,0,0.0
+sector_final,Rumipamba,source_prices_json,6,0,0.0
+sector_final,Rumipamba,gated,6,6,100.0
+sector_final,Rumipamba,security_24h,6,6,100.0
+sector_final,Rumipamba,garden,6,6,100.0
+sector_final,Rumipamba,patio,6,6,100.0
+sector_final,Rumipamba,terrace,6,5,83.33
+sector_final,Rumipamba,balcony,6,5,83.33
+sector_final,Rumipamba,storage,6,6,100.0
+sector_final,Rumipamba,communal_area,6,6,100.0
+sector_final,Rumipamba,elevator,6,4,66.67
+sector_final,Rumipamba,pool,6,6,100.0
+sector_final,Rumipamba,gym,6,6,100.0
+sector_final,Rumipamba,green_areas,6,6,100.0
+sector_final,Rumipamba,furnished,6,6,100.0
+sector_final,San Carlos,internal_id,6,0,0.0
+sector_final,San Carlos,listing_id,6,0,0.0
+sector_final,San Carlos,source,6,0,0.0
+sector_final,San Carlos,source_listing_id,6,0,0.0
+sector_final,San Carlos,url,6,0,0.0
+sector_final,San Carlos,canonical_url,6,0,0.0
+sector_final,San Carlos,scraped_at_utc,6,0,0.0
+sector_final,San Carlos,scraped_at_local,6,0,0.0
+sector_final,San Carlos,published_at,6,0,0.0
+sector_final,San Carlos,updated_at,6,0,0.0
+sector_final,San Carlos,run_id,6,0,0.0
+sector_final,San Carlos,search_query_id,6,0,0.0
+sector_final,San Carlos,extractor_version,6,0,0.0
+sector_final,San Carlos,extraction_status,6,0,0.0
+sector_final,San Carlos,content_hash,6,0,0.0
+sector_final,San Carlos,title,6,0,0.0
+sector_final,San Carlos,description,6,0,0.0
+sector_final,San Carlos,property_type_raw,6,0,0.0
+sector_final,San Carlos,property_type,6,0,0.0
+sector_final,San Carlos,operation_raw,6,0,0.0
+sector_final,San Carlos,operation,6,0,0.0
+sector_final,San Carlos,price_raw,6,0,0.0
+sector_final,San Carlos,price_usd,6,0,0.0
+sector_final,San Carlos,price_currency,6,0,0.0
+sector_final,San Carlos,price_qualifier,6,0,0.0
+sector_final,San Carlos,construction_area_raw,6,3,50.0
+sector_final,San Carlos,usable_area_raw,6,4,66.67
+sector_final,San Carlos,construction_m2,6,3,50.0
+sector_final,San Carlos,land_area_raw,6,4,66.67
+sector_final,San Carlos,land_m2,6,4,66.67
+sector_final,San Carlos,total_area_raw,6,0,0.0
+sector_final,San Carlos,total_m2,6,0,0.0
+sector_final,San Carlos,usable_area_m2,6,4,66.67
+sector_final,San Carlos,terrace_area_m2,6,6,100.0
+sector_final,San Carlos,patio_area_m2,6,6,100.0
+sector_final,San Carlos,storage_area_m2,6,5,83.33
+sector_final,San Carlos,parking_area_m2,6,5,83.33
+sector_final,San Carlos,bedrooms,6,0,0.0
+sector_final,San Carlos,bathrooms,6,0,0.0
+sector_final,San Carlos,half_bathrooms,6,5,83.33
+sector_final,San Carlos,parking_spaces,6,2,33.33
+sector_final,San Carlos,age_raw,6,4,66.67
+sector_final,San Carlos,age_years,6,4,66.67
+sector_final,San Carlos,construction_year,6,6,100.0
+sector_final,San Carlos,floors,6,6,100.0
+sector_final,San Carlos,property_condition,6,6,100.0
+sector_final,San Carlos,hoa_monthly_usd,6,5,83.33
+sector_final,San Carlos,province,6,0,0.0
+sector_final,San Carlos,city,6,0,0.0
+sector_final,San Carlos,parish,6,0,0.0
+sector_final,San Carlos,sector_raw,6,5,83.33
+sector_final,San Carlos,sector_normalized,6,0,0.0
+sector_final,San Carlos,neighborhood,6,5,83.33
+sector_final,San Carlos,latitude,6,0,0.0
+sector_final,San Carlos,longitude,6,0,0.0
+sector_final,San Carlos,location_status,6,0,0.0
+sector_final,San Carlos,location_confidence,6,0,0.0
+sector_final,San Carlos,location_evidence,6,0,0.0
+sector_final,San Carlos,location_precision,6,0,0.0
+sector_final,San Carlos,features_json,6,0,0.0
+sector_final,San Carlos,missing_fields,6,0,0.0
+sector_final,San Carlos,quality_flags,6,0,0.0
+sector_final,San Carlos,validation_errors,6,0,0.0
+sector_final,San Carlos,classification_confidence,6,0,0.0
+sector_final,San Carlos,inclusion_status,6,0,0.0
+sector_final,San Carlos,exclusion_reason,6,6,100.0
+sector_final,San Carlos,property_id,6,0,0.0
+sector_final,San Carlos,duplicate_group_id,6,6,100.0
+sector_final,San Carlos,is_representative,6,0,0.0
+sector_final,San Carlos,member_listing_ids,6,0,0.0
+sector_final,San Carlos,source_prices_json,6,0,0.0
+sector_final,San Carlos,gated,6,6,100.0
+sector_final,San Carlos,security_24h,6,6,100.0
+sector_final,San Carlos,garden,6,6,100.0
+sector_final,San Carlos,patio,6,5,83.33
+sector_final,San Carlos,terrace,6,6,100.0
+sector_final,San Carlos,balcony,6,5,83.33
+sector_final,San Carlos,storage,6,6,100.0
+sector_final,San Carlos,communal_area,6,6,100.0
+sector_final,San Carlos,elevator,6,5,83.33
+sector_final,San Carlos,pool,6,6,100.0
+sector_final,San Carlos,gym,6,6,100.0
+sector_final,San Carlos,green_areas,6,6,100.0
+sector_final,San Carlos,furnished,6,6,100.0
+sector_final,San Isidro del Inca,internal_id,87,0,0.0
+sector_final,San Isidro del Inca,listing_id,87,0,0.0
+sector_final,San Isidro del Inca,source,87,0,0.0
+sector_final,San Isidro del Inca,source_listing_id,87,0,0.0
+sector_final,San Isidro del Inca,url,87,0,0.0
+sector_final,San Isidro del Inca,canonical_url,87,0,0.0
+sector_final,San Isidro del Inca,scraped_at_utc,87,0,0.0
+sector_final,San Isidro del Inca,scraped_at_local,87,0,0.0
+sector_final,San Isidro del Inca,published_at,87,3,3.45
+sector_final,San Isidro del Inca,updated_at,87,0,0.0
+sector_final,San Isidro del Inca,run_id,87,0,0.0
+sector_final,San Isidro del Inca,search_query_id,87,0,0.0
+sector_final,San Isidro del Inca,extractor_version,87,0,0.0
+sector_final,San Isidro del Inca,extraction_status,87,0,0.0
+sector_final,San Isidro del Inca,content_hash,87,0,0.0
+sector_final,San Isidro del Inca,title,87,0,0.0
+sector_final,San Isidro del Inca,description,87,2,2.3
+sector_final,San Isidro del Inca,property_type_raw,87,0,0.0
+sector_final,San Isidro del Inca,property_type,87,0,0.0
+sector_final,San Isidro del Inca,operation_raw,87,0,0.0
+sector_final,San Isidro del Inca,operation,87,0,0.0
+sector_final,San Isidro del Inca,price_raw,87,0,0.0
+sector_final,San Isidro del Inca,price_usd,87,0,0.0
+sector_final,San Isidro del Inca,price_currency,87,0,0.0
+sector_final,San Isidro del Inca,price_qualifier,87,0,0.0
+sector_final,San Isidro del Inca,construction_area_raw,87,54,62.07
+sector_final,San Isidro del Inca,usable_area_raw,87,81,93.1
+sector_final,San Isidro del Inca,construction_m2,87,54,62.07
+sector_final,San Isidro del Inca,land_area_raw,87,82,94.25
+sector_final,San Isidro del Inca,land_m2,87,82,94.25
+sector_final,San Isidro del Inca,total_area_raw,87,0,0.0
+sector_final,San Isidro del Inca,total_m2,87,0,0.0
+sector_final,San Isidro del Inca,usable_area_m2,87,81,93.1
+sector_final,San Isidro del Inca,terrace_area_m2,87,83,95.4
+sector_final,San Isidro del Inca,patio_area_m2,87,86,98.85
+sector_final,San Isidro del Inca,storage_area_m2,87,86,98.85
+sector_final,San Isidro del Inca,parking_area_m2,87,84,96.55
+sector_final,San Isidro del Inca,bedrooms,87,0,0.0
+sector_final,San Isidro del Inca,bathrooms,87,0,0.0
+sector_final,San Isidro del Inca,half_bathrooms,87,76,87.36
+sector_final,San Isidro del Inca,parking_spaces,87,33,37.93
+sector_final,San Isidro del Inca,age_raw,87,65,74.71
+sector_final,San Isidro del Inca,age_years,87,71,81.61
+sector_final,San Isidro del Inca,construction_year,87,82,94.25
+sector_final,San Isidro del Inca,floors,87,84,96.55
+sector_final,San Isidro del Inca,property_condition,87,81,93.1
+sector_final,San Isidro del Inca,hoa_monthly_usd,87,78,89.66
+sector_final,San Isidro del Inca,province,87,0,0.0
+sector_final,San Isidro del Inca,city,87,0,0.0
+sector_final,San Isidro del Inca,parish,87,0,0.0
+sector_final,San Isidro del Inca,sector_raw,87,68,78.16
+sector_final,San Isidro del Inca,sector_normalized,87,0,0.0
+sector_final,San Isidro del Inca,neighborhood,87,68,78.16
+sector_final,San Isidro del Inca,latitude,87,0,0.0
+sector_final,San Isidro del Inca,longitude,87,0,0.0
+sector_final,San Isidro del Inca,location_status,87,0,0.0
+sector_final,San Isidro del Inca,location_confidence,87,0,0.0
+sector_final,San Isidro del Inca,location_evidence,87,0,0.0
+sector_final,San Isidro del Inca,location_precision,87,0,0.0
+sector_final,San Isidro del Inca,features_json,87,0,0.0
+sector_final,San Isidro del Inca,missing_fields,87,0,0.0
+sector_final,San Isidro del Inca,quality_flags,87,0,0.0
+sector_final,San Isidro del Inca,validation_errors,87,0,0.0
+sector_final,San Isidro del Inca,classification_confidence,87,0,0.0
+sector_final,San Isidro del Inca,inclusion_status,87,0,0.0
+sector_final,San Isidro del Inca,exclusion_reason,87,87,100.0
+sector_final,San Isidro del Inca,property_id,87,0,0.0
+sector_final,San Isidro del Inca,duplicate_group_id,87,85,97.7
+sector_final,San Isidro del Inca,is_representative,87,0,0.0
+sector_final,San Isidro del Inca,member_listing_ids,87,0,0.0
+sector_final,San Isidro del Inca,source_prices_json,87,0,0.0
+sector_final,San Isidro del Inca,gated,87,87,100.0
+sector_final,San Isidro del Inca,security_24h,87,87,100.0
+sector_final,San Isidro del Inca,garden,87,85,97.7
+sector_final,San Isidro del Inca,patio,87,82,94.25
+sector_final,San Isidro del Inca,terrace,87,84,96.55
+sector_final,San Isidro del Inca,balcony,87,80,91.95
+sector_final,San Isidro del Inca,storage,87,85,97.7
+sector_final,San Isidro del Inca,communal_area,87,87,100.0
+sector_final,San Isidro del Inca,elevator,87,81,93.1
+sector_final,San Isidro del Inca,pool,87,86,98.85
+sector_final,San Isidro del Inca,gym,87,85,97.7
+sector_final,San Isidro del Inca,green_areas,87,82,94.25
+sector_final,San Isidro del Inca,furnished,87,87,100.0

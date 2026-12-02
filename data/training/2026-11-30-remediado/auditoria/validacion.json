@@ -1,0 +1,11 @@
+{
+  "filas": 1168,
+  "mutaciones": {
+    "PII_TEXTO": "rechazada",
+    "URL_CANONICA_UNICA": "rechazada",
+    "X_LISTA_BLANCA": "rechazada"
+  },
+  "resultado": "PASA",
+  "test": 186,
+  "veredicto": "LISTO PARA COLAB"
+}

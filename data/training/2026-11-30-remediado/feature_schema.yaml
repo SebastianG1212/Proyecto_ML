@@ -1,0 +1,313 @@
+target: price_usd
+group_col: split_group
+split_col: split
+seed: 20261125
+approved_features:
+- property_type
+- sector_normalized
+- parish
+- construction_m2
+- land_m2
+- total_m2
+- usable_area_m2
+- terrace_area_m2
+- patio_area_m2
+- bedrooms
+- full_bathrooms
+- half_bathrooms
+- parking_spaces
+- age_years
+- property_condition
+- unit_floor
+- floors
+- hoa_monthly_usd
+- elevator
+- gated
+- security_24h
+- terrace
+- balcony
+- patio
+- storage
+- pool
+- gym
+- latitude
+- longitude
+- dist_intercambiador_la_y_km
+- dist_bicentenario_km
+- dist_borde_norte_carolina_km
+- dist_metro_labrador_km
+- dist_metro_inaquito_km
+- dist_metro_jipijapa_km
+- dist_north_la_y_km
+prohibited_columns:
+- price_usd
+- price_currency
+- precio_por_m2
+- precio_por_m2_construido
+- precio_por_m2_total
+- price_per_m2
+- usd_m2
+- quality_flags
+- price_source
+- price_date
+- price_changed
+- canonical_url
+- url
+- property_id
+- source_listing_id
+- listing_id
+- internal_id
+- snapshot_id
+- run_id
+- split_group
+- split
+- matrix_row
+- source
+- sources
+- '*_source'
+- capture_date
+- capture_at
+- scraped_at_utc
+- geo_band
+- geo_basis
+- construction_year
+- title
+- description
+- address
+- address_hint
+- sector_raw
+- features_json
+- text
+- texto_crudo
+- raw_text
+- html
+- price_quantile
+master_parquet: viviendas_limpias.parquet
+master_csv: viviendas_limpias.csv
+split_map: split_map.csv
+schema: feature_schema.yaml
+manifest: manifest.json
+null_coverage:
+  property_type:
+    nulos: 0
+    pct_nulo: 0.0
+  sector_normalized:
+    nulos: 5
+    pct_nulo: 0.4281
+  parish:
+    nulos: 5
+    pct_nulo: 0.4281
+  construction_m2:
+    nulos: 345
+    pct_nulo: 29.5377
+  land_m2:
+    nulos: 1083
+    pct_nulo: 92.7226
+  total_m2:
+    nulos: 47
+    pct_nulo: 4.024
+  usable_area_m2:
+    nulos: 1052
+    pct_nulo: 90.0685
+  terrace_area_m2:
+    nulos: 1129
+    pct_nulo: 96.661
+  patio_area_m2:
+    nulos: 1143
+    pct_nulo: 97.8596
+  bedrooms:
+    nulos: 9
+    pct_nulo: 0.7705
+  full_bathrooms:
+    nulos: 394
+    pct_nulo: 33.7329
+  half_bathrooms:
+    nulos: 516
+    pct_nulo: 44.1781
+  parking_spaces:
+    nulos: 191
+    pct_nulo: 16.3527
+  age_years:
+    nulos: 482
+    pct_nulo: 41.2671
+  property_condition:
+    nulos: 1025
+    pct_nulo: 87.7568
+  unit_floor:
+    nulos: 1150
+    pct_nulo: 98.4589
+  floors:
+    nulos: 1152
+    pct_nulo: 98.6301
+  hoa_monthly_usd:
+    nulos: 665
+    pct_nulo: 56.9349
+  elevator:
+    nulos: 1015
+    pct_nulo: 86.9007
+  gated:
+    nulos: 1167
+    pct_nulo: 99.9144
+  security_24h:
+    nulos: 1125
+    pct_nulo: 96.3185
+  terrace:
+    nulos: 1098
+    pct_nulo: 94.0068
+  balcony:
+    nulos: 1101
+    pct_nulo: 94.2637
+  patio:
+    nulos: 1107
+    pct_nulo: 94.7774
+  storage:
+    nulos: 1103
+    pct_nulo: 94.4349
+  pool:
+    nulos: 1151
+    pct_nulo: 98.5445
+  gym:
+    nulos: 1147
+    pct_nulo: 98.2021
+  latitude:
+    nulos: 351
+    pct_nulo: 30.0514
+  longitude:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_intercambiador_la_y_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_bicentenario_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_borde_norte_carolina_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_metro_labrador_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_metro_inaquito_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_metro_jipijapa_km:
+    nulos: 351
+    pct_nulo: 30.0514
+  dist_north_la_y_km:
+    nulos: 351
+    pct_nulo: 30.0514
+train_null_coverage:
+  property_type:
+    nulos: 0
+    pct_nulo: 0.0
+  sector_normalized:
+    nulos: 5
+    pct_nulo: 0.5092
+  parish:
+    nulos: 5
+    pct_nulo: 0.5092
+  construction_m2:
+    nulos: 272
+    pct_nulo: 27.6986
+  land_m2:
+    nulos: 912
+    pct_nulo: 92.8717
+  total_m2:
+    nulos: 37
+    pct_nulo: 3.7678
+  usable_area_m2:
+    nulos: 886
+    pct_nulo: 90.224
+  terrace_area_m2:
+    nulos: 951
+    pct_nulo: 96.8432
+  patio_area_m2:
+    nulos: 958
+    pct_nulo: 97.556
+  bedrooms:
+    nulos: 6
+    pct_nulo: 0.611
+  full_bathrooms:
+    nulos: 309
+    pct_nulo: 31.4664
+  half_bathrooms:
+    nulos: 413
+    pct_nulo: 42.057
+  parking_spaces:
+    nulos: 144
+    pct_nulo: 14.664
+  age_years:
+    nulos: 395
+    pct_nulo: 40.224
+  property_condition:
+    nulos: 852
+    pct_nulo: 86.7617
+  unit_floor:
+    nulos: 967
+    pct_nulo: 98.4725
+  floors:
+    nulos: 969
+    pct_nulo: 98.6762
+  hoa_monthly_usd:
+    nulos: 547
+    pct_nulo: 55.7026
+  elevator:
+    nulos: 852
+    pct_nulo: 86.7617
+  gated:
+    nulos: 981
+    pct_nulo: 99.8982
+  security_24h:
+    nulos: 942
+    pct_nulo: 95.9267
+  terrace:
+    nulos: 926
+    pct_nulo: 94.2974
+  balcony:
+    nulos: 925
+    pct_nulo: 94.1955
+  patio:
+    nulos: 925
+    pct_nulo: 94.1955
+  storage:
+    nulos: 921
+    pct_nulo: 93.7882
+  pool:
+    nulos: 965
+    pct_nulo: 98.2688
+  gym:
+    nulos: 964
+    pct_nulo: 98.167
+  latitude:
+    nulos: 302
+    pct_nulo: 30.7536
+  longitude:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_intercambiador_la_y_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_bicentenario_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_borde_norte_carolina_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_metro_labrador_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_metro_inaquito_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_metro_jipijapa_km:
+    nulos: 302
+    pct_nulo: 30.7536
+  dist_north_la_y_km:
+    nulos: 302
+    pct_nulo: 30.7536
+coverage_by_source_and_type: auditoria/cobertura_por_fuente_tipo.csv
+preprocessing:
+  scope: Ajustar imputación, codificación, escalado y selección filter dentro de sklearn.pipeline.Pipeline
+    en cada fold
+  cv: Usar solo train y respetar split_group en cada fold
+  test: Mantener sellado hasta la evaluación final del proyecto

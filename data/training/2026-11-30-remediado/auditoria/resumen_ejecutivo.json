@@ -1,0 +1,564 @@
+{
+  "casos": {
+    "area_extrema": {
+      "decision": {
+        "cuarentena": 2
+      },
+      "en_maestro": 0,
+      "fichas_recapturadas": 2,
+      "motivos": {
+        "construction_m2_atipico|total_m2_atipico": 1,
+        "land_m2_atipico|total_m2_atipico": 1
+      },
+      "parroquia_resuelta": 0,
+      "precios_cambiados": 0,
+      "precios_leidos": 2,
+      "total": 2
+    },
+    "franja_sur": {
+      "decision": {
+        "anexo": 63
+      },
+      "en_maestro": 0,
+      "fichas_recapturadas": 0,
+      "motivos": {
+        "franja_sur_historica": 63
+      },
+      "parroquia_resuelta": 0,
+      "precios_cambiados": 0,
+      "precios_leidos": 0,
+      "total": 63
+    },
+    "pares_auditoria_30": {
+      "decisiones": {
+        "distintos": 1,
+        "reservar": 13
+      },
+      "espaciales": 1,
+      "textuales": 13,
+      "total": 14
+    },
+    "parroquia_47": {
+      "decision": {
+        "cuarentena": 11,
+        "excluida": 4,
+        "maestro": 32
+      },
+      "en_maestro": 32,
+      "fichas_recapturadas": 43,
+      "motivos": {
+        "arriendo_oferta_mixta_o_venta_individual_no_corroborada": 1,
+        "conflicto_precio_descripcion": 1,
+        "ficha_propia_admisible": 32,
+        "par_sin_identificacion_inequivoca": 3,
+        "pin_compartido_sin_respaldo": 3,
+        "retirada:HTTP 410": 4,
+        "sector_y_pin_incompatibles": 1,
+        "sin_precio_total_USD": 1,
+        "tipo_contradictorio": 1
+      },
+      "parroquia_resuelta": 31,
+      "precios_cambiados": 1,
+      "precios_leidos": 42,
+      "total": 47
+    },
+    "plusvalia_990": {
+      "decision": {
+        "cuarentena": 324,
+        "excluida": 80,
+        "maestro": 586
+      },
+      "en_maestro": 586,
+      "fichas_recapturadas": 891,
+      "motivos": {
+        "arriendo_oferta_mixta_o_venta_individual_no_corroborada": 23,
+        "conflicto_bathrooms_descripcion": 1,
+        "conflicto_bedrooms_descripcion": 3,
+        "conflicto_construction_m2": 63,
+        "conflicto_construction_m2|conflicto_land_m2": 2,
+        "conflicto_construction_m2|conflicto_parking_area_m2": 1,
+        "conflicto_construction_m2|conflicto_terrace_area_m2": 1,
+        "conflicto_construction_m2|conflicto_total_m2": 2,
+        "conflicto_land_m2": 2,
+        "conflicto_parking_area_m2": 3,
+        "conflicto_parking_area_m2|conflicto_patio_area_m2": 1,
+        "conflicto_parking_area_m2|conflicto_precio_descripcion": 1,
+        "conflicto_parking_area_m2|conflicto_storage_area_m2": 1,
+        "conflicto_patio_area_m2": 2,
+        "conflicto_patio_area_m2|conflicto_terrace_area_m2": 1,
+        "conflicto_precio_descripcion": 8,
+        "conflicto_storage_area_m2": 2,
+        "conflicto_terrace_area_m2": 3,
+        "conflicto_total_m2": 1,
+        "conteo_atipico": 1,
+        "ficha_propia_admisible": 586,
+        "par_sin_identificacion_inequivoca": 84,
+        "pin_compartido_sin_respaldo": 67,
+        "retirada:HTTP 410": 99,
+        "sector_excluido_o_valle": 5,
+        "sector_y_pin_incompatibles": 8,
+        "sin_precio_total_USD": 7,
+        "terreno_puede_ser_total": 4,
+        "tipo_contradictorio": 3,
+        "total_m2_atipico": 1,
+        "unidad individual sin confirmar": 3,
+        "usable_area_m2_atipico": 1
+      },
+      "parroquia_resuelta": 582,
+      "precios_cambiados": 16,
+      "precios_leidos": 876,
+      "total": 990
+    },
+    "precio_bajo": {
+      "decision": {
+        "cuarentena": 1
+      },
+      "en_maestro": 0,
+      "fichas_recapturadas": 1,
+      "motivos": {
+        "precio_total_fuera_de_rango": 1
+      },
+      "parroquia_resuelta": 0,
+      "precios_cambiados": 0,
+      "precios_leidos": 1,
+      "total": 1
+    },
+    "renta": {
+      "decision": {
+        "cuarentena": 4
+      },
+      "en_maestro": 0,
+      "fichas_recapturadas": 4,
+      "motivos": {
+        "arriendo_oferta_mixta_o_venta_individual_no_corroborada": 4
+      },
+      "parroquia_resuelta": 0,
+      "precios_cambiados": 0,
+      "precios_leidos": 3,
+      "total": 4
+    },
+    "reservas_previas": {
+      "reserva": {
+        "destino": {
+          "cuarentena": 164,
+          "duplicada": 2,
+          "excluida": 34,
+          "maestro": 38
+        },
+        "total": 238
+      },
+      "reserva_duplicado_probable": {
+        "destino": {
+          "cuarentena": 144,
+          "duplicada": 1,
+          "excluida": 9,
+          "maestro": 33
+        },
+        "total": 187
+      }
+    },
+    "terreno": {
+      "decision": {
+        "cuarentena": 2,
+        "maestro": 7
+      },
+      "en_maestro": 7,
+      "fichas_recapturadas": 9,
+      "motivos": {
+        "conflicto_bedrooms_descripcion": 1,
+        "conflicto_construction_m2": 1,
+        "ficha_propia_admisible": 7
+      },
+      "parroquia_resuelta": 7,
+      "precios_cambiados": 0,
+      "precios_leidos": 9,
+      "total": 9
+    }
+  },
+  "estratos": [
+    {
+      "price_quantile": 1,
+      "property_type": "casa",
+      "test": 18,
+      "total": 88,
+      "train": 70
+    },
+    {
+      "price_quantile": 2,
+      "property_type": "casa",
+      "test": 11,
+      "total": 88,
+      "train": 77
+    },
+    {
+      "price_quantile": 3,
+      "property_type": "casa",
+      "test": 14,
+      "total": 87,
+      "train": 73
+    },
+    {
+      "price_quantile": 4,
+      "property_type": "casa",
+      "test": 10,
+      "total": 89,
+      "train": 79
+    },
+    {
+      "price_quantile": 5,
+      "property_type": "casa",
+      "test": 16,
+      "total": 87,
+      "train": 71
+    },
+    {
+      "price_quantile": 1,
+      "property_type": "departamento",
+      "test": 30,
+      "total": 155,
+      "train": 125
+    },
+    {
+      "price_quantile": 2,
+      "property_type": "departamento",
+      "test": 21,
+      "total": 143,
+      "train": 122
+    },
+    {
+      "price_quantile": 3,
+      "property_type": "departamento",
+      "test": 24,
+      "total": 139,
+      "train": 115
+    },
+    {
+      "price_quantile": 4,
+      "property_type": "departamento",
+      "test": 16,
+      "total": 148,
+      "train": 132
+    },
+    {
+      "price_quantile": 5,
+      "property_type": "departamento",
+      "test": 26,
+      "total": 144,
+      "train": 118
+    }
+  ],
+  "fuentes": [
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 16,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 0,
+      "identidades_inventario": 16,
+      "netas_nuevas_de_adquisicion": 0,
+      "netas_nuevas_verificadas": 0,
+      "retiradas_404_410": 0,
+      "source": "ac",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 16,
+      "urls_detalle_solicitadas": 0,
+      "verificadas": 0
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 222,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 159,
+      "identidades_inventario": 235,
+      "netas_nuevas_de_adquisicion": 5,
+      "netas_nuevas_verificadas": 6,
+      "retiradas_404_410": 0,
+      "source": "arriendayvende",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 235,
+      "urls_detalle_solicitadas": 159,
+      "verificadas": 13
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 168,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 105,
+      "identidades_inventario": 185,
+      "netas_nuevas_de_adquisicion": 1,
+      "netas_nuevas_verificadas": 7,
+      "retiradas_404_410": 0,
+      "source": "doomos",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 184,
+      "urls_detalle_solicitadas": 105,
+      "verificadas": 17
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 1854,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 211,
+      "identidades_inventario": 2197,
+      "netas_nuevas_de_adquisicion": 12,
+      "netas_nuevas_verificadas": 44,
+      "retiradas_404_410": 0,
+      "source": "geo",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 592,
+      "urls_detalle_solicitadas": 211,
+      "verificadas": 343
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 582,
+      "errores_catalogo": 0,
+      "errores_ficha": 2,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 432,
+      "identidades_inventario": 633,
+      "netas_nuevas_de_adquisicion": 25,
+      "netas_nuevas_verificadas": 25,
+      "retiradas_404_410": 0,
+      "source": "icasas",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 622,
+      "urls_detalle_solicitadas": 434,
+      "verificadas": 51
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 29,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 1,
+      "identidades_inventario": 32,
+      "netas_nuevas_de_adquisicion": 0,
+      "netas_nuevas_verificadas": 0,
+      "retiradas_404_410": 0,
+      "source": "pichincha",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 32,
+      "urls_detalle_solicitadas": 1,
+      "verificadas": 3
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 930,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 3,
+      "fichas_leidas": 1013,
+      "identidades_inventario": 1624,
+      "netas_nuevas_de_adquisicion": 18,
+      "netas_nuevas_verificadas": 25,
+      "retiradas_404_410": 101,
+      "source": "plusvalia",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 322,
+      "urls_detalle_solicitadas": 1114,
+      "verificadas": 694
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 178,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 149,
+      "identidades_inventario": 222,
+      "netas_nuevas_de_adquisicion": 27,
+      "netas_nuevas_verificadas": 27,
+      "retiradas_404_410": 0,
+      "source": "tupropiedad",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 221,
+      "urls_detalle_solicitadas": 149,
+      "verificadas": 44
+    },
+    {
+      "bloqueos": 0,
+      "causa_pausa": "",
+      "descartes_por_regla": 33,
+      "errores_catalogo": 0,
+      "errores_ficha": 0,
+      "errores_http_o_red": 0,
+      "errores_http_o_red_observados": 0,
+      "fichas_leidas": 4,
+      "identidades_inventario": 36,
+      "netas_nuevas_de_adquisicion": 0,
+      "netas_nuevas_verificadas": 0,
+      "retiradas_404_410": 0,
+      "source": "virtux",
+      "urls_cola_no_leidas": 0,
+      "urls_descubiertas": 27,
+      "urls_detalle_solicitadas": 4,
+      "verificadas": 3
+    }
+  ],
+  "grupo_previo_95": {
+    "grupos_nuevos": 45,
+    "miembros": 95,
+    "publicados": 45
+  },
+  "ledger": {
+    "filas": 17589,
+    "origen": {
+      "captura_actual": 2074,
+      "descubrimiento_actual": 2251,
+      "jsonl_geo": 57,
+      "maestro_previo": 1689,
+      "origen_previo": 5900,
+      "solicitud_actual": 2177,
+      "sqlite_historico": 3441
+    }
+  },
+  "nuevo": {
+    "filas": 1168,
+    "fuentes": {
+      "arriendayvende": 13,
+      "doomos": 17,
+      "geo": 343,
+      "icasas": 51,
+      "pichincha": 3,
+      "plusvalia": 694,
+      "tupropiedad": 44,
+      "virtux": 3
+    },
+    "geo_construccion_pct_nulo": 70.85,
+    "grupo_maximo": 1,
+    "grupos": 1168,
+    "nulos": {
+      "age_years": {
+        "nulos": 482,
+        "pct": 41.27,
+        "total": 1168
+      },
+      "construction_m2": {
+        "nulos": 345,
+        "pct": 29.54,
+        "total": 1168
+      },
+      "hoa_monthly_usd": {
+        "nulos": 665,
+        "pct": 56.93,
+        "total": 1168
+      },
+      "land_m2": {
+        "nulos": 362,
+        "pct": 82.46,
+        "total": 439
+      },
+      "parking_spaces": {
+        "nulos": 191,
+        "pct": 16.35,
+        "total": 1168
+      },
+      "property_condition": {
+        "nulos": 1025,
+        "pct": 87.76,
+        "total": 1168
+      }
+    },
+    "split": {
+      "test": 186,
+      "train": 982
+    },
+    "tipos": {
+      "casa": 439,
+      "departamento": 729
+    }
+  },
+  "pares": {
+    "confirmar": 65,
+    "distintos": 129,
+    "reservar": 1667
+  },
+  "plusvalia_cola": {
+    "leida": 891,
+    "retirada": 99
+  },
+  "previo": {
+    "filas": 1689,
+    "fuentes": {
+      "ac": 1,
+      "arriendayvende": 10,
+      "doomos": 15,
+      "geo": 463,
+      "icasas": 32,
+      "pichincha": 3,
+      "plusvalia": 1136,
+      "tupropiedad": 24,
+      "virtux": 5
+    },
+    "geo_construccion_pct_nulo": 69.76,
+    "grupo_maximo": 95,
+    "grupos": 1149,
+    "nulos": {
+      "age_years": {
+        "nulos": 599,
+        "pct": 35.46,
+        "total": 1689
+      },
+      "construction_m2": {
+        "nulos": 391,
+        "pct": 23.15,
+        "total": 1689
+      },
+      "hoa_monthly_usd": {
+        "nulos": 1529,
+        "pct": 90.53,
+        "total": 1689
+      },
+      "land_m2": {
+        "nulos": 560,
+        "pct": 89.74,
+        "total": 624
+      },
+      "parking_spaces": {
+        "nulos": 239,
+        "pct": 14.15,
+        "total": 1689
+      },
+      "property_condition": {
+        "nulos": 1649,
+        "pct": 97.63,
+        "total": 1689
+      }
+    },
+    "split": {
+      "test": 174,
+      "train": 1343,
+      "validation": 172
+    },
+    "tipos": {
+      "casa": 624,
+      "departamento": 1065
+    }
+  },
+  "previo_norte_precio_acreditado": 636
+}

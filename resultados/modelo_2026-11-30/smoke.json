@@ -1,0 +1,13 @@
+{
+  "estimado_10x10": 5531.7826843209,
+  "estimado_2x5": 1363.1782684320901,
+  "fixture": true,
+  "folds_sha": "967a21634a7408e2839796170a21427d65d50e9026a397faaba22e2afc9ba400",
+  "folds_smoke": 4,
+  "k": 5,
+  "n": 160,
+  "n_iter": 2,
+  "primer_fit_posterior_al_plan": true,
+  "repeticiones": 2,
+  "segundos": 0.9545434000319801
+}

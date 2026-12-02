@@ -32,6 +32,14 @@ RAW_FOR_AREA = {
     "land_m2": "land_area_raw",
     "total_m2": "total_area_raw",
 }
+ANCILLARY_AREA = {"terrace_area_m2": "terrace_area_raw", "patio_area_m2": "patio_area_raw"}
+AMENITY_LABELS = {
+    "elevator": ("ascensor", "elevador"),
+    "security_24h": ("seguridad 24 horas", "seguridad 24/7", "vigilancia 24 horas", "guardiania 24 horas"),
+    "gated": ("conjunto privado", "conjunto cerrado", "urbanizacion cerrada"),
+    "storage": ("bodega", "cuarto de almacenamiento"),
+}
+EXPLICIT_FEATURE = re.compile(r"^(?:si|true|1|no|false|0)$")
 
 
 def normalize_one(raw, c):
@@ -76,14 +84,15 @@ def normalize_one(raw, c):
                 flags.append("conflicto_precio_descripcion")
     found, warnings = area_evidence(text)
     flags.extend(warnings)
+    typed = raw.get("structured_areas_m2") or {}
     for key, (v, evidence) in found.items():
         record[key] = v
         raw_key = RAW_FOR_AREA.get(key)
         if raw_key and not record.get(raw_key):
             record[raw_key] = evidence
-    for key, original in RAW_FOR_AREA.items():
-        if raw.get(original):
-            v = area_value(raw[original])
+    for key, original in {**RAW_FOR_AREA, **ANCILLARY_AREA}.items():
+        if raw.get(original) or original in typed:
+            v = number(typed[original]) if original in typed else area_value(raw[original])
             if v is not None:
                 if key in found and abs(v - found[key][0]) > max(1, abs(v) * 0.03):
                     flags.append("conflicto_" + key)
@@ -131,6 +140,9 @@ def normalize_one(raw, c):
         flags.append("ano_por_verificar")
     floors = re.search(r"\b(?:casa|vivienda)\s+de\s+(\d{1,2})\s+(?:pisos|plantas)\b", corpus)
     record["floors"] = int(floors[1]) if floors else None
+    declared_floors = count_value(raw.get("floors_declared"))
+    if declared_floors is not None and declared_floors == int(declared_floors) and 0 < declared_floors <= 100:
+        record["floors"] = int(declared_floors)
     fee = re.search(r"\balicuota(?:\s+mensual)?\s*[:=]?\s*(?:usd|\$)\s*(\d+(?:[.,]\d+)*)", corpus)
     record["hoa_monthly_usd"] = number(fee[1], money=True) if fee else None
     if raw.get("hoa_fee_raw"):
@@ -139,23 +151,23 @@ def normalize_one(raw, c):
     record["features_json"] = dump(features)
     # Los atributos se asignan solo con etiquetas explícitas o cláusulas sin ambigüedad.
     for k, label in AMENITIES.items():
-        label = fold(label)
-        feature_names = (
-            features if isinstance(features, list) else [n for n, v in features.items() if v is True]
-        )
-        affirmative = any(fold(x).replace("(es)", "") == label for x in feature_names)
-        negative = re.search(
-            r"\b(?:sin|no (?:tiene|cuenta con|dispone de|incluye))\s+(?:un[a]?\s+)?"
-            + re.escape(label)
-            + r"\b",
-            corpus,
-        )
-        explicit = re.search(
-            r"\b(?:con|incluye|dispone de|tiene)\s+(?:un[a]?\s+)?" + re.escape(label) + r"\b", corpus
-        )
+        labels = AMENITY_LABELS.get(k, (fold(label),))
+        pattern = r"(?:" + "|".join(re.escape(s) for s in labels) + r")\b"
+        negation = r"\b(?:sin|no (?:tiene|cuenta con|dispone de|incluye|hay))\s+(?:un[a]?\s+)?" + pattern
+        negative = bool(re.search(negation, corpus))
+        affirmative = bool(re.search(
+            r"\b(?:con|incluye|dispone de|tiene|cuenta con)\s+(?:un[a]?\s+)?" + pattern,
+            re.sub(negation, "", corpus),
+        )) or any(re.fullmatch(pattern + r"[.!]?", fold(line).strip("•-: ")) for line in text.splitlines())
+        for name, value in features.items() if isinstance(features, dict) else ((n, True) for n in features):
+            if fold(name).replace("(es)", "") in labels and (isinstance(value, bool) or EXPLICIT_FEATURE.fullmatch(fold(str(value)))):
+                if value is True or fold(str(value)) in {"si", "true", "1"}:
+                    affirmative = True
+                else:
+                    negative = True
         if negative and affirmative:
-            flags.append("conflicto_" + k)
-        record[k] = False if negative else True if affirmative or explicit else None
+            flags.append("amenidad_contradictoria_" + k)
+        record[k] = None if negative == affirmative else affirmative
     if re.search(
         r"\b(?:casa rentera|casa rentable|edificio completo|multifamiliar|varias unidades|proyecto inmobiliario|casas desde|departamentos desde|dos casas|2 casas)\b",
         fold(title),

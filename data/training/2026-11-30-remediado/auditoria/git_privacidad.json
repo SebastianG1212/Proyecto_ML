@@ -1,0 +1,19 @@
+{
+  "html_con_indicadores_privacidad": [],
+  "html_revisado": [
+    "tests/fixtures/ac_detail.html",
+    "tests/fixtures/ac_page.html",
+    "tests/fixtures/arriendayvende_detail.html",
+    "tests/fixtures/doomos_detail.html",
+    "tests/fixtures/geo_detail.html",
+    "tests/fixtures/geo_page.html",
+    "tests/fixtures/icasas_detail.html",
+    "tests/fixtures/pichincha_detail.html",
+    "tests/fixtures/plusvalia_detail.html",
+    "tests/fixtures/tupropiedad_detail.html",
+    "tests/fixtures/virtux_detail.html",
+    "tests/fixtures/virtux_page.html"
+  ],
+  "imagenes_rastreadas": [],
+  "remoto_privado": "sin_remoto_configurado"
+}

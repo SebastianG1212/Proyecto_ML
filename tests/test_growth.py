@@ -1,10 +1,13 @@
 from collections import Counter
 
 import pandas as pd
+import pytest
 
 from quito_scraper.growth_candidates import location_reason
 from quito_scraper.growth_fields import explicit_baths, property_from_snapshot
 from quito_scraper.growth_links import assign_new_splits
+from quito_scraper.public_sources import parsed_feature_map
+from quito_scraper.remediation_inventory import capture_http
 from quito_scraper.training_import import Territory
 from quito_scraper.training_split import CATEGORIES, MODEL_NUMBERS, fit_preprocessor
 
@@ -46,6 +49,65 @@ def test_textual_fields_use_explicit_value_and_provenance(project):
     assert location_reason(Territory(c), row, Counter()) is None
     bad, reason = property_from_snapshot({**raw, "price_currency": "EUR"}, c)
     assert reason[0] == "precio" and bad["price_usd"] is None
+
+
+@pytest.mark.parametrize(
+    ("price", "construction", "total", "flags"),
+    [
+        (800, "285 m²", "285 m²", {"precio_atipico"}),
+        (165000, "18358 m²", "23879 m²", {"construction_m2_atipico", "total_m2_atipico"}),
+        (160000, None, "8152 m²", {"total_m2_atipico"}),
+    ],
+)
+def test_extreme_values_are_flagged_and_rejected(project, price, construction, total, flags):
+    c, _ = project
+    raw = {
+        "title": "Casa en venta", "source": "plusvalia", "canonical_url": "https://www.plusvalia.com/property",
+        "listing_id": "fixture", "internal_id": "snapshot", "scraped_at_utc": "2026-11-25T12:30:00+00:00",
+        "property_type_raw": "Casa", "operation_raw": "Venta", "price_raw": price, "price_currency": "USD",
+        "construction_area_raw": construction, "total_area_raw": total,
+    }
+    row, reason = property_from_snapshot(raw, c)
+    assert reason is not None and reason[0] == "consistencia"
+    assert row["price_usd"] == price and flags <= row["quality_flags"]
+
+
+def test_typed_decimal_area_and_explicit_amenities(project):
+    c, _ = project
+    raw = {
+        **parsed_feature_map([("Superficie construida", 183.583), ("Área total", 200), ("Área de terraza", 8)]),
+        "title": "Departamento a estrenar en venta",
+        "description": "Sin ascensor. Cuenta con piscina. Antigüedad: 6 años",
+        "features": {"Gimnasio": False},
+        "source": "plusvalia", "canonical_url": "https://www.plusvalia.com/property",
+        "listing_id": "fixture", "internal_id": "snapshot", "scraped_at_utc": "2026-11-25T12:30:00+00:00",
+        "property_type_raw": "Departamento", "operation_raw": "Venta", "price_raw": "165000", "price_currency": "USD",
+    }
+    row, reason = property_from_snapshot(raw, c)
+    assert reason is None
+    assert row["construction_m2"] == 183.583 and row["construction_m2_source"] == "structured"
+    assert row["terrace_area_m2"] == 8 and row["terrace_area_m2_source"] == "structured"
+    assert row["property_condition"] == "a estrenar" and row["age_years"] == 6
+    assert row["elevator"] is False and row["pool"] is True
+    assert row["gym"] is False and row["gym_source"] == "structured"
+    assert row["patio"] is None
+
+
+def test_capture_http_verifies_the_redirect_destination():
+    request_url = "https://www.plusvalia.com/anuncio-original"
+    final_url = "https://www.plusvalia.com/anuncio-canonico"
+    events = [{
+        "event_id": 18, "status": 301, "url": request_url, "ts": "2026-11-30T20:00:02+00:00",
+    }, {
+        "event_id": 19, "status": 200, "url": final_url, "ts": "2026-11-30T20:00:05+00:00",
+    }]
+    raw = {
+        "run_id": "run", "url": request_url, "canonical_url": final_url,
+        "scraped_at_utc": "2026-11-30T20:00:05.040000+00:00",
+    }
+    timestamps = {"run": [e["ts"] for e in events]}
+    assert capture_http(raw, {"run": events}, timestamps, {}) == (200, "18|19")
+    assert capture_http({**raw, "canonical_url": request_url}, {"run": events}, timestamps, {}) == (None, None)
 
 
 def features(price, group, split, sector="Kennedy", area=100):

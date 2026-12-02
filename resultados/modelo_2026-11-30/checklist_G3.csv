@@ -1,0 +1,34 @@
+﻿requisito,cumple,evidencia
+R1,1,notebook C01
+R10,1,smoke.json
+R11,1,figuras/aprendizaje.png
+R12,1,comparacion_pareada.csv
+R12.a,1,comparacion_pareada.csv
+R12.b,1,comparacion_pareada.csv
+R13,1,test_usado.flag
+R13.a,1,test_usado.flag
+R14,1,figuras/residuos_test.png
+R15,1,figuras/importancia.png
+R16,1,notebook C22
+R17,1,embudo_fuentes.csv
+R18,1,notebooks/modelo_precios_quito.ipynb
+R19,1,README.md
+R19.a,1,README.md
+R2,1,folds_train.parquet
+R20,1,embudo_reglas.csv
+R21,1,notebook C22
+R22,1,notebook C00
+R23,1,plan_F1.json
+R24,1,notebook C23
+R25,1,rondas.csv
+R25.a,1,rondas.csv
+R25.b,1,rondas.csv
+R25.c,1,rondas.csv
+R25.d,1,rondas.csv
+R3,1,auditoria_rasgos.parquet
+R4,1,figuras/eda.png
+R5,1,bitacora_experimentos.parquet
+R6,1,auditoria_rasgos.parquet
+R7,1,figuras/tsne.png
+R8,1,predicciones_test.parquet
+R9,1,bitacora_experimentos.parquet

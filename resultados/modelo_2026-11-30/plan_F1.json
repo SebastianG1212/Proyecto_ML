@@ -1,0 +1,652 @@
+{
+  "bosque": "64 árboles, profundidad 12, max_features=0.8, bootstrap/OOB, hp=min_samples_leaf. Reducción previa de árboles por tiempo en CPU.",
+  "brecha": "(MAPE_CV − MAPE_ref)/MAPE_CV; MAPE_ref de ajuste lineal, OOB válido bosque e interna HGB; ponderación por vivienda y repetición. Umbral 0,60. MAPE_CV=0 activa auditoría de plausibilidad primero.",
+  "comparador": "R12 usa familia obligatoria emparejada con la receta/k del ganador y mejor RMSE compatible por familia previamente probado. Si R3 robusta: emparejar L1 bosque con Huber lineal. Si falta pareja, se detiene. Sensibilidad idéntica en R1.",
+  "cronologia": "F0 → F1/G2 → C08 smoke → C09/F2 → C15 congelación → C16–19 contraste/interpretación → C20/F3 → C22/G3.",
+  "cv": "RepeatedKFold 10×10 si cabe, si no 2×5, semilla fija. Smoke 160 estratificadas por tipo, dos configuraciones mixtas, 2×2. GridSearchCV multi-métrica, refit RMSE USD.",
+  "datos": {
+    "comparables": 64,
+    "registros_casi_duplicados": {
+      "test": 3,
+      "train": 4
+    },
+    "test": 186,
+    "train": 982
+  },
+  "derivadas": "R2: construcción y relleno desde total por tipo, origen y construcción ausente cuando habilitados; m²/dormitorio positivo, baños estrictos, área efectiva × casa, latitud/longitud. Sin indicadores se retiran también origen y pin. Escasez y estructura se conservan en datos observados.",
+  "diagnosticos": "C12 misma Ridge R1 ganadora bajo regla común; flags on/off, ajuste lateral USD de residuos OOF internos 3 folds, media por portal × n/(n+10), portal nuevo cero. Sin uso del diagnóstico en selección. Relleno por tipo con iguales hiperparámetros. Permutación en validaciones de la primera repetición, >=30 por variable, bloque espacial conjunto y PDP de área con percentiles 5–95.",
+  "espacio": [
+    {
+      "area": "base",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 100,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 32,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 100,
+      "impute": "median",
+      "k": 32,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "ninguna",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "casa",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "departamento",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "ambos",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "ambos",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "knn",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "usd"
+    },
+    {
+      "area": "heredada",
+      "duan": true,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "huber",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 30,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 4,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 2,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 32,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "base",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 2,
+      "impute": "median",
+      "k": 32,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    {
+      "area": "ninguna",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "casa",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "departamento",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "ambos",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "ambos",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "knn",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "usd"
+    },
+    {
+      "area": "heredada",
+      "duan": true,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "absolute_error",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 3,
+      "scale": "log"
+    },
+    {
+      "area": "heredada",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 3,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 4,
+      "scale": "log"
+    }
+  ],
+  "estabilidad": "Todas las predicciones elegibles se limitan al intervalo de precios del ajuste de cada fold para impedir extrapolación numérica en colas. Duan con 3 folds internos reajustando pipeline completo sobre train interno; HuberRegressor epsilon=1.35 alpha=0.0001 max_iter=1500.",
+  "f0_sha": "3912ccdbf35d8811b6494306e0b50aea2f6fa55bdf8107fb39d0f720fd2e43ab",
+  "fecha_UTC": "2026-12-02T16:02:10.828370+00:00",
+  "figuras": "Procedencia, EDA, t-SNE train 15/30/50 con PCA 30, optimización, aprendizaje 20/40/60/80/100 %, evolución e IC corregidos, ECDF y segmentos, importancia/PDP, observados, residuos, histograma y QQ.",
+  "filtro": "VarianceThreshold(0); SelectKBest f_regression sobre y USD; k efectivo=min(k,p); escala numérica compartida. Se rechaza ancho 0 o NaN.",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "hilos_utilizables": 2,
+    "logicos": 8,
+    "sistema": "Windows"
+  },
+  "heredada": "R3 y R4 heredan el área de la referencia aceptada, con mediana, flags y k=16; en R4 objetivo log y pérdida cuadrática.",
+  "historico": "5 folds de primera repetición auxiliar o formal. Sin filtro supervisado ni ingeniería, mediana; RF 96 árboles leaf=2 y profundidad libre; HGB 100 iteraciones, lr=.1, 31 hojas, l2=0, early_stopping=False. Numéricas mediana y categóricas one-hot.",
+  "inferencia": "RMSE lineal−bosque primario, MAE y MAPE secundarios, Holm sobre las tres métricas por separado para post y sensibilidad. t corregido Nadeau–Bengio con q=1/(k−1), gl=J−1, alfa bilateral .05; d_z y Wilcoxon descriptivo.",
+  "insumos": {
+    "auditoria/cobertura_por_fuente_tipo.csv": "724bcf24f8d23fcfbbda3a6f83438527897c51ef7bf229bec951aad7ea5ceedf",
+    "auditoria/corridas.csv": "0ce74a2d6adaeba0a12e02bf35d032b55b36de1ac4854e2aa8c5953e23bc12d2",
+    "auditoria/embudo_fuentes.csv": "4853a54054335536937e6f63e1dc0825a9931498b7e2e14f9d529241806fca31",
+    "auditoria/embudo_reglas.csv": "edc9af9afd68eb6b40a57fd575be4014dc8741cf55d37ce919dbccf39fd3ed45",
+    "auditoria/entradas_esperadas.csv": "e50160b25490644f4d01c2d2e99ed012796859906a2b65f3486348c305087dfb",
+    "auditoria/estratos_split.csv": "28dd25660966aa2f3c55cd047e473d151bc34e8b49cf3a4608c72edf95112fa0",
+    "auditoria/ledger_filas.csv": "0e9f5e225888874ac6e30b0b57772a9d3fc644a940823137bfaac5d1b7c4c54c",
+    "auditoria/pares_decisiones.csv": "541a1742c7cc3795724c2bea735bf0f8127c86c41e7e88afacf4e9353c47b436",
+    "auditoria/resumen_ejecutivo.json": "5afd8878a03f2099a9c8c59789b52fb7f90a908809ac032bcb85d3b45ebc0aa8",
+    "auditoria/validacion.json": "c24c6d70d35bdde97a5c3c29ce685acf57cba8f41dcf0c51192a3df069e55ab7",
+    "colab_handoff.json": "d8571f7ae66472790e70e6fedb9148a7569a0a4a9ab210c36bb3df5ab2b3edc7",
+    "data_dictionary.csv": "9059bc7af22f85c7b8571d6093438fd7eefa89030d8c8ee36f374c8446b80fa2",
+    "feature_schema.yaml": "e920f82f7f07274ad88951f8a70fba97601ffc7c86b5cd02aa92486728364a51",
+    "informe.md": "985286986b3d7cb7794800f3836de06e23ec1db4eee6ba460e4440227dbe4249",
+    "split_map.csv": "537118a9d5f8ba2bd7f74af5977f007c1f034283bc951b95c5afe9e4d4466405",
+    "viviendas_limpias.csv": "7b8b197d784c5a38d408628c24d7c7b3eb0b6efdb6b73e7880a009d8ba70d87e"
+  },
+  "matriz": {
+    "R1": {
+      "celdas": "C01, C22",
+      "criterio": "Define precio total de oferta en USD, viviendas en venta al norte de Quito y alcance frente a avalúo/cierre.",
+      "evidencia": "notebook C01",
+      "fase": "F1/F3"
+    },
+    "R10": {
+      "celdas": "C03–C04, C08–C10",
+      "criterio": "Búsqueda acotada con CV repetida solo en train. Folds comunes, tiempos medidos y decisión 10×10 o 2×5.",
+      "evidencia": "smoke.json",
+      "fase": "F1/F2"
+    },
+    "R11": {
+      "celdas": "C17–C18",
+      "criterio": "Gráfica de optimización y curva de aprendizaje con incertidumbre, ejes y unidades.",
+      "evidencia": "figuras/aprendizaje.png",
+      "fase": "F2.5"
+    },
+    "R12": {
+      "celdas": "C03, C15–C16",
+      "criterio": "(a) t corregido, fórmula, gl, IC y efecto. (b) versiones finales de las dos técnicas con misma X y folds, sensibilidad Ronda 1, Wilcoxon, RMSE primario, MAE/MAPE secundarios y Holm según familia.",
+      "evidencia": "comparacion_pareada.csv",
+      "fase": "F1/F2.5"
+    },
+    "R12.a": {
+      "celdas": "C03, C15–C16",
+      "criterio": "(a) t corregido, fórmula, gl, IC y efecto. (b) versiones finales de las dos técnicas con misma X y folds, sensibilidad Ronda 1, Wilcoxon, RMSE primario, MAE/MAPE secundarios y Holm según familia.",
+      "evidencia": "comparacion_pareada.csv",
+      "fase": "F1/F2.5"
+    },
+    "R12.b": {
+      "celdas": "C03, C15–C16",
+      "criterio": "(a) t corregido, fórmula, gl, IC y efecto. (b) versiones finales de las dos técnicas con misma X y folds, sensibilidad Ronda 1, Wilcoxon, RMSE primario, MAE/MAPE secundarios y Holm según familia.",
+      "evidencia": "comparacion_pareada.csv",
+      "fase": "F1/F2.5"
+    },
+    "R13": {
+      "celdas": "C04, C15, C19–C21",
+      "criterio": "Selección antes de test, MAE/RMSE en USD y R² explicados, porcentajes, baseline e IC. (a) una función, sello persistente, rechazo de doble llamada y vectores congelados.",
+      "evidencia": "test_usado.flag",
+      "fase": "F1/F3"
+    },
+    "R13.a": {
+      "celdas": "C04, C15, C19–C21",
+      "criterio": "Selección antes de test, MAE/RMSE en USD y R² explicados, porcentajes, baseline e IC. (a) una función, sello persistente, rechazo de doble llamada y vectores congelados.",
+      "evidencia": "test_usado.flag",
+      "fase": "F1/F3"
+    },
+    "R14": {
+      "celdas": "C18, C21",
+      "criterio": "Predicho vs. real, residuos vs. predicho, histograma y QQ. Error por precio, tipo, fuente y construcción con sus n.",
+      "evidencia": "figuras/residuos_test.png",
+      "fase": "F2.5/F3"
+    },
+    "R15": {
+      "celdas": "C19",
+      "criterio": "Permutation importance con ≥30 repeticiones, grupos de variables, PDP y límites causales.",
+      "evidencia": "figuras/importancia.png",
+      "fase": "F2.5"
+    },
+    "R16": {
+      "celdas": "C05, C18, C22",
+      "criterio": "Discute sesgos de portales, fechas, muestra, información omitida, oferta vs. cierre y validez fuera de la zona.",
+      "evidencia": "notebook C22",
+      "fase": "F3"
+    },
+    "R17": {
+      "celdas": "C02, C05–C06, C22",
+      "criterio": "Embudo por fuente y regla, conciliación de 17.589 entradas, n final, faltantes, cobertura por sector/tipo y juicio sobre suficiencia.",
+      "evidencia": "embudo_fuentes.csv",
+      "fase": "F0/F2/F3"
+    },
+    "R18": {
+      "celdas": "C00–C23, README",
+      "criterio": "Notebook como informe, ejecución integral en kernel limpio y enlace funcional desde el README.",
+      "evidencia": "notebooks/modelo_precios_quito.ipynb",
+      "fase": "F3"
+    },
+    "R19": {
+      "celdas": "C00, C22, README",
+      "criterio": "Entrega para GitHub privado, estructura, instrucciones, requirements probados y privacidad. (a) subida manual, Drive y token en Colab Secrets documentados, sin filtrar credenciales ni datos de anuncios.",
+      "evidencia": "README.md",
+      "fase": "F0/F3"
+    },
+    "R19.a": {
+      "celdas": "C00, C22, README",
+      "criterio": "Entrega para GitHub privado, estructura, instrucciones, requirements probados y privacidad. (a) subida manual, Drive y token en Colab Secrets documentados, sin filtrar credenciales ni datos de anuncios.",
+      "evidencia": "README.md",
+      "fase": "F0/F3"
+    },
+    "R2": {
+      "celdas": "C00, C02, C19–C21",
+      "criterio": "Mapa y seed verificados, 982/186, folds solo en train, ajuste final solo en train y custodia única.",
+      "evidencia": "folds_train.parquet",
+      "fase": "F0/F3"
+    },
+    "R20": {
+      "celdas": "C02, C05, C22, README",
+      "criterio": "Dataset y diccionario sellados, fuentes/catálogos, búsqueda, tres fechas, deduplicación, condiciones y límites de acceso documentados.",
+      "evidencia": "embudo_reglas.csv",
+      "fase": "F0/F2/F3"
+    },
+    "R21": {
+      "celdas": "C22",
+      "criterio": "Bibliografía IEEE verificable y vinculada a los métodos realmente ejecutados.",
+      "evidencia": "notebook C22",
+      "fase": "F3"
+    },
+    "R22": {
+      "celdas": "C00, C22",
+      "criterio": "Bloque inicial de comentarios de código con referencia al Prompt B, IDs e instrucciones pertinentes de IA, sin PII.",
+      "evidencia": "notebook C00",
+      "fase": "F0/F3"
+    },
+    "R23": {
+      "celdas": "C00, C04, C08, C22",
+      "criterio": "Hash en primera celda física, semilla, versiones ejecutadas, folds, configuración y artefactos reproducibles.",
+      "evidencia": "plan_F1.json",
+      "fase": "F0/F3"
+    },
+    "R24": {
+      "celdas": "C23",
+      "criterio": "Última celda Markdown «Guía de defensa», máximo una página, para todos los integrantes.",
+      "evidencia": "notebook C23",
+      "fase": "F3"
+    },
+    "R25": {
+      "celdas": "C03–C04, C09–C18, C20–C22",
+      "criterio": "(a) Fórmulas, unidades, MPE y coberturas. (b) Meta dual en CV de train. (c) OOF por repetición, ECDF y segmentos. (d) Bitácora, número de configuraciones y optimismo de selección. G_STOP registrado y diagnóstico con gráficos y acciones cuando procede.",
+      "evidencia": "rondas.csv",
+      "fase": "F1/F2.5/F3"
+    },
+    "R25.a": {
+      "celdas": "C03–C04, C09–C18, C20–C22",
+      "criterio": "(a) Fórmulas, unidades, MPE y coberturas. (b) Meta dual en CV de train. (c) OOF por repetición, ECDF y segmentos. (d) Bitácora, número de configuraciones y optimismo de selección. G_STOP registrado y diagnóstico con gráficos y acciones cuando procede.",
+      "evidencia": "rondas.csv",
+      "fase": "F1/F2.5/F3"
+    },
+    "R25.b": {
+      "celdas": "C03–C04, C09–C18, C20–C22",
+      "criterio": "(a) Fórmulas, unidades, MPE y coberturas. (b) Meta dual en CV de train. (c) OOF por repetición, ECDF y segmentos. (d) Bitácora, número de configuraciones y optimismo de selección. G_STOP registrado y diagnóstico con gráficos y acciones cuando procede.",
+      "evidencia": "rondas.csv",
+      "fase": "F1/F2.5/F3"
+    },
+    "R25.c": {
+      "celdas": "C03–C04, C09–C18, C20–C22",
+      "criterio": "(a) Fórmulas, unidades, MPE y coberturas. (b) Meta dual en CV de train. (c) OOF por repetición, ECDF y segmentos. (d) Bitácora, número de configuraciones y optimismo de selección. G_STOP registrado y diagnóstico con gráficos y acciones cuando procede.",
+      "evidencia": "rondas.csv",
+      "fase": "F1/F2.5/F3"
+    },
+    "R25.d": {
+      "celdas": "C03–C04, C09–C18, C20–C22",
+      "criterio": "(a) Fórmulas, unidades, MPE y coberturas. (b) Meta dual en CV de train. (c) OOF por repetición, ECDF y segmentos. (d) Bitácora, número de configuraciones y optimismo de selección. G_STOP registrado y diagnóstico con gráficos y acciones cuando procede.",
+      "evidencia": "rondas.csv",
+      "fase": "F1/F2.5/F3"
+    },
+    "R3": {
+      "celdas": "C02, C07–C10, C19",
+      "criterio": "X por lista blanca, prueba negativa de fuga, ninguna derivada prohibida y transformaciones fit por fold.",
+      "evidencia": "auditoria_rasgos.parquet",
+      "fase": "F0/F2"
+    },
+    "R4": {
+      "celdas": "C02, C05–C06",
+      "criterio": "EDA de procedencia, cobertura, distribución, áreas y relaciones, nulos, inconsistencias, duplicados y atípicos. Cada decisión tiene razón y n afectado.",
+      "evidencia": "figuras/eda.png",
+      "fase": "F0/F2"
+    },
+    "R5": {
+      "celdas": "C07, C10, C12",
+      "criterio": "Pipelines reproducibles con imputación, codificación y escala conforme al tipo y al estimador.",
+      "evidencia": "bitacora_experimentos.parquet",
+      "fase": "F2"
+    },
+    "R6": {
+      "celdas": "C07, C10, C12, C16",
+      "criterio": "Selección filter ajustada dentro del fold para ambos obligatorios, con k en búsqueda y rasgos auditables.",
+      "evidencia": "auditoria_rasgos.parquet",
+      "fase": "F2/F2.5"
+    },
+    "R7": {
+      "celdas": "C11",
+      "criterio": "Embeddings t-SNE 2D en train, tres perplexities, colores por rango de precio y discusión de limitaciones.",
+      "evidencia": "figuras/tsne.png",
+      "fase": "F2"
+    },
+    "R8": {
+      "celdas": "C09, C20–C21",
+      "criterio": "Baseline mediana en cada ajuste de CV y mediana del train completo en su única predicción de test.",
+      "evidencia": "predicciones_test.parquet",
+      "fase": "F2/F3"
+    },
+    "R9": {
+      "celdas": "C03, C09–C10",
+      "criterio": "Justifica y ejecuta lineal regularizada y Random Forest. Identifica de antemano el papel de HGB y variantes.",
+      "evidencia": "bitacora_experimentos.parquet",
+      "fase": "F1/F2"
+    }
+  },
+  "modelos": "Ridge mide relaciones aditivas regularizadas; bosque aprende umbrales e interacciones. HGB solo réplica histórica, mediana control. Sin mezcla ni modelos separados por tipo.",
+  "oof": "1 predicción por vivienda/repetición. MAPE y MdAPE de APE medio por vivienda; MPE análogo. Coberturas por vivienda y por predicción repetida. RMSE selección media fold. V2 sensibilidad solo descriptiva.",
+  "parada": "Meta dual <5 % después de auditoría si MAPE<8 %. Meseta tras dos mejoras consecutivas con ambas reducciones <0,5 pp o IC95 de la mejora pareada escogida incluye 0 (MAPE si mejora ≥0,5 o ninguna; si solo MdAPE mejora usar MdAPE). Informar ambos IC. Presupuesto, ronda 4 o brecha >0,60 detienen. Si R1 no admisible queda la mediana.",
+  "poblacion": "Oferta total en USD, casa o departamento individual, norte de La Y; no estima el precio negociado ni sustituye avalúo.",
+  "recetas": {
+    "age_years": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "balcony": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "bedrooms": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "canonical_url": "Fuera de X; solo custodia o auditoría.",
+    "capture_at": "Fuera de X; solo custodia o auditoría.",
+    "capture_date": "Fuera de X; solo custodia o auditoría.",
+    "construction_m2": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "dist_bicentenario_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_borde_norte_carolina_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_intercambiador_la_y_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_metro_inaquito_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_metro_jipijapa_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_metro_labrador_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "dist_north_la_y_km": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "elevator": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "floors": "Descartar en todas las recetas por >90 % NA.",
+    "full_bathrooms": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "gated": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "geo_band": "Fuera de X; solo custodia o auditoría.",
+    "geo_basis": "Fuera de X; solo custodia o auditoría.",
+    "gym": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "half_bathrooms": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "hoa_monthly_usd": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "land_m2": "NA estructural en departamentos. Escala e imputación por fold.",
+    "latitude": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "longitude": "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional.",
+    "parish": "Desconocido; one-hot con frecuencia mínima 3 en fit.",
+    "parking_spaces": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "patio": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "patio_area_m2": "Descartar en todas las recetas por >90 % NA.",
+    "pool": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "price_currency": "Fuera de X; solo custodia o auditoría.",
+    "price_usd": "Objetivo en USD",
+    "property_condition": "Desconocido; one-hot con frecuencia mínima 3 en fit.",
+    "property_id": "Fuera de X; solo custodia o auditoría.",
+    "property_type": "Desconocido; one-hot con frecuencia mínima 3 en fit.",
+    "quality_flags": "Fuera de X; solo custodia o auditoría.",
+    "sector_normalized": "Desconocido; one-hot con frecuencia mínima 3 en fit.",
+    "security_24h": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "snapshot_id": "Fuera de X; solo custodia o auditoría.",
+    "source": "Fuera de X; solo custodia o auditoría.",
+    "source_listing_id": "Fuera de X; solo custodia o auditoría.",
+    "split": "Fuera de X; solo custodia o auditoría.",
+    "split_group": "Fuera de X; solo custodia o auditoría.",
+    "storage": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "terrace": "Trivalente sí/no/no_mencionado; agrupación de niveles y varianza en fit.",
+    "terrace_area_m2": "Descartar en todas las recetas por >90 % NA.",
+    "total_m2": "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta.",
+    "unit_floor": "Descartar en todas las recetas por >90 % NA.",
+    "usable_area_m2": "Descartar en todas las recetas por >90 % NA."
+  },
+  "regla": "1. En cada ronda compara como máximo tres familias declaradas. Usa el menor RMSE medio de validación en USD. Calcula el error estándar del mejor con el método especificado de antemano (por defecto, varianza corregida de §5.3). Entre configuraciones a un error estándar del mínimo, aplica el orden de simplicidad predeclarado y después el menor RMSE. Usa por defecto lineal, bosque y boosting, y la versión conjunta más sencilla dentro de cada familia. Reporta además MAE, MAPE, MdAPE y MPE.\n2. Mide el avance entre rondas sobre las **mismas viviendas y folds de train**, por MAPE y MdAPE de R25.a/c. Una ronda solo sustituye a la referencia aceptada si mejora al menos una de esas dos métricas en **≥0,5 puntos porcentuales**, el RMSE no sube más de **5 % relativo** y `abs(MPE_nuevo) ≤ abs(MPE_referencia)`. Compara con la última referencia aceptada. Registra también las rondas rechazadas.\n3. Usa RMSE como scorer de refit por defecto. Si planteas tuning por MAPE en alguna ronda, fija ahora la ronda, el candidato y la forma de resolver el refit. Mantén la selección intrarronda y las salvaguardas anteriores. Elige al final el representante de la última ronda aceptada según esta regla y congélalo antes de F3.\n4. **V10.b.** Una variante por tipo, mezcla o stacking usa únicamente las familias declaradas, se contabiliza como variante en la bitácora y recibe su presupuesto. La mediana de R8 es el control de referencia. El contraste R12 entre las dos familias obligatorias se mantiene con independencia del ganador. Una alternativa exploratoria con fuente nunca es elegible.",
+  "regla_sha": "83499dade91e9259d04bf89e30be10078a37cd9f6d34b53f46b3f9017d5db0bf",
+  "seed": 20261125,
+  "sha256": "b1c76a5c0e7cf94688a934a956b2000ce259221f66bb34afc615e9a672cbe3fe",
+  "simplicidad": "Dentro de un EE corregido del mejor: Ridge antes de bosque; base/menos ingeniería, mediana antes de KNN, sin Duan, pérdida cuadrática, menor k, RMSE. Modelo conjunto siempre. R2–4 compiten solo configuraciones de esa ronda.",
+  "test": "Una sola reserva exclusiva persistente anterior a abrir test. Dos predicciones en total, ambas sobre 186; guardar ordinal, y, modelo, baseline, tipo, portal, pin, construcción, quintil y máscara V2. IC95 bootstrap de viviendas pareado, sin estratificar, 5000 remuestras; segmentos con n<10 sin IC. Sin ajuste posterior.",
+  "tiempo": "Presupuesto 2700 s en CPU de dos núcleos (máximo F2.5 local 5400 s). Extrapolar (segundos smoke / 8 ajustes) × (982/160)^1.2 × J × (n_config + 16 equivalentes auxiliares) + 900 s para inferencia, importancia, figuras y F3. Si 100 folds exceden 2700, usar 10 folds totales. Antes de la siguiente ronda reservar 900 s y extrapolar del coste real de la anterior por configuración. Tiempo de cómputo sin pausas de autoría.",
+  "version": "Prompt B y contrato del corte; sin enunciado oficial adicional en este repositorio."
+}

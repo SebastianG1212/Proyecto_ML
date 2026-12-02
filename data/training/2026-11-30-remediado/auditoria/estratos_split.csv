@@ -1,0 +1,11 @@
+property_type,price_quantile,total,train,test
+casa,1,88,70,18
+casa,2,88,77,11
+casa,3,87,73,14
+casa,4,89,79,10
+casa,5,87,71,16
+departamento,1,155,125,30
+departamento,2,143,122,21
+departamento,3,139,115,24
+departamento,4,148,132,16
+departamento,5,144,118,26

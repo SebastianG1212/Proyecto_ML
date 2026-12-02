@@ -1,0 +1,5 @@
+url,fields,exclusion,evidence
+https://geopropiedadesecuador.com/propiedad/3024,"{""construction_m2"":83.26,""total_m2"":null}",,"La descripción distingue 83,26 m² cubiertos y 36,07 m² abiertos. El encabezado de 16 m² contradice el área cubierta."
+https://geopropiedadesecuador.com/propiedad/24357,"{""construction_m2"":200,""full_bathrooms"":3,""half_bathrooms"":1}",,"La ficha especifica 200 m² de construcción cubierta, 26,21 m² abiertos y un total de 3,5 baños."
+https://geopropiedadesecuador.com/propiedad/3318,{},superficie_contradictoria_en_ficha,"El encabezado indica 26 m² y la descripción atribuye 60 m² a la distribución. La superficie total verificable queda indeterminada."
+https://geopropiedadesecuador.com/propiedad/11695,{},superficie_extrema_sin_corroborar,"Ficha de 3 dormitorios a USD 67.000 con 984 m². La descripción carece de una segunda referencia al metraje y la magnitud quedó sin resolver."

@@ -46,3 +46,8 @@ aliases:
   Quito Tenis: [Quito Tennis, Urbanización Quito Tenis]
   Monteserrín: [Monteserín]
   El Condado: [Urbanización El Condado]
+sector_export_aliases:
+  El Pinar: [El Pinar, "El pinar, Quito"]
+  El Batán: [El Batán, "El Batán, Quito"]
+  Eloy Alfaro: [Av. Eloy Alfaro, "Av. Eloy Alfaro, Quito", "Eloy Alfaro, Quito"]
+sector_avenues: [Eloy Alfaro, Amazonas, Granados, De los Helechos, De Los Motilones, Marcos Jofre]

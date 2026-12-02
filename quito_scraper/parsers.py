@@ -8,7 +8,7 @@ from .common import fold
 NUMBER = r"-?\d+(?:[.,]\d+)*"
 M2 = r"(?:m\s*(?:2|²)|mt(?:s)?\s*(?:2|²)|metros?\s+cuadrados?)\b"
 AREA = {
-    "construction_m2": r"(?:superficie\s+construida|construccion(?:\s+cubierta)?|construid[oa]s?|cubiert[oa]s?|const\.)",
+    "construction_m2": r"(?:superficie\s+(?:de\s+construccion|construida|cubierta)|construccion(?:\s+cubierta)?|construid[oa]s?|cubiert[oa]s?|const\.)",
     "land_m2": r"(?:terreno|lote)",
     "total_m2": r"(?:totales?|global)",
     "usable_area_m2": r"(?:util(?:es)?|habitables?)",
@@ -104,7 +104,7 @@ def area_evidence(description):
         prefix = r"(?<![\w.,])(?P<val>" + NUMBER + r")\s*" + M2
         patterns = (
             prefix + r"\s+(?:(?:de|de area de|de superficie)\s+)?" + kind + r"(?!\w)",
-            r"\b(?:area\s+(?:de\s+)?)?"
+            r"\b(?:(?:area|superficie)\s+(?:(?:de|del)\s+)?)?"
             + kind
             + (r"(?:\s+(?:semi)?cubiert[oa]s?)?" if key not in ("construction_m2", "total_m2") else "")
             + r"(?:\s*[:=]\s*|\s+de\s+)"
@@ -178,6 +178,12 @@ def age(raw, desc, ref_year):
         condition = "a estrenar"
     elif re.search(r"\b(?:casa|vivienda|propiedad) nueva\b|\bdepartamento nuevo\b", text):
         condition = "nueva"
+    elif re.search(r"\b(?:requiere|necesita|para)\s+(?:ser )?remodela", text):
+        condition = "para remodelar"
+    elif re.search(r"\b(?:recien remodelad[oa]|totalmente remodelad[oa]|(?:casa|vivienda|departamento) remodelad[oa])\b", text):
+        condition = "remodelada"
+    elif re.search(r"\b(?:en (?:muy )?buen estado|en excelente estado|excelente estado de conservacion)\b", text):
+        condition = "buen estado"
     year = number(raw)
     if year is not None and year.is_integer() and 1600 <= year <= ref_year:
         return int(year), ref_year - int(year), str(raw), condition

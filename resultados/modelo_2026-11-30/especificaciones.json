@@ -1,0 +1,64 @@
+{
+  "G_STOP": "meseta en dos rondas consecutivas",
+  "configuraciones": {
+    "forest-4983d0a5c12e": {
+      "area": "ninguna",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 5,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    },
+    "forest-a738149bcf12": {
+      "area": "base",
+      "duan": false,
+      "family": "forest",
+      "flags": true,
+      "hp": 2,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    "ridge-86bfb45578c5": {
+      "area": "base",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 100,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 1,
+      "scale": "log"
+    },
+    "ridge-fa1bf7e41110": {
+      "area": "ninguna",
+      "duan": false,
+      "family": "ridge",
+      "flags": true,
+      "hp": 10,
+      "impute": "median",
+      "k": 16,
+      "loss": "squared_error",
+      "round": 2,
+      "scale": "log"
+    }
+  },
+  "ids": {
+    "operativo": "ridge-fa1bf7e41110",
+    "post": [
+      "ridge-fa1bf7e41110",
+      "forest-4983d0a5c12e"
+    ],
+    "sensibilidad": [
+      "ridge-86bfb45578c5",
+      "forest-a738149bcf12"
+    ]
+  }
+}
