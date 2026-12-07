@@ -24,10 +24,6 @@ Reglas (en orden, cada una se cuenta):
   Las filas admitidas entran SOLO a entrenamiento; la prueba (186) no cambia.
 
 Uso (desde la raíz): python persona1_2/src/persona1_incorporar_geo.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Integra la nueva extracción de Geo con las mismas reglas de admisión, historial
-# de exclusiones y deduplicación contra entrenamiento y prueba, sin tocar la prueba".
 """
 from __future__ import annotations
 

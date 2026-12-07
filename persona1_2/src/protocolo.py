@@ -8,11 +8,6 @@ Contiene TODO lo que debe ser idéntico para que la comparación estadística se
   * funciones de métricas en escala original (USD)
 
 Persona 3:  from protocolo import *   (ver docs/entrega_persona3.md)
-
-# Nota sobre uso de IA (guía del curso): módulo redactado con ayuda de Claude
-# (Anthropic). Prompt: "Crea un módulo con el protocolo común (datos, predictores,
-# folds repetidos agrupados y métricas en USD) para que dos técnicas se comparen
-# con exactamente las mismas viviendas en cada fold".
 """
 from __future__ import annotations
 

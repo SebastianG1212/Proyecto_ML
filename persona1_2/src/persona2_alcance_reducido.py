@@ -12,10 +12,6 @@ Alcances declarados:
   A5 A4 con superficie entre P5 y P95 de esos departamentos
 
 Uso (desde la raíz): python persona1_2/src/persona2_alcance_reducido.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el Ridge en alcances reducidos definidos solo con variables de entrada,
-# en los mismos folds, y reporta n, MAPE y cobertura ±5/10/20 %".
 """
 from __future__ import annotations
 

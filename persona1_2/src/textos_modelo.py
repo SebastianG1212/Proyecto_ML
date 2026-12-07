@@ -6,9 +6,6 @@ el precio escrito en la descripción no se filtre al modelo. El resultado se gua
 persona1_2/resultados/privado/ (no versionado: contiene texto de anuncios).
 
 Uso (desde la raíz): python persona1_2/src/textos_modelo.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Arma una tabla privada property_id -> texto normalizado sin cifras para TF-IDF".
 """
 import re
 

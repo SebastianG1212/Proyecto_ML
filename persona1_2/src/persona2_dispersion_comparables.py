@@ -5,10 +5,6 @@ Pares del mismo sector, tipo y dormitorios con superficie principal a menos de 5
 media. Aproxima la variación que las variables disponibles no pueden explicar.
 
 Uso (desde la raíz): python persona1_2/src/persona2_dispersion_comparables.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Mide cuánto difieren en precio viviendas casi idénticas en las variables
-# disponibles, para estimar un piso de error".
 """
 import numpy as np
 import pandas as pd

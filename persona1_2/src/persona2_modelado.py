@@ -6,12 +6,6 @@ Uso (desde la raíz):  python persona1_2/src/persona2_modelado.py
 
 Solo usa el conjunto de ENTRENAMIENTO. El conjunto de prueba (186 viviendas) no se
 lee para ajustar nada; se reserva para la evaluación final de Persona 3.
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Con folds 10x10 agrupados guardados en disco, evalúa un baseline de mediana
-# y Ridge (escala USD, log del objetivo, log de superficies), optimiza alpha y k con
-# GridSearchCV usando MAPE, guarda métricas por repetición y fold, predicciones fuera
-# de fold, curva de optimización, curva de aprendizaje, t-SNE y errores por segmento".
 """
 from __future__ import annotations
 

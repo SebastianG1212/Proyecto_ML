@@ -4,11 +4,6 @@ Cada variante se evalúa en los MISMOS 100 folds. alpha se elige por MAPE medio 
 en una rejilla corta. Ninguna regla usa residuos; el conjunto de prueba no se lee.
 
 Uso (desde la raíz):  python persona1_2/src/persona2_mejoras.py      (≈ 10 min, 4 núcleos)
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa mejoras legítimas del Ridge (texto, codificación de sector, precio/m² de
-# vecinos con leave-one-out, modelos por tipo, alcance por reglas de entrada, data
-# augmentation dentro del fold) en los mismos folds y resume el efecto en MAPE".
 """
 from __future__ import annotations
 

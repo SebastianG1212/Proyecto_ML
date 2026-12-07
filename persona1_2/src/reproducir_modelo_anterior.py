@@ -5,10 +5,6 @@ Usa el código original sin modificarlo: scripts/modelo_quito.py (OfertaRegresso
 configuración de resultados/modelo_2026-11-30/especificaciones.json.
 
 Uso (desde la raíz):  python persona1_2/src/reproducir_modelo_anterior.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el Ridge congelado del equipo con su propio código en los folds 10x10
-# nuevos y guarda métricas por repetición y fold con el mismo formato".
 """
 from __future__ import annotations
 

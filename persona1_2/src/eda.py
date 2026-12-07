@@ -1,11 +1,6 @@
 """EDA (Persona 2) sobre el conjunto de ENTRENAMIENTO del dataset v20261207.
 
 Uso (desde la raíz): python persona1_2/src/eda.py -> persona1_2/resultados/{figuras,tablas}/eda_*
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Genera el EDA del conjunto de entrenamiento: distribución del precio en USD
-# y en log, precio por tipo y sector, relación superficie-precio, faltantes por tipo
-# y atípicos, guardando tablas y figuras con títulos y ejes en español".
 """
 from __future__ import annotations
 

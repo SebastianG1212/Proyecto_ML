@@ -14,11 +14,6 @@ Todas las reglas son deterministas, se aplican fila por fila y NO usan el precio
 para decidir (salvo la comparación de igualdad de precio en la deduplicación,
 que es un criterio de identidad del anuncio, no un ajuste del modelo).
 Ninguna regla elimina viviendas por tener residuos altos.
-
-# Nota sobre uso de IA (guía del curso): este script fue redactado con ayuda de
-# Claude (Anthropic). Prompt: "Valida el CSV maestro de viviendas del Norte de
-# Quito: admisión, valores imposibles, duplicados entre portales con URL distinta
-# y fuga entre entrenamiento y prueba; documenta cada regla y su efecto".
 """
 from __future__ import annotations
 

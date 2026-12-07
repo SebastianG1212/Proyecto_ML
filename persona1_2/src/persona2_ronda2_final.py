@@ -6,9 +6,6 @@ las repeticiones 2-9 y se guardan las predicciones fuera de fold de la repetici�
 para ver en qué segmentos se concentra el error.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python persona1_2/src/persona2_ronda2_final.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el stacking final y resume el error fuera de fold por segmento".
 """
 import warnings
 

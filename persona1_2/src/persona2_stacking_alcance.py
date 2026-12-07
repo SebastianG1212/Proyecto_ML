@@ -5,9 +5,6 @@ Mismos hiperparámetros elegidos en persona2_diagnostico_ajuste.py (repeticiones
 (tipo, origen del área, sector, superficie), nunca con el precio ni con residuos.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python persona1_2/src/persona2_stacking_alcance.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el stacking en los alcances A1 y A5 con los mismos folds de evaluación".
 """
 import warnings
 

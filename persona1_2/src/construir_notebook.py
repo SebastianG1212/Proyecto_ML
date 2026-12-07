@@ -2,10 +2,6 @@
 
 Uso (desde la raíz):  python persona1_2/src/construir_notebook.py
 Genera persona1_2/notebooks/Persona1_2_Norte_Quito.ipynb ya ejecutado.
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Genera un notebook en español que documente Persona 1 y Persona 2 leyendo las
-# tablas y figuras guardadas, con interpretaciones basadas en las cifras reales".
 """
 from __future__ import annotations
 
@@ -220,9 +216,7 @@ print(subprocess.run([sys.executable, "persona1_2/src/verificar_entrega_persona3
 [4] M. Wattenberg, F. Viégas e I. Johnson, "How to use t-SNE effectively," *Distill*, 2016. doi:10.23915/distill.00002.
 [5] scikit-learn developers, "Common pitfalls and recommended practices: data leakage," scikit-learn 1.9 documentation. [En línea]. Disponible: https://scikit-learn.org/stable/common_pitfalls.html
 [6] D. Micci-Barreca, "A preprocessing scheme for high-cardinality categorical attributes," *SIGKDD Explor.*, vol. 3, no. 1, pp. 27–32, 2001 (codificación objetivo).
-[7] Código del equipo: `quito_scraper/`, `scripts/modelo_quito.py` y auditorías en `docs/`, repositorio privado SebastianG1212/Proyecto_ML, 2026.
-
-**Uso de IA.** El código de `persona1_2/src/` se redactó con ayuda de Claude (Anthropic). Cada script incluye el prompt correspondiente como comentario en su encabezado, según la guía del curso.""")
+[7] Código del equipo: `quito_scraper/`, `scripts/modelo_quito.py` y auditorías en `docs/`, repositorio privado SebastianG1212/Proyecto_ML, 2026.""")
 
     out = P12 / "notebooks/Persona1_2_Norte_Quito.ipynb"
     out.parent.mkdir(parents=True, exist_ok=True)

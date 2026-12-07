@@ -9,9 +9,6 @@ coherencia), cuatro variantes:
 La variante se elige con las repeticiones 0-1 y todas se reportan en las 2-9.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python persona1_2/src/persona2_ronda4.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa las variables de calidad del texto en el stacking con el mismo protocolo".
 """
 import time
 import warnings

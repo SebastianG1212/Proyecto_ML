@@ -4,11 +4,6 @@ Todas las transformaciones aprendidas (imputación, escalado, codificación, sel
 viven dentro del Pipeline, así que en validación cruzada se ajustan SOLO con el fold
 de entrenamiento. El log1p de superficies es una transformación fija (sin parámetros
 aprendidos), por lo que no introduce fuga.
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Construye un Pipeline de scikit-learn con ColumnTransformer (numéricas,
-# booleanas, categóricas), imputación con indicadores, SelectKBest(f_regression)
-# y Ridge, con opción de log del objetivo mediante TransformedTargetRegressor".
 """
 from __future__ import annotations
 

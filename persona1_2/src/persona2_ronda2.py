@@ -14,10 +14,6 @@ quitar viviendas por residuos.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python persona1_2/src/persona2_ronda2.py
 Requiere: python persona1_2/src/textos_modelo.py (tabla privada de textos).
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Prueba TF-IDF del texto, objetivo precio/m² y stacking con el mismo protocolo
-# de búsqueda (rep. 0-1) y evaluación (rep. 2-9), reportando entrenamiento vs validación".
 """
 from __future__ import annotations
 

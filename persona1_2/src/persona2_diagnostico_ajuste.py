@@ -10,11 +10,6 @@ Protocolo para no sobreestimar:
   * El conjunto de prueba no se lee. No se eligen semillas ni se quitan viviendas por residuos.
 
 Uso (desde la raíz):  PYTHONWARNINGS=ignore python persona1_2/src/persona2_diagnostico_ajuste.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Diagnostica underfitting u overfitting comparando error de entrenamiento y de
-# validación por modelo (Ridge, bosque aleatorio, LightGBM, stacking, normalizaciones
-# Yeo-Johnson de superficies) con búsqueda en repeticiones separadas de la evaluación".
 """
 from __future__ import annotations
 

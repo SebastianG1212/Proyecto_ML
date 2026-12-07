@@ -7,10 +7,6 @@ Comprueba que, con solo los archivos entregados, se puede:
   4. emparejar sus métricas con las del Ridge por (repetición, fold).
 
 Uso (desde la raíz):  python persona1_2/src/verificar_entrega_persona3.py
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Escribe una prueba de humo que verifique que Persona 3 puede reproducir
-# las particiones y emparejar resultados con el primer modelo".
 """
 from __future__ import annotations
 

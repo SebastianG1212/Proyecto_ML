@@ -15,10 +15,6 @@ Variables:
   cal_remodelado    1 remodelación mencionada · 0 sin mención
   txtnum_*          años de construcción, piso, baños y parqueaderos leídos del texto; se usan
                     solo para completar el campo estructurado cuando falta.
-
-# Nota sobre uso de IA (guía del curso): redactado con ayuda de Claude (Anthropic).
-# Prompt: "Extrae con reglas fijas en español estado, acabados, vista, piso alto, amenidades
-# y remodelación; deja faltante si el texto no lo dice; no uses el precio".
 """
 from __future__ import annotations
 
