@@ -29,6 +29,7 @@ python persona1_2/src/persona2_stacking_alcance.py   # stacking en alcances redu
 python persona1_2/src/textos_modelo.py              # texto de anuncios sin cifras (privado, no versionado)
 python persona1_2/src/persona2_ronda2.py             # TF-IDF, precio/m², nuevos stackings (≈ 14 min)
 python persona1_2/src/persona2_ronda2_final.py       # stacking final (18,75 %) y error por segmento
+python persona1_2/src/persona2_ronda3.py             # reglas de coherencia y datos artificiales SMOTER (≈ 11 min)
 python persona1_2/src/verificar_entrega_persona3.py  # prueba de humo para Persona 3
 python persona1_2/src/construir_notebook.py          # regenera y ejecuta el notebook
 ```

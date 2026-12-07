@@ -187,6 +187,17 @@ Mismo protocolo (búsqueda en repeticiones 0-1, evaluación en 2-9). El texto co
     code("""display(pd.read_csv(T / "p2_ronda2_segmentos.csv"))""")
     md("""**Dónde falla el mejor modelo** (predicciones fuera de fold de la repetición 2). El error se concentra en los **extremos de precio**: sobreestima el quintil más barato (+18 % de sesgo) y subestima el más caro (−12 %). Es la regresión a la media que aparece cuando faltan variables de calidad. También falla más cuando la superficie viene del campo "total" del portal (21,9 % frente a 17,5 % con área construida) y en los portales con muy pocos anuncios. La falta de coordenadas **no** empeora el error. Ninguna de estas causas se corrige quitando viviendas sin violar las reglas: haría falta capturar mejores variables.""")
 
+    md("""### 6.3 Ronda 3: unidades, reglas de coherencia y datos artificiales
+
+**Auditoría de unidades** (solo entrenamiento): no hay superficies en pies² (el máximo de m² por dormitorio es coherente con casas con terreno) ni precios en miles (mínimo USD 29.000). En los 123 anuncios cuyo texto menciona un precio, 120 coinciden con `price_usd` a ±10 %. Las casas cuya superficie viene del campo "total" del portal tienen un USD/m² más bajo (573 frente a 700) porque ese campo suele incluir terreno.
+
+**Reglas de coherencia** (solo variables de entrada, dentro del pipeline): departamentos con ≥ 5 dormitorios y < 130 m² → dormitorios faltante (6 casos); superficie "total" con > 250 m² por dormitorio → se trata como terreno y la superficie principal queda faltante (3 casos).
+
+**Datos artificiales (SMOTER), con el permiso del profesor.** Las filas sintéticas se generan **solo dentro del fold de entrenamiento**, interpolando una vivienda real con uno de sus 5 vecinos reales del mismo tipo (superficies, conteos, coordenadas y log(precio) con el mismo λ ~ U(0,1); categorías y texto de la vivienda semilla). La proporción es de 0,25 o 0,5 sintéticas por cada real, es decir, como máximo 1 de cada 3 filas de ajuste. Las sintéticas no sirven de referencia para el precio de los vecinos. **La validación se mide solo con viviendas reales**: medir sobre filas sintéticas inflaría la cifra y no sería válido.""")
+    code("""display(pd.read_csv(T / "p2_ronda3_busqueda.csv")); display(pd.read_csv(T / "p2_ronda3_resumen.csv", index_col=0).round(2))""")
+    r3 = pd.read_csv(T / "p2_ronda3_resumen.csv", index_col=0)
+    md(f"""**Lectura.** Las reglas de coherencia dejan el stacking en **{f(r3.MAPE_val.min(),2)} %** (frente a {f(r3.MAPE_val.iloc[0],2)} %), una diferencia menor que la variación entre folds. SMOTER no mejora: con 0,25 el stacking queda en {f(r3.MAPE_val.iloc[2],2)} %. Las filas interpoladas solo repiten la relación que el modelo ya aprendió de las viviendas reales; no aportan la información de calidad, acabados o vista que explica la dispersión del precio entre viviendas comparables. Por eso el modelo final no usa datos artificiales.""")
+
     md("""## 7. Entrega a Persona 3
 
 Persona 3 recibe la versión exacta del dataset, el módulo `protocolo.py` (predictores, folds, métricas), la configuración elegida, las métricas por repetición y fold del baseline y de las 5 variantes de Ridge, y las predicciones fuera de fold. La celda siguiente es la prueba de humo: verifica la huella del dataset, regenera los folds y empareja 3 folds de un Random Forest de ejemplo con el Ridge. **No es un resultado del proyecto.** Las instrucciones completas están en `persona1_2/docs/entrega_persona3.md`.""")

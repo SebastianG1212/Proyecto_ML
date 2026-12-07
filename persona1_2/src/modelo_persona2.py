@@ -134,6 +134,8 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
         self.ref_ = {}
         for t in ("casa", "departamento"):
             m = ok & (X["property_type"].to_numpy() == t)
+            if "_sintetica" in X:          # las filas sintéticas nunca sirven de referencia
+                m &= ~X["_sintetica"].to_numpy(bool)
             if m.sum() > self.k:          # sin referencias suficientes -> NaN (se imputa)
                 self.ref_[t] = (coords[m], r[m], NearestNeighbors().fit(coords[m]))
         return self
@@ -151,7 +153,10 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
             if excluir_propio:
                 # quita la propia fila (distancia 0 con el mismo índice) o el vecino más lejano
                 own = np.flatnonzero(m)
-                pos = {p: i for i, p in enumerate(np.flatnonzero(ok & (tipos == t)))}
+                refm = ok & (tipos == t)
+                if "_sintetica" in X:
+                    refm &= ~X["_sintetica"].to_numpy(bool)
+                pos = {p: i for i, p in enumerate(np.flatnonzero(refm))}
                 vals = []
                 for row, (d_i, i_i) in enumerate(zip(dist, idx)):
                     me = pos.get(own[row])

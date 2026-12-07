@@ -1,0 +1,13 @@
+pieza,variante,MAPE_train,MAPE_val_rep01
+Ridge_TFIDF,base,16.091,19.713
+Ridge_TFIDF,reglas,16.083,19.688
+Ridge_TFIDF,"reglas+SMOTER 0,25",15.896,19.591
+Ridge_TFIDF,"reglas+SMOTER 0,5",15.802,19.534
+RF,base,8.245,19.788
+RF,reglas,8.266,19.832
+RF,"reglas+SMOTER 0,25",7.898,19.802
+RF,"reglas+SMOTER 0,5",7.539,19.874
+LightGBM_SVD,base,6.261,19.137
+LightGBM_SVD,reglas,6.229,19.105
+LightGBM_SVD,"reglas+SMOTER 0,25",6.907,19.07
+LightGBM_SVD,"reglas+SMOTER 0,5",7.472,19.265

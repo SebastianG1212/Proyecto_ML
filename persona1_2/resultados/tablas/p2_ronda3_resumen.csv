@@ -1,0 +1,5 @@
+modelo,MAPE_train,MAPE_val,MAPE_val_sd,brecha_pp,R2_val,MAE_val,RMSE_val,MdAPE_val,dentro_5_val,dentro_10_val,dentro_20_val
+S4_Stacking ronda 2 (referencia),9.779,18.754,2.065,8.974,0.725,37644.285,93561.131,14.855,18.728,35.55,63.207
+S5_Stacking con reglas,9.778,18.725,1.781,8.947,0.708,38075.942,95850.792,14.917,18.413,35.321,63.134
+"S6_Stacking con reglas + SMOTER 0,25",9.858,18.78,1.734,8.922,0.713,38001.858,94915.513,14.953,18.435,35.404,62.903
+S7_Stacking con la mejor variante por pieza,9.943,18.78,1.835,8.837,0.72,37878.77,94226.426,14.939,18.701,35.724,62.893
