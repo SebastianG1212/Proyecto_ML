@@ -1,0 +1,5 @@
+paso,total,plusvalia,geo,icasas,tupropiedad,doomos,arriendayvende,virtux,pichincha
+0. Archivo maestro recibido,1168,694,343,51,44,17,13,3,3
+"1. Admisión: venta en USD, casa/departamento, banda norte",1168,694,343,51,44,17,13,3,3
+2. Sin duplicados exactos de URL o id de portal,1168,694,343,51,44,17,13,3,3
+3. Sin duplicados probables entre/dentro de portales (3 pares) y sin ambiguos que crucen el split,1164,694,340,50,44,17,13,3,3

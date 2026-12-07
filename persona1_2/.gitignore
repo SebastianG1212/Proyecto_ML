@@ -1,0 +1,10 @@
+# Según la política de custodia del equipo (README raíz), las predicciones individuales,
+# los folds y las tablas con identificadores por vivienda no se versionan: se regeneran
+# con los scripts (deterministas) o se comparten por la carpeta privada del equipo.
+resultados/particiones/
+resultados/tablas/p2_predicciones_fuera_de_fold.csv
+resultados/tablas/p2_oof_modelo_anterior_mismos_folds.csv
+resultados/tablas/p2_tsne_coordenadas.csv
+resultados/tablas/p1_pares_duplicados_candidatos.csv
+resultados/tablas/p1_correcciones_campos.csv
+__pycache__/

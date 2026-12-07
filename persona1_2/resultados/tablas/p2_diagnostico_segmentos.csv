@@ -1,0 +1,41 @@
+segmento,nivel,n_viviendas,MAPE,MdAPE,sesgo_medio_pct,dentro_5,dentro_10,dentro_20
+rango_precio,Q1 29-85k,211,22.35,16.29,17.78,19.15,35.36,58.67
+rango_precio,Q2 85-113k,181,15.71,11.23,7.69,24.7,45.97,69.83
+rango_precio,Q3 113-150k,197,20.19,14.75,4.61,17.82,33.4,62.99
+rango_precio,Q4 150-225k,193,19.69,18.54,-3.78,14.97,27.41,55.49
+rango_precio,Q5 225-4000k,196,23.53,20.03,-9.35,9.18,21.73,49.95
+property_type,casa,369,23.11,18.46,4.46,13.79,28.13,53.79
+property_type,departamento,609,18.75,15.03,3.02,19.08,35.35,62.53
+sector_normalized,Carcelén,128,17.65,13.44,4.35,20.86,40.16,66.72
+sector_normalized,Cochapamba,20,23.3,15.9,4.08,10.5,27.5,62.5
+sector_normalized,Comité del Pueblo,27,17.88,13.57,8.25,25.56,33.7,62.59
+sector_normalized,Cotocollao,32,15.69,14.89,1.7,22.81,36.56,62.5
+sector_normalized,El Batán,8,31.29,25.79,2.23,13.75,31.25,50.0
+sector_normalized,El Bosque,43,19.9,18.18,4.78,21.16,31.63,56.28
+sector_normalized,El Condado,139,20.4,16.77,2.54,15.54,33.53,58.63
+sector_normalized,El Pinar,26,27.54,22.81,4.76,6.15,15.77,41.15
+sector_normalized,Iñaquito,4,24.18,22.46,22.71,17.5,25.0,37.5
+sector_normalized,Jipijapa,27,26.34,20.37,5.28,17.78,32.59,49.26
+sector_normalized,Kennedy,95,18.73,13.62,3.61,23.16,40.32,60.11
+sector_normalized,La Concepción,31,18.86,15.05,6.02,15.16,37.1,56.13
+sector_normalized,Monteserrín,66,19.36,14.42,0.65,20.91,34.55,61.67
+sector_normalized,Ponceano,154,20.49,16.67,4.29,14.42,31.23,62.92
+sector_normalized,Ponceano Alto,10,17.83,21.53,-7.98,19.0,22.0,45.0
+sector_normalized,Quito Tenis,60,22.61,17.55,0.38,12.5,26.17,55.17
+sector_normalized,Rumipamba,15,18.56,14.75,-3.13,4.67,27.33,63.33
+sector_normalized,San Carlos,10,30.05,17.82,11.89,16.0,23.0,52.0
+sector_normalized,San Isidro del Inca,78,21.64,17.86,3.38,13.85,25.38,57.56
+area_principal_origen,construida,707,18.39,15.34,2.63,18.57,34.26,61.78
+area_principal_origen,construida_texto,44,24.67,21.14,2.14,10.23,20.23,45.91
+area_principal_origen,sin_dato,1,134.41,137.04,134.41,0.0,0.0,0.0
+area_principal_origen,total_portal,226,25.35,18.57,6.21,13.85,30.09,54.12
+coordenadas,con lat/lon,680,20.74,16.35,3.76,17.38,32.6,58.63
+coordenadas,sin lat/lon,298,19.62,16.18,3.12,16.41,32.68,60.6
+source,arriendayvende,8,25.99,22.85,2.89,3.75,17.5,38.75
+source,doomos,15,51.08,16.95,36.27,20.67,38.0,58.0
+source,geo,297,23.5,17.52,6.64,15.25,30.34,55.39
+source,icasas,25,17.36,17.6,1.89,26.4,39.2,57.6
+source,pichincha,3,33.58,44.3,28.65,6.67,26.67,33.33
+source,plusvalia,611,17.98,15.41,1.6,17.74,33.7,62.32
+source,tupropiedad,17,24.15,25.94,-8.96,18.82,31.76,39.41
+source,virtux,2,31.28,33.55,-3.91,0.0,0.0,5.0
