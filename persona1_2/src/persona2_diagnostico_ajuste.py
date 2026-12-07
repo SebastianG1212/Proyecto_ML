@@ -91,8 +91,8 @@ def ridge_yj(alpha):
     return log_y(Pipeline([("prep", prep_yeojohnson()), ("ridge", Ridge(alpha=alpha))]))
 
 
-def rf(leaf, feat):
-    return log_y(Pipeline([("prep", preparacion_v2()),
+def rf(leaf, feat, extra=()):
+    return log_y(Pipeline([("prep", preparacion_v2(extra_num=extra)),
                            ("rf", RandomForestRegressor(n_estimators=300, min_samples_leaf=leaf,
                                                         max_features=feat, n_jobs=1,
                                                         random_state=0))]))

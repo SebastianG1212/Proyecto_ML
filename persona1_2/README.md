@@ -30,6 +30,7 @@ python persona1_2/src/textos_modelo.py              # texto de anuncios sin cifr
 python persona1_2/src/persona2_ronda2.py             # TF-IDF, precio/m², nuevos stackings (≈ 14 min)
 python persona1_2/src/persona2_ronda2_final.py       # stacking final (18,75 %) y error por segmento
 python persona1_2/src/persona2_ronda3.py             # reglas de coherencia y datos artificiales SMOTER (≈ 11 min)
+python persona1_2/src/persona2_ronda4.py             # variables de calidad del texto (feature extraction, ≈ 12 min)
 python persona1_2/src/verificar_entrega_persona3.py  # prueba de humo para Persona 3
 python persona1_2/src/construir_notebook.py          # regenera y ejecuta el notebook
 ```

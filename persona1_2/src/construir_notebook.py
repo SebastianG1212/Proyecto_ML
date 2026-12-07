@@ -198,6 +198,14 @@ Mismo protocolo (búsqueda en repeticiones 0-1, evaluación en 2-9). El texto co
     r3 = pd.read_csv(T / "p2_ronda3_resumen.csv", index_col=0)
     md(f"""**Lectura.** Las reglas de coherencia dejan el stacking en **{f(r3.MAPE_val.min(),2)} %** (frente a {f(r3.MAPE_val.iloc[0],2)} %), una diferencia menor que la variación entre folds. SMOTER no mejora: con 0,25 el stacking queda en {f(r3.MAPE_val.iloc[2],2)} %. Las filas interpoladas solo repiten la relación que el modelo ya aprendió de las viviendas reales; no aportan la información de calidad, acabados o vista que explica la dispersión del precio entre viviendas comparables. Por eso el modelo final no usa datos artificiales.""")
 
+    md("""### 6.4 Ronda 4: Feature Extraction de calidad desde el texto
+
+Con reglas fijas y un léxico en español (`persona1_2/src/calidad_texto.py`), iguales para todas las viviendas y definidas sin mirar el precio, se extraen del texto real de cada anuncio: **estado** (3 a estrenar, 2 remodelado o buen estado, 1 para remodelar; se completa con `property_condition`), **nivel de acabados** (3 lujo o alta gama, 2 buenos acabados, 1 básico), **vista** panorámica, **piso alto** (piso ≥ 6, último piso o penthouse), **número de amenidades premium** y **remodelación**. Si el texto no lo dice, queda faltante ("desconocido"): no se inventan valores. Además se leen del texto años de construcción, piso, baños y parqueaderos, y se usan solo para completar el campo estructurado cuando falta. Las cifras del texto nunca se usan para el precio.""")
+    code("""display(pd.read_csv(T / "p2_ronda4_cobertura.csv")); display(pd.read_csv(T / "p2_ronda4_resumen.csv", index_col=0).round(2))""")
+    r4 = pd.read_csv(T / "p2_ronda4_resumen.csv", index_col=0)
+    el4 = r4[r4.elegida_por_rep01].iloc[0]
+    md(f"""**Lectura.** El estado y los acabados solo aparecen en 20–25 % de los anuncios y el piso alto en 8 %. Completar baños (105 viviendas) y pisos (42) desde el texto deja el stacking en **{f(el4.MAPE_val,2)} %** (variante elegida con las repeticiones 0-1), frente a {f(r4.MAPE_val.iloc[0],2)} % sin variables nuevas. Las variables de calidad no aportan más, porque el TF-IDF ya contenía esas mismas palabras. **Es el mejor modelo legítimo obtenido.**""")
+
     md("""## 7. Entrega a Persona 3
 
 Persona 3 recibe la versión exacta del dataset, el módulo `protocolo.py` (predictores, folds, métricas), la configuración elegida, las métricas por repetición y fold del baseline y de las 5 variantes de Ridge, y las predicciones fuera de fold. La celda siguiente es la prueba de humo: verifica la huella del dataset, regenera los folds y empareja 3 folds de un Random Forest de ejemplo con el Ridge. **No es un resultado del proyecto.** Las instrucciones completas están en `persona1_2/docs/entrega_persona3.md`.""")

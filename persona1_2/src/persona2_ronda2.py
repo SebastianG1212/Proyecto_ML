@@ -57,9 +57,9 @@ def tfidf(min_df=5, ngram=(1, 2), max_feat=3000):
                            sublinear_tf=True)
 
 
-def ridge_tfidf(alpha, peso_txt):
+def ridge_tfidf(alpha, peso_txt, extra=()):
     """peso_txt escala el bloque TF-IDF (equivale a penalizarlo distinto del tabular)."""
-    ct = ColumnTransformer([("tab", preparacion_v2(), lambda X: [c for c in X.columns if c != "texto"]),
+    ct = ColumnTransformer([("tab", preparacion_v2(extra_num=extra), lambda X: [c for c in X.columns if c != "texto"]),
                             ("txt", tfidf(), "texto")], transformer_weights={"tab": 1.0, "txt": peso_txt})
     return log_y(Pipeline([("prep", ct), ("ridge", Ridge(alpha=alpha))]))
 
@@ -88,9 +88,9 @@ class PorM2(RegressorMixin, BaseEstimator):
         return out
 
 
-def gbm_crudo(hojas, min_hijos, n, lam, svd=0, m2=False):
-    pasos = preparacion_v2(resta_area=not m2) if not svd else con_texto(
-        preparacion_v2(), Pipeline([("tf", tfidf()), ("svd", TruncatedSVD(svd, random_state=0))]))
+def gbm_crudo(hojas, min_hijos, n, lam, svd=0, m2=False, extra=()):
+    pasos = preparacion_v2(resta_area=not m2, extra_num=extra) if not svd else con_texto(
+        preparacion_v2(extra_num=extra), Pipeline([("tf", tfidf()), ("svd", TruncatedSVD(svd, random_state=0))]))
     return Pipeline([("prep", pasos),
                      ("gbm", LGBMRegressor(objective="l1", num_leaves=hojas, min_child_samples=min_hijos,
                                            learning_rate=0.03, n_estimators=n, reg_lambda=lam,
@@ -102,8 +102,8 @@ def gbm_m2(hojas, min_hijos, n, lam):
     return PorM2(gbm_crudo(hojas, min_hijos, n, lam, m2=True), pipeline_ridge_v2(100))
 
 
-def gbm_svd(hojas, min_hijos, n, lam):
-    return log_y(gbm_crudo(hojas, min_hijos, n, lam, svd=30))
+def gbm_svd(hojas, min_hijos, n, lam, extra=()):
+    return log_y(gbm_crudo(hojas, min_hijos, n, lam, svd=30, extra=extra))
 
 
 def rf_m2(leaf, feat):

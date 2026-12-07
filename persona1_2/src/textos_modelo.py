@@ -37,7 +37,9 @@ def main():
     nuevos = df[df.capture_date == "2026-12-07"]
     tx_n = pd.Series({pid: _norm(f"{g.title[u]} . {g.description[u]}") if u in g.index else ""
                       for pid, u in zip(nuevos.property_id, nuevos.canonical_url)})
-    out = pd.concat([tx, tx_n]).map(limpiar).rename("texto").rename_axis("property_id").reset_index()
+    crudo = pd.concat([tx, tx_n])
+    out = pd.DataFrame({"property_id": crudo.index, "texto": crudo.map(limpiar).values,
+                        "texto_crudo": crudo.map(lambda s: re.sub(r"&#?\w+;", " ", s)).values})
     out.to_parquet(SALIDA, index=False)
     print(f"{len(out)} viviendas; con texto (>20 caracteres): {(out.texto.str.len() > 20).sum()}")
 
