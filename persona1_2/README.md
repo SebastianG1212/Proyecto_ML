@@ -9,7 +9,7 @@ Esta carpeta es nueva. **No modifica** el avance original del equipo (`quito_scr
 3. `docs/entrega_persona3.md`: qué recibe Persona 3 y cómo reproducir los folds.
 4. `docs/guia_defensa.md`: preguntas y respuestas con nuestras cifras reales.
 
-Dataset que debe cargar el notebook: `data/training/2026-12-07-pame/viviendas_norte_quito_v20261207.csv`.
+Dataset que debe cargar el notebook: `data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv` (1.218 viviendas: la versión v20261207 más 54 viviendas nuevas de Geo capturadas el 7 dic).
 
 ## Orden de ejecución (desde la raíz del repositorio)
 
@@ -17,17 +17,20 @@ Dataset que debe cargar el notebook: `data/training/2026-12-07-pame/viviendas_no
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r persona1_2/requirements.txt
 python persona1_2/src/persona1_validacion.py         # Persona 1: dataset v20261207 (sin red)
+python persona1_2/src/persona1_incorporar_geo.py     # Persona 1: + extracción Geo 7 dic -> v20261207b (sin red)
 python persona1_2/src/eda.py                         # EDA del entrenamiento
 python persona1_2/src/persona2_modelado.py           # folds 10x10, baseline, Ridge, optimización, curvas, t-SNE
 python persona1_2/src/reproducir_modelo_anterior.py  # modelo anterior en los mismos folds
 python persona1_2/src/persona2_mejoras.py            # mejoras evaluadas hacia la meta
 python persona1_2/src/persona2_alcance_reducido.py   # alcances reducidos declarados
 python persona1_2/src/persona2_dispersion_comparables.py
+python persona1_2/src/persona2_diagnostico_ajuste.py # entrenamiento vs validación: RF, LightGBM, stacking (≈ 8 min)
+python persona1_2/src/persona2_stacking_alcance.py   # stacking en alcances reducidos
 python persona1_2/src/verificar_entrega_persona3.py  # prueba de humo para Persona 3
 python persona1_2/src/construir_notebook.py          # regenera y ejecuta el notebook
 ```
 
-Entorno probado: Linux x86-64, Python 3.13, versiones en `requirements.txt`. Tiempo total aproximado: 45 min en 4 núcleos. **No se ha probado en Google Colab**: hay que clonar el repositorio privado según el README raíz y ejecutar el notebook desde la raíz.
+Entorno probado: Linux x86-64, Python 3.13, versiones en `requirements.txt`. Tiempo total aproximado: 60 min en 4 núcleos. **No se ha probado en Google Colab**: hay que clonar el repositorio privado según el README raíz y ejecutar el notebook desde la raíz.
 
 ## Política de custodia
 

@@ -1,0 +1,13 @@
+modelo,params,MAPE_val_rep01
+M4_RandomForest,"(1, 0.6)",19.788
+M4_RandomForest,"(1, 0.3)",19.864
+M4_RandomForest,"(3, 0.6)",20.0
+M4_RandomForest,"(1, 1.0)",20.071
+M4_RandomForest,"(3, 0.3)",20.086
+M4_RandomForest,"(3, 1.0)",20.156
+M4_RandomForest,"(5, 0.3)",20.413
+M4_RandomForest,"(5, 0.6)",20.434
+M4_RandomForest,"(5, 1.0)",20.596
+M4_RandomForest,"(10, 0.6)",21.118
+M4_RandomForest,"(10, 0.3)",21.136
+M4_RandomForest,"(10, 1.0)",21.363

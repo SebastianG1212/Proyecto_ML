@@ -1,4 +1,4 @@
-# Persona 1: construcción y calidad del dataset (versión `v20261207`)
+# Persona 1: construcción y calidad del dataset (versiones `v20261207` y `v20261207b`)
 
 Responsable: Pamela Barbosa. Fecha: 7 de diciembre de 2026. Entorno probado: Linux x86-64, Python 3.13, scikit-learn 1.9.1, pandas 3.1.2 y NumPy 2.5.5 (no se probó en Colab).
 
@@ -86,6 +86,26 @@ Detalle por vivienda: `resultados/tablas/p1_correcciones_campos.csv`.
 
 ## 7. Archivos
 
-- Dataset que debe cargar el notebook: **`data/training/2026-12-07-pame/viviendas_norte_quito_v20261207.csv`** (87 columnas; huella en `resultados/tablas/p1_metadatos.json`).
+- Dataset que debe cargar el notebook: **`data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv`** (87 columnas; huella en `resultados/tablas/p1b_metadatos.json`). La versión `v20261207` (1.164 viviendas) se conserva como paso intermedio.
 - Diccionario: `persona1_2/resultados/diccionario_datos_v20261207.csv` (definición, unidad, tipo, % de faltantes y uso: predictor, objetivo o auditoría).
-- Script reproducible: `python persona1_2/src/persona1_validacion.py` (desde la raíz del repositorio; no hace solicitudes web).
+- Scripts reproducibles: `python persona1_2/src/persona1_validacion.py` y luego `python persona1_2/src/persona1_incorporar_geo.py` (desde la raíz del repositorio; ninguno hace solicitudes web).
+
+## 8. Incorporación de datos nuevos (versión `v20261207b`)
+
+**Extracción.** El 7 dic 2026 se capturaron 600 fichas de Geo desde el equipo de Pamela, con el scraper del grupo en modo `robots_policy=enforce`, una solicitud cada ~3 s, concurrencia 1, sin autenticación ni CAPTCHA y sin bloqueos (todas con HTTP 200). Geo permite la extracción en robots y términos revisados ese día. No se guardaron páginas, capturas, nombres ni teléfonos: solo los campos del esquema (`data/imports/2026-12-07-geo/geo_nuevos_2026-12-07.csv`, SHA-256 en `p1b_metadatos.json`). Ese archivo crudo **no se versiona**, porque las descripciones de algunos anuncios incluyen teléfonos: se comparte por la carpeta privada del equipo.
+
+**Limpieza** (`persona1_2/src/persona1_incorporar_geo.py`, mismas reglas que la versión anterior):
+
+| Paso | Filas |
+|---|---:|
+| Fichas de Geo capturadas el 7 dic | 600 |
+| Venta de casa o departamento con precio total en USD | 375 |
+| Validador territorial del equipo: incluida (norte de La Y) | 184 |
+| No es recaptura de una vivienda ya en la base (45 recapturas) | 139 |
+| Historial: sin exclusión previa o con motivo resuelto por la nueva captura | 89 |
+| Sin duplicado por características en la base (34 coinciden; 3 con viviendas de prueba) | 55 |
+| Sin duplicados internos entre las nuevas | **54** |
+
+Las 54 viviendas (33 departamentos y 21 casas) entran solo al **entrenamiento**; la prueba sigue con las mismas 186. Se les aplican las mismas reglas de valores imposibles, indicadores de texto, superficie principal y distancias (hitos de `hitos_norte.yaml`). Detalle: `p1b_conteos_incorporacion_geo.csv` (versionado); `p1b_historial_nuevas.csv` y `p1b_dedup_nuevas.csv` tienen URL por vivienda y no se versionan (se regeneran con el script).
+
+**Resultado:** **1.218 viviendas** (459 casas y 759 departamentos), **1.032 de entrenamiento** y 186 de prueba. Diferencia con la base recibida (1.168): +50 (−4 duplicados y +54 nuevas). Efecto en el modelo: el MAPE de validación pasó de 20,40 % a 20,35 %, lo que confirma que el límite no es el número de filas.

@@ -26,7 +26,7 @@ from modelo_persona2 import preparacion
 from protocolo import (DATA_PATH, FOLDS_PATH, P12, X_y, cargar_folds, cargar_train_test,
                        generar_folds, metricas)
 
-meta = json.loads((P12 / "resultados/tablas/p1_metadatos.json").read_text())
+meta = json.loads((P12 / "resultados/tablas/p1b_metadatos.json").read_text())
 sha = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()
 assert sha == meta["sha256_salida"], "El CSV no coincide con la versión entregada"
 print(f"1. Dataset OK: {DATA_PATH.name}  sha256={sha[:12]}…")

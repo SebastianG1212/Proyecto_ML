@@ -1,0 +1,5 @@
+modelo,params,MAPE_val_rep01
+M2_Ridge_R3,"(100,)",20.283
+M2_Ridge_R3,"(31.6,)",20.358
+M2_Ridge_R3,"(10,)",20.557
+M2_Ridge_R3,"(316,)",20.754

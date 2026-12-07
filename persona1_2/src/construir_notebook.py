@@ -27,6 +27,9 @@ def f(x, d=1):
 
 def main():
     meta = json.loads((T / "p1_metadatos.json").read_text())
+    meta_b = json.loads((T / "p1b_metadatos.json").read_text())
+    diag = pd.read_csv(T / "p2_diagnostico_ajuste_resumen.csv", index_col=0)
+    stk = pd.read_csv(T / "p2_stacking_alcance_resumen.csv", index_col=0)
     cfg = json.loads((P12 / "resultados/modelo_persona2_config.json").read_text())
     res = pd.read_csv(T / "p2_resumen_cv.csv", index_col=0)
     ant = pd.read_csv(T / "p2_metricas_modelo_anterior_mismos_folds.csv")
@@ -88,7 +91,10 @@ print(RAIZ)""")
 **Reglas de esta versión** (deterministas, sin usar el precio ni residuos): se anulan 5 campos físicamente imposibles, se recupera el área construida desde el texto del anuncio en {meta.get('construccion_recuperada_desde_texto', 0)} viviendas, se extraen 32 indicadores del texto y se revisan duplicados con URL distinta.""")
     code("""display(pd.read_csv(T / "p1_conteos_por_filtro_y_fuente.csv"))
 display(pd.read_csv(T / "p1_pares_duplicados_candidatos.csv")[["fuente_a","fuente_b","sector_a","sector_b","split_a","split_b","conflictos","dictamen_equipo_30nov","clasificacion","decision"]])""")
-    md(f"""**Resultado:** **{meta['filas_salida']} inmuebles únicos**, {meta['train']} de entrenamiento y {meta['test']} de prueba (la prueba quedó intacta). La diferencia con la base anterior es de −4 viviendas de entrenamiento: 3 duplicados probables entre portales y 1 posible duplicado de una vivienda de prueba, del que se retiró la copia de entrenamiento. Dos pares que el equipo ya había dictaminado como "distintos" se respetaron. Los 9 pares ambiguos comparten `cv_group`, así que nunca quedan separados entre folds.""")
+    md(f"""**Resultado:** **{meta['filas_salida']} inmuebles únicos**, {meta['train']} de entrenamiento y {meta['test']} de prueba (la prueba quedó intacta). La diferencia con la base anterior es de −4 viviendas de entrenamiento: 3 duplicados probables entre portales y 1 posible duplicado de una vivienda de prueba, del que se retiró la copia de entrenamiento. Dos pares que el equipo ya había dictaminado como "distintos" se respetaron. Los 9 pares ambiguos comparten `cv_group`, así que nunca quedan separados entre folds.
+
+**Datos nuevos (versión {meta_b['version']}).** El 7 dic se capturaron 600 fichas nuevas de Geo (robots respetados, ~3 s entre solicitudes, sin bloqueos). Tras la misma limpieza (validador territorial, recapturas, historial de exclusiones y deduplicación por características contra toda la base, incluida la prueba) quedaron **{meta_b['nuevas_admitidas']} viviendas nuevas** ({meta_b['nuevas_por_tipo']['departamento']} departamentos y {meta_b['nuevas_por_tipo']['casa']} casas), todas en entrenamiento. **Dataset final: {meta_b['filas_salida']} viviendas, {meta_b['train']} de entrenamiento y {meta_b['test']} de prueba.**""")
+    code("""display(pd.read_csv(T / "p1b_conteos_incorporacion_geo.csv"))""")
     code("""display(pd.read_csv(T / "p1_cobertura_sector_tipo.csv"))
 falt = pd.read_csv(T / "p1_faltantes.csv", index_col=0)
 display(falt[falt.pct_faltante > 0].sort_values("pct_faltante", ascending=False).head(20))""")
@@ -97,7 +103,7 @@ display(falt[falt.pct_faltante > 0].sort_values("pct_faltante", ascending=False)
     md(f"""## 2. Persona 2: partición, folds y prevención de fuga
 
 - **Prueba:** se conservan las 186 viviendas históricas. **Ya se consultaron una vez**, el 2 dic (`resultados/modelo_2026-11-30/test_usado.flag`), así que cualquier métrica nueva sobre prueba es una **segunda evaluación** y debe presentarse como tal.
-- **Entrenamiento:** {meta['train']} viviendas. **Repeated group k-fold 10×10** (semilla {cfg['semilla']}): los grupos `cv_group` se barajan con la semilla SEED+r y se reparten en 10 folds. Los folds se pueden regenerar con `protocolo.generar_folds` y se verificó que coinciden byte a byte con los guardados.
+- **Entrenamiento:** {meta_b['train']} viviendas. **Repeated group k-fold 10×10** (semilla {cfg['semilla']}): los grupos `cv_group` se barajan con la semilla SEED+r y se reparten en 10 folds. Los folds se pueden regenerar con `protocolo.generar_folds` y se verificó que coinciden byte a byte con los guardados.
 - **Sin fuga:** imputación, escalado, codificación, selección filter y Ridge viven dentro de un `Pipeline`, que se ajusta solo con el fold de entrenamiento. El precio, el precio por m², la URL, los identificadores, la fuente, `split` y `cv_group` quedan **fuera** de X (`protocolo.EXCLUIDAS`, con un `assert`).""")
     code("""from protocolo import PREDICTORES, EXCLUIDAS
 print(len(PREDICTORES), "predictores:", PREDICTORES)
@@ -120,7 +126,7 @@ display(pd.read_csv(T / "eda_faltantes_por_tipo.csv", index_col=0).loc[["constru
 
     md("## 4. Visualización t-SNE")
     code("""display(Image(F / "p2_tsne_rangos_precio.png"))""")
-    md("""El t-SNE (perplexity=30, init=PCA, semilla 202610) proyecta en 2D las variables ya preparadas de las 978 viviendas de entrenamiento, coloreadas por quintil de precio. Se distinguen dos grandes regiones, que corresponden sobre todo a casas y departamentos y a la disponibilidad de campos según el portal. Dentro de cada región los quintiles se mezclan, con una tendencia a que los caros (Q5) se agrupen en ciertas zonas. **t-SNE es exploratorio:** conserva vecindades locales, pero las distancias entre grupos y el tamaño de los grupos no tienen significado, y depende de la perplexity y de la semilla. Que aparezcan grupos no demuestra capacidad predictiva. Esa capacidad solo la mide la validación cruzada.""")
+    md(f"""El t-SNE (perplexity=30, init=PCA, semilla 202610) proyecta en 2D las variables ya preparadas de las {meta_b['train']} viviendas de entrenamiento, coloreadas por quintil de precio. Se distinguen dos grandes regiones, que corresponden sobre todo a casas y departamentos y a la disponibilidad de campos según el portal. Dentro de cada región los quintiles se mezclan, con una tendencia a que los caros (Q5) se agrupen en ciertas zonas. **t-SNE es exploratorio:** conserva vecindades locales, pero las distancias entre grupos y el tamaño de los grupos no tienen significado, y depende de la perplexity y de la semilla. Que aparezcan grupos no demuestra capacidad predictiva. Esa capacidad solo la mide la validación cruzada.""")
 
     md(f"""## 5. Pipeline, selección filter, baseline y primer modelo
 
@@ -143,7 +149,7 @@ print(json.dumps(json.load(open(RAIZ/"persona1_2/resultados/modelo_persona2_conf
     code("""display(Image(F / "p2_optimizacion_hiperparametros.png"))""")
     md("""**Gráfica de optimización.** A la izquierda, MAPE frente a alpha (escala log) con k=todas: la curva azul es el error dentro del fold de entrenamiento y la roja el error en el fold excluido (media ± 1 DE sobre 100 folds). Con alpha pequeño, la brecha entre ambas es la mayor (algo de sobreajuste). Con alpha grande ambas suben (subajuste). El mínimo de validación está en alpha ≈ 31,6. A la derecha, MAPE frente a k con ese alpha: retener menos variables empeora la validación de forma monótona.""")
     code("""display(Image(F / "p2_curva_aprendizaje.png")); display(pd.read_csv(T / "p2_curva_aprendizaje.csv").round(2))""")
-    md(f"""**Curva de aprendizaje** (eje x: viviendas de entrenamiento por fold; eje y: MAPE; media ± DE en 10×10). El error de validación baja de {f(lc.MAPE_val.iloc[0],1)} % con {lc.n_entrenamiento.iloc[0]} viviendas a {f(lc.MAPE_val.iloc[-1],1)} % con {lc.n_entrenamiento.iloc[-1]}, y desde unas 400 viviendas casi no cambia. El error de entrenamiento se estabiliza en ~{f(lc.MAPE_train.iloc[-1],0)} %. Las dos curvas convergen cerca del 20 %, muy por encima de la meta del 5 %: **el límite está en la información de las variables, no en el número de filas**.""")
+    md(f"""**Curva de aprendizaje** (eje x: viviendas de entrenamiento por fold; eje y: MAPE; media ± DE en 10×10). El error de validación baja de {f(lc.MAPE_val.iloc[0],1)} % con {lc.n_entrenamiento.iloc[0]} viviendas a {f(lc.MAPE_val.iloc[-1],1)} % con {lc.n_entrenamiento.iloc[-1]}, y desde unas 450 viviendas cambia menos de 1 pp. El error de entrenamiento **sube** de {f(lc.MAPE_train.iloc[0],1)} % a {f(lc.MAPE_train.iloc[-1],1)} %. Las dos curvas convergen cerca del 20 %, muy por encima de la meta del 5 %: **el límite está en la información de las variables, no en el número de filas**.""")
 
     md(f"""## 6. Diagnóstico del error y mejoras
 
@@ -153,11 +159,22 @@ Causas del error anterior que **sí** se confirmaron: superficies lineales con o
     code("""seg = pd.read_csv(T / "p2_diagnostico_segmentos.csv"); display(seg[seg.segmento.isin(["rango_precio","property_type","area_principal_origen","coordenadas","source"])])""")
     md("""**Dónde falla** (predicciones fuera de fold, n = viviendas): (1) en los **extremos de precio**, donde sobreestima el quintil más barato (+18 % de sesgo medio) y subestima el más caro (−10 %); es la regresión a la media típica cuando faltan variables de calidad, acabados o vista. (2) En las **casas** (MAPE de ~23 % frente a ~19 % en departamentos), por la falta de área de terreno (93 %). (3) En las viviendas cuya superficie viene del campo **"total" del portal** (~25 % frente a ~19 % con área construida). (4) En los portales con pocos anuncios (Doomos, Pichincha y Virtux, con n ≤ 15).""")
     code("""display(pd.read_csv(T / "p2_mejoras_resumen.csv", index_col=0).round(2))""")
-    md(f"""**Mejoras probadas en los mismos 100 folds** (todas dentro del fold de entrenamiento): codificación objetivo de sector y parroquia, precio por m² de las 8 viviendas vecinas de entrenamiento (leave-one-out), un modelo por tipo, data augmentation y alcance por superficie. La mejor combinación logra {f(mej_best,2)} %, menos de 0,5 pp de ganancia, que cae dentro de 1 EE. Por parsimonia no se adoptó. El **data augmentation empeora** el resultado (las copias con ruido no aportan información nueva). Excluir el 2 % de superficies extremas (regla de entrada) deja ~19,5 %. Una exclusión que además usa el USD/m² (que depende del precio y no se puede aplicar a anuncios nuevos) llega a ~18,9 %. Un modelo no lineal (HistGradientBoosting, solo como diagnóstico) da ~20,9 %.""")
+    md(f"""**Mejoras probadas en los mismos 100 folds** (todas dentro del fold de entrenamiento): codificación objetivo de sector y parroquia, precio por m² de las 8 viviendas vecinas de entrenamiento (leave-one-out), un modelo por tipo, data augmentation y alcance por superficie. La mejor combinación logra {f(mej_best,2)} %, menos de 0,5 pp de ganancia, que cae dentro de 1 EE. Por parsimonia no se adoptó. El **data augmentation empeora** el resultado (las copias con ruido no aportan información nueva). Excluir el 2 % de superficies extremas (regla de entrada) deja ~19,5 %. Una exclusión que además usa el USD/m² (que depende del precio y no se puede aplicar a anuncios nuevos) llega a ~18,9 %. Un modelo no lineal (HistGradientBoosting con las mismas variables) da {f(mej.loc[mej.index.str.startswith('D1')].MAPE.iloc[0],1)} %.""")
     code("""display(pd.read_csv(T / "p2_alcance_reducido_resumen.csv"))""")
     md(f"""**Alcances reducidos declarados de antemano** (definidos solo con variables de entrada): el mejor es «{alc_best.alcance}», con un MAPE de {f(alc_best.MAPE,2)} % y {int(alc_best.n_train)} viviendas ({f(alc_best.pct_del_train,1)} % del entrenamiento). Reducir el alcance limita las conclusiones a ese subconjunto.
 
 **¿Qué evidencia tenemos sobre la meta del 5 % (o del 10 %)?** Dentro del entrenamiento, dos viviendas del **mismo sector, tipo y número de dormitorios, con superficie a menos de 5 %**, difieren en su precio anunciado en un **{f(disp.loc['mediana_dif_pct','valor'],1)} % de mediana** ({int(disp.loc['n_pares','valor'])} pares). Solo el {f(disp.loc['pct_pares_dif_5','valor'],1)} % de esos pares difiere ≤ 5 % y el {f(disp.loc['pct_pares_dif_10','valor'],1)} % ≤ 10 %. Ningún modelo que use solo estas variables puede separar esas viviendas. Bajar de 10 % exigiría información que los portales no publican de forma estructurada: estado y acabados, piso y vista, terreno de las casas, ubicación exacta de todas las unidades, o un precio de cierre en vez del de oferta.""")
+
+    md(f"""### 6.1 ¿Underfitting u overfitting?
+
+Para cada modelo se compara el MAPE **de entrenamiento** (se ajusta y se predice sobre el mismo fold de entrenamiento) con el **de validación** (fold excluido). Los hiperparámetros de cada familia se eligieron solo con las repeticiones 0-1 (20 folds) y la tabla se calcula en las repeticiones 2-9 (80 folds), que no intervinieron en la elección. La prueba no se usa.""")
+    code("""display(pd.read_csv(T / "p2_diagnostico_ajuste_resumen.csv", index_col=0)[["MAPE_train","MAPE_val","MAPE_val_sd","brecha_pp","R2_train","R2_val","MAE_val","dentro_5_val","dentro_10_val","lectura"]].round(2))""")
+    r1, rf_, gb, st = (diag.loc[diag.index.str.startswith(k)].iloc[0] for k in ("M1_", "M4_", "M6_", "M7_"))
+    md(f"""**Lectura.** El Ridge elegido tiene {f(r1.MAPE_train,1)} % en entrenamiento y {f(r1.MAPE_val,1)} % en validación: brecha pequeña con error alto, es decir, **sesgo alto (underfitting)**. Para atacarlo subimos la flexibilidad. Random Forest ({f(rf_.MAPE_train,1)} % frente a {f(rf_.MAPE_val,1)} %) y LightGBM con pérdida L1 en log ({f(gb.MAPE_train,1)} % frente a {f(gb.MAPE_val,1)} %) bajan mucho el error de entrenamiento, pero casi nada el de validación: pasan a **varianza alta (overfitting)**, es decir, memorizan ruido. Regularizar y promediar Ridge, RF y LightGBM (stacking con pesos iguales, sin ajustar con validación) cierra la brecha a {f(st.brecha_pp,1)} pp y logra el mejor MAPE de validación: **{f(st.MAPE_val,2)} %**. La normalización Yeo-Johnson de las superficies, en lugar de log, empeora ligeramente el resultado.
+
+En los alcances reducidos el stacking no mejora al Ridge (A5: {f(stk.MAPE_val.iloc[-1] if 'MAPE_val' in stk else stk.val_MAPE.iloc[-1],2)} % frente a {f(alc_best.MAPE,2)} %), porque con menos de 300 viviendas los modelos de árboles tienen aún más varianza.
+
+**Conclusión:** ni más flexibilidad ni más regularización bajan de ~19 %. El error que queda no es del modelo, sino de la parte del precio de oferta que nuestras variables no explican (ver la dispersión entre comparables en la sección anterior). La segunda técnica de Persona 3 puede partir de estos LightGBM y RF ya optimizados.""")
 
     md("""## 7. Entrega a Persona 3
 

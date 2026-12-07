@@ -1,5 +1,5 @@
 {
-  "dataset_version": "v20261207",
+  "dataset_version": "v20261207b",
   "semilla": 202610,
   "cv": "repeated group k-fold 10x10 sobre entrenamiento (cv_group)",
   "criterio_seleccion": "MAPE medio de validación (menor es mejor)",
@@ -83,7 +83,7 @@
       "log_features": false,
       "alpha": 316.2277660168379,
       "k": "all",
-      "MAPE_val_cv": 28.435,
+      "MAPE_val_cv": 29.271,
       "dentro_1EE_del_mejor": false
     },
     "Ridge_logY": {
@@ -91,7 +91,7 @@
       "log_features": false,
       "alpha": 100.0,
       "k": "all",
-      "MAPE_val_cv": 28.212,
+      "MAPE_val_cv": 28.125,
       "dentro_1EE_del_mejor": false
     },
     "Ridge_logY_logArea": {
@@ -99,7 +99,7 @@
       "log_features": true,
       "alpha": 31.622776601683793,
       "k": "all",
-      "MAPE_val_cv": 20.704,
+      "MAPE_val_cv": 20.62,
       "dentro_1EE_del_mejor": false
     },
     "Ridge_logY_logArea_inter": {
@@ -108,7 +108,7 @@
       "interacciones": true,
       "alpha": 31.622776601683793,
       "k": "all",
-      "MAPE_val_cv": 20.714,
+      "MAPE_val_cv": 20.628,
       "dentro_1EE_del_mejor": false
     },
     "Ridge_logY_logArea_texto": {
@@ -117,18 +117,18 @@
       "texto": true,
       "alpha": 31.622776601683793,
       "k": "all",
-      "MAPE_val_cv": 20.398,
+      "MAPE_val_cv": 20.345,
       "dentro_1EE_del_mejor": true
     }
   },
   "bordes_quintiles_precio_train": [
     29000.0,
     85000.0,
-    113000.0,
+    112000.0,
     150000.0,
-    224540.0,
+    222400.0,
     4000000.0
   ],
-  "n_train": 978,
+  "n_train": 1032,
   "n_test_reservado": 186
 }

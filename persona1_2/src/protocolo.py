@@ -25,7 +25,7 @@ from sklearn.metrics import (mean_absolute_error, mean_absolute_percentage_error
 
 ROOT = Path(__file__).resolve().parents[2]   # raíz del repositorio
 P12 = ROOT / "persona1_2"
-DATASET_VERSION = "v20261207"
+DATASET_VERSION = "v20261207b"
 DATA_PATH = ROOT / f"data/training/2026-12-07-pame/viviendas_norte_quito_{DATASET_VERSION}.csv"
 FOLDS_PATH = P12 / "resultados/particiones/folds_10x10_train.csv"
 SPLIT_PATH = P12 / "resultados/particiones/split_train_test.csv"
