@@ -1,6 +1,6 @@
 # Persona 1: construcción y calidad del dataset (versiones `v20261207` y `v20261207b`)
 
-Responsable: Pamela Barbosa. Fecha: 7 de diciembre de 2026. Entorno probado: Linux x86-64, Python 3.13, scikit-learn 1.9.1, pandas 3.1.2 y NumPy 2.5.5 (no se probó en Colab).
+Responsable: Pamela Barbosa. Entorno probado: Linux x86-64, Python 3.13, scikit-learn 1.9.1, pandas 3.1.2 y NumPy 2.5.5 (no se probó en Colab).
 
 ## 1. Qué archivo es la base que recibimos
 

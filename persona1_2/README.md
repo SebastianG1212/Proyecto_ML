@@ -1,42 +1,33 @@
-# Persona 1 y Persona 2: entrega de Pamela Barbosa (7 dic 2026)
+# Avances
 
-Esta carpeta es nueva. **No modifica** el avance original del equipo (`quito_scraper/`, `scripts/`, `notebooks/modelo_precios_quito.ipynb`, `resultados/modelo_2026-11-30/`, `data/training/2026-11-30-remediado/`).
+## Lo que se hizo
 
-## Qué abrir
+**Persona 1: dataset**
+- Revisión del maestro del equipo (1.168 viviendas): zona Norte de Quito (12 parroquias al norte de La Y), solo casas y departamentos en venta con precio en USD.
+- Limpieza con reglas fijas: valores físicamente imposibles anulados, superficie recuperada del texto, 32 indicadores extraídos del texto y revisión de duplicados entre portales (−4 viviendas).
+- Datos nuevos: 600 fichas de Geo capturadas respetando robots y términos; tras la misma limpieza y deduplicación entraron 54 viviendas nuevas al entrenamiento.
+- Dataset final: `data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv`, con **1.218 viviendas** (1.032 de entrenamiento y 186 de prueba sin tocar) y su diccionario de datos.
 
-1. `notebooks/Persona1_2_Norte_Quito.ipynb`: informe ejecutado de Persona 1 y 2 (EDA, t-SNE, pipeline, optimización, curva de aprendizaje, diagnóstico y entrega).
-2. `docs/persona1_dataset.md`: procedencia, zona, reglas, duplicados y conteos.
-3. `docs/entrega_persona3.md`: qué recibe Persona 3 (Estefy) y cómo reproducir los folds.
-4. `docs/guia_defensa.md`: preguntas y respuestas con nuestras cifras reales.
+**Persona 2: protocolo y primer modelo**
+- Partición fija y validación cruzada repetida 10×10 por grupos (semilla 202610), con folds que se regeneran igual.
+- EDA del entrenamiento, t-SNE, pipeline sin fuga (imputación, log de superficies, escalado, one-hot, selección filter, Ridge) y gráfica de optimización de hiperparámetros.
+- Baseline de la mediana: 46,1 % de MAPE. Modelo anterior del equipo en los mismos folds: 28,1 %. **Primer modelo (Ridge): 20,35 %.**
+- Diagnóstico de underfitting y overfitting comparando entrenamiento y validación: Ridge tiene sesgo alto; Random Forest y LightGBM, varianza alta.
+- Mejoras probadas: texto completo como TF-IDF, stacking, precio por m², reglas de coherencia de unidades, datos artificiales (SMOTER, solo en entrenamiento) y variables de calidad extraídas del texto. **Mejor modelo: stacking con 18,68 %.**
+- Evidencia del límite: viviendas comparables difieren un 23 % en su precio anunciado, y la curva de aprendizaje ya converge.
+- Notebook ejecutado (`notebooks/Persona1_2_Norte_Quito.ipynb`), documentación del dataset (`docs/persona1_dataset.md`), guía de defensa (`docs/guia_defensa.md`) y entrega a Persona 3 (`docs/entrega_persona3.md`).
 
-Dataset que debe cargar el notebook: `data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv` (1.218 viviendas: la versión v20261207 más 54 viviendas nuevas de Geo capturadas el 7 dic).
+## Lo que falta hacer
 
-## Orden de ejecución (desde la raíz del repositorio)
+**Persona 3 (Estefy)**
+- Optimizar la segunda técnica con su gráfica de optimización (puede partir del Random Forest o LightGBM ya ajustados).
+- Prueba estadística emparejada sobre los mismos 100 folds (Wilcoxon o t corregido de Nadeau-Bengio).
+- Elegir el modelo, reentrenarlo con las 1.032 viviendas y evaluarlo una sola vez en las 186 de prueba (declarar que es la segunda consulta de esa prueba).
+- Predicho frente a real, residuos, errores por segmento e importancia de variables por permutación.
+- Discusión de sesgos, limitaciones y alcance de las conclusiones.
 
-```bash
-python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r persona1_2/requirements.txt
-python persona1_2/src/persona1_validacion.py         # Persona 1: dataset v20261207 (sin red)
-python persona1_2/src/persona1_incorporar_geo.py     # Persona 1: + extracción Geo 7 dic -> v20261207b (sin red)
-python persona1_2/src/eda.py                         # EDA del entrenamiento
-python persona1_2/src/persona2_modelado.py           # folds 10x10, baseline, Ridge, optimización, curvas, t-SNE
-python persona1_2/src/reproducir_modelo_anterior.py  # modelo anterior en los mismos folds
-python persona1_2/src/persona2_mejoras.py            # mejoras evaluadas hacia la meta
-python persona1_2/src/persona2_alcance_reducido.py   # alcances reducidos declarados
-python persona1_2/src/persona2_dispersion_comparables.py
-python persona1_2/src/persona2_diagnostico_ajuste.py # entrenamiento vs validación: RF, LightGBM, stacking (≈ 8 min)
-python persona1_2/src/persona2_stacking_alcance.py   # stacking en alcances reducidos
-python persona1_2/src/textos_modelo.py              # texto de anuncios sin cifras (privado, no versionado)
-python persona1_2/src/persona2_ronda2.py             # TF-IDF, precio/m², nuevos stackings (≈ 14 min)
-python persona1_2/src/persona2_ronda2_final.py       # stacking final (18,75 %) y error por segmento
-python persona1_2/src/persona2_ronda3.py             # reglas de coherencia y datos artificiales SMOTER (≈ 11 min)
-python persona1_2/src/persona2_ronda4.py             # variables de calidad del texto (feature extraction, ≈ 12 min)
-python persona1_2/src/verificar_entrega_persona3.py  # prueba de humo para Persona 3
-python persona1_2/src/construir_notebook.py          # regenera y ejecuta el notebook
-```
+**Todo el equipo**
+- Revisar y unir esta rama a `main`.
+- Preparar la presentación y la defensa con la guía de defensa.
 
-Entorno probado: Linux x86-64, Python 3.13, versiones en `requirements.txt`. Tiempo total aproximado: 60 min en 4 núcleos. **No se ha probado en Google Colab**: hay que clonar el repositorio privado según el README raíz y ejecutar el notebook desde la raíz.
-
-## Política de custodia
-
-Los folds, las predicciones individuales y las tablas con identificadores por vivienda no se versionan (ver `.gitignore`, igual que en el README raíz). Los scripts los regeneran de forma determinista.
+El orden para reproducir todo está en `docs/ejecucion.md`. Los folds, las predicciones individuales, los textos de anuncios y las tablas con identificadores por vivienda no se versionan (ver `.gitignore`).
