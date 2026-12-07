@@ -1,0 +1,24 @@
+segmento,valor,n,MAPE,sesgo_medio_pct
+rango_precio,Q1 barato,226,21.72,18.35
+rango_precio,Q2,189,14.35,6.74
+rango_precio,Q3,207,17.92,2.48
+rango_precio,Q4,203,17.92,-3.62
+rango_precio,Q5 caro,207,21.09,-11.65
+tipo,casa,390,20.06,2.94
+tipo,departamento,642,17.93,2.56
+origen_area,construida,712,17.51,1.94
+origen_area,construida_texto,58,18.42,-0.82
+origen_area,sin_dato,1,94.29,94.29
+origen_area,total_portal,261,21.86,5.2
+coordenadas,con lat/lon,734,18.82,2.73
+coordenadas,sin lat/lon,298,18.54,2.63
+fuente,arriendayvende,8,24.4,-3.93
+fuente,doomos,15,38.78,25.02
+fuente,geo,351,20.14,4.64
+fuente,icasas,25,16.94,-3.26
+fuente,pichincha,3,37.95,28.24
+fuente,plusvalia,611,17.2,1.62
+fuente,tupropiedad,17,22.4,-9.65
+fuente,virtux,2,31.51,-7.38
+texto,texto corto,108,18.48,2.9
+texto,texto largo,924,18.77,2.68

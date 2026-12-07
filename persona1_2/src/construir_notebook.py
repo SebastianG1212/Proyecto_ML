@@ -176,6 +176,17 @@ En los alcances reducidos el stacking no mejora al Ridge (A5: {f(stk.MAPE_val.il
 
 **Conclusión:** ni más flexibilidad ni más regularización bajan de ~19 %. El error que queda no es del modelo, sino de la parte del precio de oferta que nuestras variables no explican (ver la dispersión entre comparables en la sección anterior). La segunda técnica de Persona 3 puede partir de estos LightGBM y RF ya optimizados.""")
 
+    md("""### 6.2 Ronda 2: texto completo, precio por m² y nuevo stacking
+
+Mismo protocolo (búsqueda en repeticiones 0-1, evaluación en 2-9). El texto completo de cada anuncio se convierte en **TF-IDF** (palabras y bigramas, `min_df=5`) **dentro del pipeline**, después de **eliminar todas las cifras y símbolos de moneda**, para que el precio escrito en la descripción no se filtre. El texto no se versiona (`resultados/privado/`).""")
+    code("""display(pd.read_csv(T / "p2_ronda2_resumen.csv", index_col=0).round(2))""")
+    r2 = pd.read_csv(T / "p2_ronda2_resumen.csv", index_col=0)
+    best2 = r2.loc[r2.MAPE_val.idxmin()]
+    t1 = r2.loc[r2.index.str.startswith("T1")].iloc[0]
+    md(f"""**Lectura.** El TF-IDF baja el Ridge de {f(diag.loc[diag.index.str.startswith('M2_')].MAPE_val.iloc[0],2)} % a {f(t1.MAPE_val,2)} %: el texto sí trae algo de la información de calidad que falta en las columnas. Modelar log(precio/m²) y multiplicar por la superficie **empeora** los árboles (más varianza entre folds). El mejor modelo es **«{best2.name}»**, con un MAPE de validación de **{f(best2.MAPE_val,2)} %** (entrenamiento {f(best2.MAPE_train,2)} %), MAE de USD {f(best2.MAE_val,0)}, R² de {f(best2.R2_val,3)} y {f(best2.dentro_5_val,1)} % dentro de ±5 %.""")
+    code("""display(pd.read_csv(T / "p2_ronda2_segmentos.csv"))""")
+    md("""**Dónde falla el mejor modelo** (predicciones fuera de fold de la repetición 2). El error se concentra en los **extremos de precio**: sobreestima el quintil más barato (+18 % de sesgo) y subestima el más caro (−12 %). Es la regresión a la media que aparece cuando faltan variables de calidad. También falla más cuando la superficie viene del campo "total" del portal (21,9 % frente a 17,5 % con área construida) y en los portales con muy pocos anuncios. La falta de coordenadas **no** empeora el error. Ninguna de estas causas se corrige quitando viviendas sin violar las reglas: haría falta capturar mejores variables.""")
+
     md("""## 7. Entrega a Persona 3
 
 Persona 3 recibe la versión exacta del dataset, el módulo `protocolo.py` (predictores, folds, métricas), la configuración elegida, las métricas por repetición y fold del baseline y de las 5 variantes de Ridge, y las predicciones fuera de fold. La celda siguiente es la prueba de humo: verifica la huella del dataset, regenera los folds y empareja 3 folds de un Random Forest de ejemplo con el Ridge. **No es un resultado del proyecto.** Las instrucciones completas están en `persona1_2/docs/entrega_persona3.md`.""")

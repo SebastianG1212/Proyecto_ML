@@ -1,0 +1,17 @@
+modelo,params,MAPE_val_rep01
+T3_LightGBM_SVD,"(15, 10, 1500, 0.0)",19.137
+T3_LightGBM_SVD,"(15, 10, 800, 0.0)",19.185
+T3_LightGBM_SVD,"(15, 10, 1500, 10.0)",19.3
+T3_LightGBM_SVD,"(7, 25, 1500, 10.0)",19.338
+T3_LightGBM_SVD,"(15, 10, 800, 10.0)",19.346
+T3_LightGBM_SVD,"(15, 25, 1500, 0.0)",19.385
+T3_LightGBM_SVD,"(15, 25, 1500, 10.0)",19.405
+T3_LightGBM_SVD,"(7, 25, 1500, 0.0)",19.405
+T3_LightGBM_SVD,"(7, 10, 1500, 10.0)",19.42
+T3_LightGBM_SVD,"(7, 10, 1500, 0.0)",19.426
+T3_LightGBM_SVD,"(7, 25, 800, 10.0)",19.43
+T3_LightGBM_SVD,"(15, 25, 800, 0.0)",19.435
+T3_LightGBM_SVD,"(7, 10, 800, 0.0)",19.444
+T3_LightGBM_SVD,"(7, 25, 800, 0.0)",19.464
+T3_LightGBM_SVD,"(15, 25, 800, 10.0)",19.474
+T3_LightGBM_SVD,"(7, 10, 800, 10.0)",19.515

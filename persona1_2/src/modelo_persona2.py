@@ -117,8 +117,9 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
     vivienda (leave-one-out), así el valor nunca contiene su propio precio. Requiere que y
     llegue en escala log (dentro de TransformedTargetRegressor)."""
 
-    def __init__(self, k: int = 8):
+    def __init__(self, k: int = 8, resta_area: bool = True):
         self.k = k
+        self.resta_area = resta_area   # False si y ya es log(precio/m²)
 
     def _base(self, X):
         ok = X["latitude"].notna() & X["area_principal_m2"].notna()
@@ -129,7 +130,7 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
         y = np.asarray(y, float)
         assert y.max() < 30, "y debe estar en escala logarítmica"
         ok, coords = self._base(X)
-        r = y - np.log(X["area_principal_m2"].to_numpy(float))
+        r = y - np.log(X["area_principal_m2"].to_numpy(float)) if self.resta_area else y
         self.ref_ = {}
         for t in ("casa", "departamento"):
             m = ok & (X["property_type"].to_numpy() == t)
@@ -173,7 +174,7 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
         return np.concatenate([np.asarray(input_features, dtype=object), ["vecinos_logm2"]])
 
 
-def preparacion_v2(texto=True, target_enc=True, vecinos=True):
+def preparacion_v2(texto=True, target_enc=True, vecinos=True, resta_area=True):
     num_log = Pipeline([("imp", SimpleImputer(strategy="median", add_indicator=True)),
                         ("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one")),
                         ("esc", StandardScaler())])
@@ -194,7 +195,7 @@ def preparacion_v2(texto=True, target_enc=True, vecinos=True):
                                   cv=KFold(5, shuffle=True, random_state=202610))),
             ("esc", StandardScaler())]), TE_COLS))
     ct = ColumnTransformer(ramas, verbose_feature_names_out=True)
-    pasos = ([("vecinos", VecinosPrecioM2())] if vecinos else []) + [("ct", ct)]
+    pasos = ([("vecinos", VecinosPrecioM2(resta_area=resta_area))] if vecinos else []) + [("ct", ct)]
     return Pipeline(pasos)
 
 

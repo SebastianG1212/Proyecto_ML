@@ -10,3 +10,4 @@ resultados/tablas/p1_correcciones_campos.csv
 __pycache__/
 resultados/tablas/p1b_dedup_nuevas.csv
 resultados/tablas/p1b_historial_nuevas.csv
+resultados/privado/
