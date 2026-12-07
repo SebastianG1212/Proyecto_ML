@@ -1,4 +1,4 @@
-# Entrega de Persona 2 a Persona 3
+# Entrega de Persona 2 a Persona 3 (Estefy)
 
 Versión del dataset: **`v20261207b`** (1.218 viviendas: 1.032 de entrenamiento y 186 de prueba). Semilla: **202610**. Fecha: 7 dic 2026.
 

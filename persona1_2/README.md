@@ -6,7 +6,7 @@ Esta carpeta es nueva. **No modifica** el avance original del equipo (`quito_scr
 
 1. `notebooks/Persona1_2_Norte_Quito.ipynb`: informe ejecutado de Persona 1 y 2 (EDA, t-SNE, pipeline, optimización, curva de aprendizaje, diagnóstico y entrega).
 2. `docs/persona1_dataset.md`: procedencia, zona, reglas, duplicados y conteos.
-3. `docs/entrega_persona3.md`: qué recibe Persona 3 y cómo reproducir los folds.
+3. `docs/entrega_persona3.md`: qué recibe Persona 3 (Estefy) y cómo reproducir los folds.
 4. `docs/guia_defensa.md`: preguntas y respuestas con nuestras cifras reales.
 
 Dataset que debe cargar el notebook: `data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv` (1.218 viviendas: la versión v20261207 más 54 viviendas nuevas de Geo capturadas el 7 dic).
