@@ -15,7 +15,7 @@
 - Diagnóstico de underfitting y overfitting comparando entrenamiento y validación: Ridge tiene sesgo alto; Random Forest y LightGBM, varianza alta.
 - Mejoras probadas: texto completo como TF-IDF, stacking, precio por m², reglas de coherencia de unidades, datos artificiales (SMOTER, solo en entrenamiento) y variables de calidad extraídas del texto. **Mejor modelo: stacking con 18,68 %.**
 - Evidencia del límite: viviendas comparables difieren un 23 % en su precio anunciado, y la curva de aprendizaje ya converge.
-- Notebook ejecutado (`notebooks/Persona1_2_Norte_Quito.ipynb`), documentación del dataset (`docs/persona1_dataset.md`), guía de defensa (`docs/guia_defensa.md`) y entrega a Persona 3 (`docs/entrega_persona3.md`).
+- Notebook ejecutado (`notebooks/Persona1_2_Norte_Quito.ipynb`), documentación del dataset (`docs/persona1_dataset.md`) y entrega a Persona 3 (`docs/entrega_persona3.md`).
 
 ## Lo que falta hacer
 
@@ -28,6 +28,6 @@
 
 **Todo el equipo**
 - Revisar y unir esta rama a `main`.
-- Preparar la presentación y la defensa con la guía de defensa.
+- Preparar la presentación y la defensa.
 
-El orden para reproducir todo está en `docs/ejecucion.md`. Los folds, las predicciones individuales, los textos de anuncios y las tablas con identificadores por vivienda no se versionan (ver `.gitignore`).
+El orden para reproducir todo está al final de `docs/entrega_persona3.md`. Los folds, las predicciones individuales, los textos de anuncios y las tablas con identificadores por vivienda no se versionan (ver `.gitignore`).
