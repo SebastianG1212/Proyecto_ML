@@ -174,7 +174,7 @@ class VecinosPrecioM2(TransformerMixin, BaseEstimator):
         return np.concatenate([np.asarray(input_features, dtype=object), ["vecinos_logm2"]])
 
 
-def preparacion_v2(texto=True, target_enc=True, vecinos=True, resta_area=True, extra_num=()):
+def preparacion_v2(texto=True, target_enc=True, vecinos=True, resta_area=True, extra_num=(), extra_cat=()):
     num_log = Pipeline([("imp", SimpleImputer(strategy="median", add_indicator=True)),
                         ("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one")),
                         ("esc", StandardScaler())])
@@ -187,7 +187,7 @@ def preparacion_v2(texto=True, target_enc=True, vecinos=True, resta_area=True, e
     ramas = [("num_log", num_log, LOG_COLS),
              ("num", num, OTHER_NUM + (["vecinos_logm2"] if vecinos else []) + list(extra_num)),
              ("bool", boo, BOOL_COLS + (TXT_COLS if texto else [])),
-             ("cat", cat, CAT_COLS)]
+             ("cat", cat, CAT_COLS + list(extra_cat))]
     if target_enc:
         ramas.append(("te", Pipeline([
             ("imp", SimpleImputer(strategy="constant", fill_value="desconocido")),

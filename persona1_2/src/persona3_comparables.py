@@ -105,12 +105,13 @@ def predecir_comparables(modelo, X, X_limpio, y, texto, tr, va):
     return referencia
 
 
-def predecir_comparables_ajustados(modelo, X, X_limpio, y, texto, tr, va):
+def predecir_comparables_ajustados(modelo, X, X_limpio, y, texto, tr, va, *, mismo_tipo=False):
     """Devuelve las predicciones de la mezcla original y de la mezcla ajustada."""
-    return _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va, ajustar=True)
+    return _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va,
+                                ajustar=True, mismo_tipo=mismo_tipo)
 
 
-def _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va, ajustar):
+def _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va, ajustar, mismo_tipo=False):
     base = predecir_con_texto(modelo, X, X_limpio, y, texto, tr, va)
     A, B = X_limpio.iloc[tr], X_limpio.iloc[va]
     A_fisica, B_fisica = A[CAMPOS].copy(), B[CAMPOS].copy()
@@ -148,6 +149,9 @@ def _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va, ajustar):
     cmp_val = _componentes_similitud(B, A, B_num, A_num, B_geo, A_geo)
     K_train = _similitud_original(cmp_train, caracteres_train)
     K_val = _similitud_original(cmp_val, caracteres_val)
+    if mismo_tipo:
+        K_train *= cmp_train[0]
+        K_val *= cmp_val[0]
 
     area_train = A.area_principal_m2.where(A.area_principal_m2 > 0)
     area_val = B.area_principal_m2.where(B.area_principal_m2 > 0)
@@ -173,6 +177,9 @@ def _predecir_comparables(modelo, X, X_limpio, y, texto, tr, va, ajustar):
     B_palabras = palabras.transform(texto_val)
     K_train = _similitud_aditiva(cmp_train, caracteres_train, (A_palabras @ A_palabras.T).toarray())
     K_val = _similitud_aditiva(cmp_val, caracteres_val, (B_palabras @ A_palabras.T).toarray())
+    if mismo_tipo:
+        K_train *= cmp_train[0]
+        K_val *= cmp_val[0]
     log_area_train = np.log(area_train.to_numpy() / 100)
     log_area_val = np.log(area_val.to_numpy() / 100)
     objetivo = np.log(precios) - log_area_train
