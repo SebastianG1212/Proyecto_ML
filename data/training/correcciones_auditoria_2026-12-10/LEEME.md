@@ -1,0 +1,54 @@
+# Auditoría de la data y diagnóstico del modelo · 10/12/2026 (rama `correcciones`)
+
+**CSV nuevo:** `data/training/viviendas_norte_quito_v20261207b_paso4_auditoria_texto.csv`
+**Parte de:** `data/training/viviendas_norte_quito_v20261207b_paso3_casas_deptos_corregidos.csv` (rama persona3-correcciones-casas-deptos, 17,220 %), que no se modifica.
+
+## Resultado (MAPE medio de los mismos 5 folds, validación sobre las 1.032 viviendas comunes)
+| Variante | semilla 202610 | 202611 | 202612 |
+|---|---|---|---|
+| paso3 (punto de partida) | 17,220 | 17,472 | 17,394 |
+| **paso4 (auditoría del texto)** | **17,067** | **17,238** | **17,247** |
+| paso4 sin las 34 altas sin verificar | 17,110 | | |
+| paso4 sin el edificio completo (regla de alcance, ver abajo) | 17,014 | | |
+| paso4 sin altas y sin el edificio | 17,018 | | |
+
+La mejora se repite en las tres semillas de folds (entre −0,15 y −0,23 puntos). Las 186 viviendas de prueba no se tocaron: todas las correcciones tienen split=train.
+
+## Qué se corrigió (`correcciones_auditoria_texto.csv`, 188 celdas en 108 viviendas)
+Cada valor nuevo sale de la descripción capturada del anuncio (`listing_snapshots` en `data/quito.sqlite3`). La columna `dato_en_anuncio` guarda el fragmento literal.
+
+- **Hallazgo principal: casi toda la data "completa" está imputada.** En `v20261207b` estaban vacíos `construction_m2` (428), `age_years` (554), `hoa_monthly_usd` (740), baños completos (426), medios baños (598), parqueaderos (241), coordenadas (381) y casi todos los booleanos. El CSV "completado" los rellenó sin dejar indicador. En Geopropiedades, `construction_m2` imputado es siempre ≈ 0,87–0,90 × el área total del portal.
+- **Áreas (30 viviendas, 80 celdas de `construction_m2`).** Donde el texto publica el área construida o habitable, se usó ese valor (p. ej. "DEPARTAMENTO DE 197 METROS", donde el CSV tenía 132 m²). Además, en las filas con `area_principal_origen = construida_texto`, `construction_m2` seguía imputado y distinto del área principal; se igualó (50 celdas). Terreno de 5 casas según el texto.
+- **Antigüedad (14).** Valores imputados que contradicen el texto (p. ej. edad 1 en una casa que "a pesar de sus 36 años"…).
+- **Alícuota (26).** Valores imputados que contradicen el texto (p. ej. 76 frente a "Se paga alícuota de $199,48").
+- **Dormitorios/baños (1 casa).**
+
+Reproducir:
+```bash
+python persona1_2/src/auditoria_construir_correcciones.py        # regenera el registro
+python persona1_2/src/aplicar_correcciones_v2.py data/training/viviendas_norte_quito_v20261207b_paso3_casas_deptos_corregidos.csv \
+  data/training/correcciones_auditoria_2026-12-10/correcciones_auditoria_texto.csv /tmp/paso4.csv   # igual al CSV nuevo
+python persona1_2/src/evaluar_variantes_v2.py /tmp/paso4.csv [--semilla 202611] [--excluir ID]
+```
+
+## Pendientes que decide el equipo
+- **Edificio completo:** `f1a1bf6ed6171432cef84dd7cc0cae6a` (Geo 10544, USD 349.999) no es un departamento: "Vendo edificio de departamentos… 5 departamentos". Regla propuesta, aplicable igual a prueba: *se excluyen anuncios de edificios completos o de varias unidades*. Con esa regla: 17,014 %.
+- **34 altas sin verificar** (`../correcciones_2026-12-10/altas_sin_verificar.csv`): si son artificiales, conviene quitarlas. Su efecto es mínimo (17,067 → 17,110).
+- **Duplicados:** `06489da4…` (Plusvalía) y `63344415…` (Geo) son la misma vivienda (mismo pin, precio, área y dormitorios) en distintos `cv_group`. `273d80de…` (prueba) y `914f5edb…` (train) parecen la misma vivienda (USD 195.000, 167 m², 2 dorm., a 200 m). Esto vuelve un poco optimista la validación.
+
+## Diagnóstico: ¿overfitting o underfitting? (`curva_aprendizaje.csv`)
+| Filas de entrenamiento (≈) | MAPE train | MAPE validación |
+|---|---|---|
+| 171 | 7,6 | 19,5 |
+| 298 | 7,5 | 18,8 |
+| 426 | 7,5 | 18,1 |
+| 597 | 8,0 | 17,8 |
+| 725 | 7,9 | 17,4 |
+| 853 | 8,0 | 17,2 |
+
+- La brecha train/validación (8 % vs 17 %) indica **varianza alta (overfitting)**: el ensamble memoriza parte del ruido del precio de oferta.
+- Pero **regularizar no ayuda**: con menos hojas, más `min_child_samples`, L2, menos árboles o promedio de 5 semillas de LightGBM, el MAPE queda entre 17,07 y 17,10 %. Los hiperparámetros están en una meseta.
+- La validación baja ≈ 0,8 puntos cada vez que se duplica la data. Llegar a 10 % por esta vía requeriría cientos de veces más viviendas.
+- **El límite es el ruido del precio de oferta.** Viviendas casi gemelas (mismo tipo, a menos de 150 m, área a ±5 %, mismos dormitorios, baños y antigüedad a ±3 años) difieren en precio un 10 % de mediana y un 14 % de media (12 pares). El modelo ya predice con 13,8 % de mediana. Aunque se borraran a mano las 5 % peores filas, el MAPE quedaría en 15,3 %.
+
+**Conclusión:** con estos datos, un 10 % honesto no es alcanzable. El mejor número honesto de esta rama es **17,07 %** (17,01 % si se aprueba la regla del edificio completo).
