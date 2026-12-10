@@ -31,7 +31,7 @@ python persona1_2/src/aplicar_correcciones_v2.py data/training/viviendas_norte_q
 python persona1_2/src/evaluar_variantes_v2.py /tmp/paso4.csv [--semilla 202611] [--excluir ID]
 ```
 
-## Pendientes que decide el equipo
+## Pendientes (los dos primeros ya se aplicaron, ver la sección de exclusiones)
 - **Edificio completo:** `f1a1bf6ed6171432cef84dd7cc0cae6a` (Geo 10544, USD 349.999) no es un departamento: "Vendo edificio de departamentos… 5 departamentos". Regla propuesta, aplicable igual a prueba: *se excluyen anuncios de edificios completos o de varias unidades*. Con esa regla: 17,014 %.
 - **34 altas sin verificar** (`../correcciones_2026-12-10/altas_sin_verificar.csv`): si son artificiales, conviene quitarlas. Su efecto es mínimo (17,067 → 17,110).
 - **Duplicados:** `06489da4…` (Plusvalía) y `63344415…` (Geo) son la misma vivienda (mismo pin, precio, área y dormitorios) en distintos `cv_group`. `273d80de…` (prueba) y `914f5edb…` (train) parecen la misma vivienda (USD 195.000, 167 m², 2 dorm., a 200 m). Esto vuelve un poco optimista la validación.
@@ -52,3 +52,36 @@ python persona1_2/src/evaluar_variantes_v2.py /tmp/paso4.csv [--semilla 202611] 
 - **El límite es el ruido del precio de oferta.** Viviendas casi gemelas (mismo tipo, a menos de 150 m, área a ±5 %, mismos dormitorios, baños y antigüedad a ±3 años) difieren en precio un 10 % de mediana y un 14 % de media (12 pares). El modelo ya predice con 13,8 % de mediana. Aunque se borraran a mano las 5 % peores filas, el MAPE quedaría en 15,3 %.
 
 **Conclusión:** con estos datos, un 10 % honesto no es alcanzable. El mejor número honesto de esta rama es **17,07 %** (17,01 % si se aprueba la regla del edificio completo).
+
+## Exclusiones aprobadas y barrido anti-overfitting (segunda ronda)
+
+### Reglas de exclusión (`excluidas.csv`, 14 viviendas de train)
+Las dos reglas se aplicarían igual a la prueba. Las 186 viviendas de prueba no se modifican.
+1. **Edificio completo o varias unidades:** `f1a1bf6e…` ("Vendo edificio de departamentos… 5 departamentos").
+2. **Duplicados** (`regla_duplicados.py`): mismo tipo y dormitorios, precio a ±1 %, área principal a ±4 % y pines a ≤ 250 m, en distinto `cv_group`. Hay 13 casos (`duplicados_quitados.csv`). En 10 se conserva una copia en train (Plusvalía si existe). En 3 la otra copia está en prueba (`273d80de…`, `56890baa…`, `58e7ccbb…`), así que se quita la de train.
+
+Quitar los duplicados **sube** el MAPE honesto de 17,067 a **17,164 %**, porque el modelo encontraba la respuesta en la copia. Las cifras anteriores eran un poco optimistas.
+
+### Barrido (`barrido/`, mismos 5 folds, sin las 14 excluidas)
+| Familia | Variantes probadas | Rango de MAPE |
+|---|---|---|
+| Restricciones de árboles | max_depth 4 y 6, num_leaves 7 y 15, min_child_samples 20 y 40, min_split_gain, path_smooth, max_bin 63 | 17,15 – 17,19 |
+| Tasa de aprendizaje / nº de árboles | lr 0,01 con 2.000 y 4.500 árboles, 600 árboles | 17,16 – 17,19 |
+| Submuestreo | subsample 0,5, colsample 0,4 y 0,2, extra_trees | 17,13 – 17,18 |
+| L1 / L2 | reg_alpha 1 y 5, reg_lambda 20 | 17,16 – 17,19 |
+| Objetivo (sobre log-precio) | L2, Huber, L2 + extra_trees, combinaciones con colsample | 17,07 – 17,12 (ninguno mejora en las 3 semillas) |
+| Indicadores de imputación | volver a NaN los valores imputados (la tubería añade indicadores) | 17,14 – 17,40 (peor) |
+| Selección de variables | sin booleanos, sin estado/piso, sin alícuota, sin áreas escasas, sin distancias | 17,13 – 17,21 |
+| Modelos más simples (`evaluar_final_correcciones.py`) | LightGBM solo 18,45; Ridge 19,07; kNN geográfico 22,80 | peores que el ensamble |
+| Mezcla ensamble + modelo simple | +LightGBM solo 10/20/30 %, +Ridge, +kNN | **80/20 con LightGBM solo: única mejora estable** |
+
+El log-precio, el target encoding con CV interno, el stacking Ridge + LightGBM + texto y los comparables ya estaban en el modelo. Las restricciones monótonas no se probaron porque LightGBM recibe la matriz ya transformada y sin nombres de columnas.
+
+### Resultado final (`evaluar_final_correcciones.py`)
+| Semilla de folds | Ensamble | **Final 80/20** |
+|---|---|---|
+| 202610 | 17,164 | **17,076** |
+| 202611 | 17,321 | **17,241** |
+| 202612 | 17,265 | **17,218** |
+
+**Conclusión de la segunda ronda:** la brecha train/validación no se cierra con regularización. Ninguna de las 34 variantes de árboles o variables mejora de forma estable, y la mezcla 80/20 solo aporta ≈ 0,07 puntos. El número honesto queda en **17,08 %** en los folds estándar (17,18 % de media en las 3 semillas), sin duplicados y con la data corregida. El 10 % sigue fuera de alcance por el ruido del precio de oferta.
