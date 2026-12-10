@@ -85,3 +85,20 @@ El log-precio, el target encoding con CV interno, el stacking Ridge + LightGBM +
 | 202612 | 17,265 | **17,218** |
 
 **Conclusión de la segunda ronda:** la brecha train/validación no se cierra con regularización. Ninguna de las 34 variantes de árboles o variables mejora de forma estable, y la mezcla 80/20 solo aporta ≈ 0,07 puntos. El número honesto queda en **17,08 %** en los folds estándar (17,18 % de media en las 3 semillas), sin duplicados y con la data corregida. El 10 % sigue fuera de alcance por el ruido del precio de oferta.
+
+## Tercera ronda: más texto real, variables nuevas y data artificial
+
+**CSV final:** `data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv` = paso4 + `correcciones_relleno_texto.csv`.
+
+1. **Más valores reales del texto (14 celdas).** Se buscaron, con reglas estrictas, todos los campos que estaban imputados (área construida, antigüedad, alícuota) y cuyo valor aparece una sola vez en el texto. Se descartaron los casos ambiguos (dos casas, rangos). MAPE: 17,164 → **17,137 %**.
+2. **Variables nuevas del texto** (`variables_texto_extra.py`, reglas fijas que no miran el precio): estado, acabados, vista, piso alto, número de amenidades, remodelado, parqueadero cubierto, "negociable", "urgente/remate", suite independiente, largo del texto. **No mejoran** (17,15–17,18 %), porque el TF-IDF del texto ya estaba en el modelo.
+3. **Data artificial** (`sinteticos_en_fold.py`). Se crea solo dentro del entrenamiento de cada fold, interpolando entre una vivienda real y uno de sus 5 vecinos reales más parecidos del mismo tipo. Esas filas llevan un id `sintetico_*` y `es_sintetico=True`, y nunca entran a validación ni a prueba. Proporciones probadas (artificiales/reales): 10 %, 25 % y 50 % (9 %, 20 % y 33 % del entrenamiento). **No mejoran** (17,19, 17,17 y 17,41 %), así que el modelo final **no usa data artificial**: 100 % real.
+
+### Resultado final: paso5 + mezcla 80/20, sin las 14 excluidas, MAPE solo sobre 1.018 viviendas reales
+| Semilla de folds | MAPE total | Casas | Departamentos |
+|---|---|---|---|
+| 202610 | **17,049** | 18,18 | 16,36 |
+| 202611 | 17,257 | 18,12 | 16,73 |
+| 202612 | 17,162 | 18,03 | 16,62 |
+
+Recorrido completo en los folds estándar: 17,220 (paso3) → 17,067 (texto) → 17,164 (sin duplicados, número honesto) → 17,137 (más texto) → **17,049** (mezcla 80/20).

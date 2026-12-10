@@ -1,0 +1,6 @@
+{"base":{},
+"cal6":{"extra":["cal_estado","cal_acabados","cal_vista","cal_piso_alto","cal_amenidades","cal_remodelado"]},
+"nuevas":{"extra":["txt_parq_cubierto","txt_negociable","txt_urgente","txt_log_largo","txt_suite_indep","txt_esquina_vista"]},
+"todas":{"extra":["cal_estado","cal_acabados","cal_vista","cal_piso_alto","cal_amenidades","cal_remodelado","txt_parq_cubierto","txt_negociable","txt_urgente","txt_log_largo","txt_suite_indep","txt_esquina_vista"]},
+"acab_vista_amen":{"extra":["cal_acabados","cal_vista","cal_amenidades","txt_parq_cubierto"]}
+}

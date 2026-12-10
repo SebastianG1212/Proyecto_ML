@@ -12,17 +12,26 @@ from evaluar_calibracion_mape import predecir
 from evaluar_variantes import armar
 from persona2_diagnostico_ajuste import lgbm
 from protocolo import SEED, metricas, ROOT
+from variables_texto_extra import predecir2
+from sinteticos_en_fold import sinteticos
+FEATS=pd.read_csv(ROOT/'data/training/correcciones_auditoria_2026-12-10/variables_texto_extra.csv',index_col=0)
 ORIG=pd.read_csv(ROOT/'data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b.csv').set_index('property_id')
 def job(a):
     datos,tr,va,cfg=a
+    if cfg.get('sint'):
+        S=sinteticos(datos,tr,cfg['sint'],int(va[0]))
+        S=S[datos.columns]; base=len(datos); datos=pd.concat([datos,S]); tr=np.r_[tr,np.arange(base,len(datos))]
     m=lgbm(23,10,0.03,1500,0.0,obj='l1')
     if cfg.get('gbm'): m.set_params(**{f'regressor__gbm__{k}':v for k,v in cfg['gbm'].items()})
-    with threadpool_limits(1): return va, predecir(datos,tr,va,modelo=m)
+    with threadpool_limits(1):
+        if cfg.get('extra'): return va, predecir2(datos,tr,va,cfg['extra'],modelo=m)
+        return va, predecir(datos,tr,va,modelo=m)
 def run(csv,cfg,semilla=SEED,excluir=(),train_too=True):
     comunes=cargar_entrenamiento('completado_paso1_corregido'); n=len(comunes)
     folds=list(GroupKFold(n_splits=5,shuffle=True,random_state=semilla).split(comunes,groups=comunes.cv_group))
     datos=armar(csv,comunes).copy(); y=datos.price_usd.to_numpy()[:n]; extras=np.arange(n,len(datos))
     O=ORIG.reindex(datos.index)
+    if cfg.get('extra'): datos=datos.join(FEATS[cfg['extra']])
     for c in cfg.get('nan',[]): datos.loc[O[c].isna() & O.index.isin(ORIG.index), c]=np.nan
     for c in cfg.get('blank',[]): datos[c]=np.nan
     excl=np.isin(datos.index[:n].to_numpy(),list(excluir)); exid=np.where(np.r_[excl,np.zeros(len(extras),bool)])[0]

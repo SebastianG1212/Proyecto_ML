@@ -43,7 +43,9 @@ def main():
     ok = ~excl[:n]; yy = y[:n]
     for nombre, p in (('ensamble', ens), ('lgbm_solo', solo), (f'final ({1-o.peso:.0%}/{o.peso:.0%})', final)):
         mf = [metricas(yy[va][ok[va]], p[va][ok[va]])['MAPE'] for _, va in folds]
-        print(f'{nombre:20s} semilla {o.semilla}  folds {np.round(mf, 3)}  MAPE {np.mean(mf):.3f}', flush=True)
+        tipo = datos.property_type.to_numpy()[:n]
+        seg = {t: round(metricas(yy[ok & (tipo == t)], p[ok & (tipo == t)])['MAPE'], 3) for t in ('casa', 'departamento')}
+        print(f'{nombre:20s} semilla {o.semilla}  folds {np.round(mf, 3)}  MAPE {np.mean(mf):.3f}  casas {seg["casa"]}  deptos {seg["departamento"]}  (n real validado {ok.sum()})', flush=True)
     if o.out:
         pd.DataFrame({'ensamble': ens, 'lgbm_solo': solo, 'final': final, 'price_usd': yy, 'excluida': ~ok}, index=datos.index[:n]).to_csv(o.out)
 
