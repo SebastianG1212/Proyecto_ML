@@ -102,3 +102,28 @@ El log-precio, el target encoding con CV interno, el stacking Ridge + LightGBM +
 | 202612 | 17,162 | 18,03 | 16,62 |
 
 Recorrido completo en los folds estándar: 17,220 (paso3) → 17,067 (texto) → 17,164 (sin duplicados, número honesto) → 17,137 (más texto) → **17,049** (mezcla 80/20).
+
+## Cuarta ronda: anuncios nuevos reales (captura del 10/12/2026)
+
+Desde la nube los portales están bloqueados, así que la descarga se hizo desde el equipo del equipo de trabajo. Solo páginas públicas, respetando robots.txt y con pausas de 3 s. Archivos: `data/imports/2026-12-10-nuevos/`.
+- 1.201 anuncios únicos de venta de casas y departamentos. 370 ya estaban en la base. El validador territorial del proyecto dejó **148 al norte de La Y** (`nuevos_anuncios_2026-12-10.csv`) y 379 "en revisión" (`…_revisar.csv`).
+- `integrar_nuevos_anuncios.py` los mapea al esquema con los valores publicados. Lo que no se publica queda vacío y lo imputa la tubería dentro de cada fold. El terreno de las casas de Plusvalía es la "superficie total", con la misma regla que el 10/12. Las coordenadas que faltan se reemplazan por el centroide del sector (`geo_basis=centroide_sector_nuevo`) y las distancias se recalculan con `config/hitos_norte.yaml`.
+- Duplicados (mismo tipo y dormitorios, precio ±1 %, área ±4 %) contra train, contra **prueba** y entre las nuevas: se quitan 83 (35 con la misma URL y 48 por características, una de ellas copia de una vivienda de prueba). Quedan **59 viviendas nuevas (32 casas y 27 departamentos)**, que **solo entrenan**: nunca entran a validación ni a prueba. Detalle por fila en `registro_nuevos_anuncios.csv`.
+- **CSV:** `viviendas_norte_quito_v20261207b_paso6_nuevos_anuncios.csv` (paso5 + 59 filas `split=train` con `quality_flags=["nuevo_2026-12-10"]`).
+
+### Resultado (mezcla 80/20, sin las 14 excluidas, MAPE solo sobre las mismas 1.018 viviendas reales)
+| Semilla | paso5 | **paso6 (+59 nuevas)** | Casas | Departamentos |
+|---|---|---|---|---|
+| 202610 | 17,049 | **16,866** | 17,94 | 16,22 |
+| 202611 | 17,257 | **17,118** | 18,00 | 16,58 |
+| 202612 | 17,162 | **17,050** | 17,97 | 16,48 |
+
+Las 59 viviendas bajan el error unos 0,15 puntos en las tres semillas, lo que concuerda con la curva de aprendizaje.
+Agregar además los 61 anuncios "en revisión" de sectores claramente al norte (con centroide del sector) da lo mismo en promedio (16,95 / 17,10 / 16,99), así que no se incluyeron.
+
+Reproducir:
+```bash
+python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv \
+  data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/paso6.csv /tmp/registro.csv /tmp/quito_textos_nuevos.sqlite3
+python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/paso6.csv --db_textos /tmp/quito_textos_nuevos.sqlite3 [--semilla 202611]
+```

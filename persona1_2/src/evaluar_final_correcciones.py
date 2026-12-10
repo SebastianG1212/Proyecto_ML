@@ -29,7 +29,11 @@ def main():
     ap.add_argument('--excluir', default=str(DIR / 'excluidas_ids.txt'))
     ap.add_argument('--semilla', type=int, default=SEED); ap.add_argument('--peso', type=float, default=0.2)
     ap.add_argument('--out', default='')
+    ap.add_argument('--db_textos', default='', help='copia de quito.sqlite3 con los textos de anuncios nuevos (integrar_nuevos_anuncios.py)')
     o = ap.parse_args()
+    if o.db_textos:
+        import persona3_texto
+        persona3_texto.CAPTURAS_HIST = Path(o.db_textos)
     ids = [l.strip() for l in open(o.excluir) if l.strip()] if o.excluir else []
     comunes = cargar_entrenamiento('completado_paso1_corregido'); n = len(comunes)
     folds = list(GroupKFold(n_splits=5, shuffle=True, random_state=o.semilla).split(comunes, groups=comunes.cv_group))
