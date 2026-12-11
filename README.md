@@ -1,3 +1,45 @@
+# Predicción del precio de oferta de viviendas en el norte de Quito.
+
+El proyecto reúne anuncios de casas y departamentos en venta al norte de La Y, en Quito. El modelo usa esos anuncios para estimar el precio que pide el vendedor. La base SQLite conserva las consultas, las tarjetas de los anuncios, las capturas, los errores y las decisiones de revisión. El [informe de extracción](reports/scraping_report.md) explica cómo se recopilaron los datos.
+
+## Modelo de precio de oferta · entrega ML 202610
+
+El [cuaderno del modelo](notebooks/modelo_precios_quito.ipynb) incluye el análisis ejecutado y la guía para la defensa. El análisis comienza en la celda C00, usa el CSV sellado del 30 de noviembre y llama a los scripts del repositorio. Para seguir la evaluación, consulta el [plan](resultados/modelo_2026-11-30/plan_F1.json), la [comparación de modelos](resultados/modelo_2026-11-30/comparacion_pareada.csv) y los [resultados en el conjunto de prueba](resultados/modelo_2026-11-30/metricas_test.json).
+
+### Abrir desde Colab con acceso privado
+
+En Colab, abre `modelo_precios_quito.ipynb` desde Drive o súbelo con **Archivo → Abrir cuaderno → Subir**. Antes de ejecutar C00, prepara las rutas con el bloque siguiente desde una celda temporal o un cuaderno auxiliar de la misma sesión. Usa la misma carpeta de resultados en las tres opciones de carga. Si copias el proyecto desde Windows, incluye la carpeta completa `resultados/modelo_2026-11-30/` con su sello y verifica su huella. Con el sello completo, la opción **Ejecutar todo** verifica los archivos y reproduce los resultados de la corrida inicial.
+
+~~~python
+import os
+from pathlib import Path
+from google.colab import drive
+drive.mount("/content/drive")
+privado = Path("/content/drive/MyDrive/quito-ml-privado")
+privado.mkdir(exist_ok=True)
+raiz = privado / "proyecto"
+estado = privado / "resultados" / "modelo_2026-11-30"
+os.environ["QUITO_ROOT"] = str(raiz)
+os.environ["QUITO_RESULTADOS"] = str(estado)
+~~~
+
+1. **Subida manual.** Prepare un ZIP privado con la estructura de la lista de entrega inferior y con el estado completo. Suba ese ZIP al Drive personal si excede la memoria del navegador. Para una subida de archivo desde el equipo use el siguiente bloque. La extracción comprueba rutas y conserva los bytes. En una reconexión se reutiliza el directorio persistente.
+2. **Drive.** Copie el proyecto autorizado bajo `privado/proyecto`. Si el estado entregado está en la carpeta relativa de resultados del proyecto, use esa misma carpeta para `QUITO_RESULTADOS` de manera consistente en todos los modos. Mantenga el directorio en Drive al desconectar el runtime.
+3. **Clon privado.** El propietario puede habilitar acceso de lectura al repositorio privado desde Colab Secrets. El bloque posterior usa la credencial solo en el proceso de Git. Restaure por separado los artefactos privados, incluido el sello, desde su copia persistente.
+
+~~~python
+from google.colab import files
+import io, zipfile
+subida = files.upload()
+assert len(subida) == 1
+with zipfile.ZipFile(io.BytesIO(next(iter(subida.values())))) as paquete:
+    for miembro in paquete.infolist():
+        destino = (raiz / miembro.filename).resolve()
+        if not destino.is_relative_to(raiz.resolve()) or destino.exists() and destino.is_file():
+            raise ValueError("Compruebe la ruta y use la carpeta persistente existente si ya está restaurada.")
+    paquete.extractall(raiz)
+del subida
+~~~
 # Predicción del precio de oferta de viviendas en el norte de Quito
 
 Proyecto final de Machine Learning.
