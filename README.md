@@ -8,7 +8,7 @@ El [cuaderno del modelo](notebooks/modelo_precios_quito.ipynb) incluye el análi
 
 ### Abrir desde Colab con acceso privado
 
-Desde Google Colab, use Archivo → Abrir cuaderno → Subir y seleccione el archivo `modelo_precios_quito.ipynb`, o ábralo desde el Drive autorizado. Antes de ejecutar C00, prepare el directorio desde un cuaderno auxiliar en la misma sesión o una celda temporal de preparación. Comparta una única carpeta persistente de resultados para este proyecto y corte en los tres modos. Al trasladar la entrega desde Windows, copie **todo** `resultados/modelo_2026-11-30/`, incluido el sello existente, y compruebe su huella. Ejecutar todo con sello completo verifica los archivos y reproduce los resultados. La corrida inicial corresponde al historial anterior al sello.
+En Colab, abre `modelo_precios_quito.ipynb` desde Drive o súbelo con **Archivo → Abrir cuaderno → Subir**. Antes de ejecutar C00, prepara las rutas con el bloque siguiente desde una celda temporal o un cuaderno auxiliar de la misma sesión. Usa la misma carpeta de resultados en las tres opciones de carga. Si copias el proyecto desde Windows, incluye la carpeta completa `resultados/modelo_2026-11-30/` con su sello y verifica su huella. Con el sello completo, la opción **Ejecutar todo** verifica los archivos y reproduce los resultados de la corrida inicial.
 
 ~~~python
 import os
