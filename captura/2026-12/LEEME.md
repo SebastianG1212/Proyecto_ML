@@ -1,6 +1,6 @@
 # Capturas de diciembre (7, 10 y 11 de diciembre de 2026)
 
-Estos scripts se usaron para las tres tandas de anuncios nuevos. Todos se apoyan en nuestro raspador (`quito_scraper/`): primero se encolan catálogos públicos, luego `python -m quito_scraper crawl` recorre las fichas con una sola conexión por portal y pausas de unos 3 segundos, y al final se exporta un CSV con solo lo que publica cada anuncio. Se respetó `robots.txt`; cuando Plusvalía respondió con un desafío de acceso (403) no se insistió.
+Estos scripts se usaron para las tres tandas de anuncios nuevos. Todos se apoyan en el raspador del grupo (`quito_scraper/`): primero se encolan catálogos públicos, luego `python -m quito_scraper crawl` recorre las fichas con una sola conexión por portal y pausas de unos 3 segundos, y al final se exporta un CSV con solo lo que publica cada anuncio. Se respetó `robots.txt`; cuando Plusvalía respondió con un desafío de acceso (403) no se insistió.
 
 | Script | Para qué sirve |
 |---|---|
