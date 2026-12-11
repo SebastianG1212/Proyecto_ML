@@ -169,3 +169,24 @@ SRC_DB=/tmp/b6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b6
 SRC_DB=/tmp/b7.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b7.csv data/imports/2026-12-10-nuevos/revisar_casas_sectores_norte.csv /tmp/p8.csv /tmp/r.csv /tmp/b8.sqlite3
 python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p8.csv --db_textos /tmp/b8.sqlite3 [--semilla 202611]
 ```
+
+## Séptima ronda: tercera tanda (captura del 11/12)
+
+Se capturaron más páginas de casas en icasas, doomos y tupropiedad, y Plusvalía volvió a responder sin desafío. Hay 188 viviendas nuevas al norte de La Y y 231 en revisión (`data/imports/2026-12-11-nuevos/`).
+- Al integrar con `integrar_nuevos_anuncios.py` (áreas del texto incluidas) se quitan los duplicados contra train, prueba y las tandas anteriores. Entran **97 viviendas (36 casas y 61 departamentos)**. Con la misma regla de la sexta ronda (casas "en revisión" por ubicación insuficiente, en sectores enteramente al norte, con centroide) entran 7 casas más.
+- **CSV:** `viviendas_norte_quito_v20261207b_paso9_tanda3.csv`. Son 1.585 filas: **333 viviendas nuevas reales solo de entrenamiento (243 casas y 90 departamentos)**, y las 186 de prueba sin tocar.
+
+| Semilla | paso8 | **paso9** | Casas | Departamentos |
+|---|---|---|---|---|
+| 202610 | 16,772 | **16,632** | 17,49 | 16,11 |
+| 202611 | 16,961 | **16,839** | 17,73 | 16,30 |
+| 202612 | 16,934 | **16,755** | 17,61 | 16,23 |
+
+(Solo la tanda 3, sin las 7 casas en revisión: 16,658 / 16,872 / 16,810.)
+
+```bash
+# después de reproducir paso8 (ver sexta ronda; deja /tmp/p8.csv y /tmp/b8.sqlite3)
+SRC_DB=/tmp/b8.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/p8.csv data/imports/2026-12-11-nuevos/nuevos_anuncios_2026-12-11.csv /tmp/q9.csv /tmp/r.csv /tmp/q9.sqlite3
+SRC_DB=/tmp/q9.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/q9.csv data/imports/2026-12-11-nuevos/revisar_casas_sectores_norte.csv /tmp/p9.csv /tmp/r.csv /tmp/q10.sqlite3
+python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p9.csv --db_textos /tmp/q10.sqlite3 [--semilla 202611]
+```
