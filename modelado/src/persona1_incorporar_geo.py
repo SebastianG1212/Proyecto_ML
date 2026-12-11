@@ -25,8 +25,6 @@ Reglas (en orden, cada una se cuenta):
 
 Uso (desde la raíz): python modelado/src/persona1_incorporar_geo.py
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Integra la nueva extracción de Geo con las mismas reglas de admisión, historial de exclusiones y deduplicación contra entrenamiento y prueba, sin tocar la prueba"
 from __future__ import annotations
 
 import hashlib

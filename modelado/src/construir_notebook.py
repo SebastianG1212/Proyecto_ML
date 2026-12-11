@@ -3,8 +3,6 @@
 Uso (desde la raíz):  python modelado/src/construir_notebook.py
 Genera modelado/notebooks/avance_eda_y_modelos.ipynb ya ejecutado.
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Genera un notebook en español que documente Persona 1 y Persona 2 leyendo las tablas y figuras guardadas, con interpretaciones basadas en las cifras reales"
 from __future__ import annotations
 
 import json

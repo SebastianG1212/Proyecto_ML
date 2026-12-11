@@ -1,7 +1,5 @@
 """Curva de aprendizaje y MAPE de entrenamiento vs validación (mismos 5 folds).
 Uso: python modelado/src/curva_aprendizaje.py [csv] [salida.csv]"""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Calcula la curva de aprendizaje del ensamble con fracciones del entrenamiento en los mismos 5 folds, con MAPE de entrenamiento y de validación"
 import sys; from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import numpy as np, pandas as pd

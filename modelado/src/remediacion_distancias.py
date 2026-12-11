@@ -1,7 +1,5 @@
 """Distancia haversine idéntica a quito_scraper/remediation_geo.py (copiada para no importar
 dependencias de red del scraper)."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Copia la distancia haversine del raspador para calcular distancias a hitos sin importar las dependencias de red"
 import math
 
 

@@ -5,8 +5,8 @@ viven dentro del Pipeline, así que en validación cruzada se ajustan SOLO con e
 de entrenamiento. El log1p de superficies es una transformación fija (sin parámetros
 aprendidos), por lo que no introduce fuga.
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Construye un Pipeline de scikit-learn con ColumnTransformer (numéricas, booleanas, categóricas), imputación con indicadores, SelectKBest(f_regression) y Ridge, con opción de log del objetivo mediante TransformedTargetRegressor"
+# Uso de IA (Claude, Anthropic). Prompt usado:
+#   "Construye un Pipeline de scikit-learn con ColumnTransformer (numéricas, booleanas, categóricas), imputación con indicadores, SelectKBest(f_regression) y Ridge, con opción de log del objetivo mediante TransformedTargetRegressor"
 from __future__ import annotations
 
 import numpy as np

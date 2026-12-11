@@ -2,8 +2,6 @@
 además de teléfonos y correos que hayan quedado. Se aplica a los CSV de data/imports/ (columnas
 titulo y descripcion) y a las bases SQLite de capturas (campos de texto de los payload JSON).
 Uso (desde la raíz): python modelado/src/anonimizar_textos.py archivo1 [archivo2 ...]"""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Quita de los textos de anuncios nombres de asesores, sus códigos internos, teléfonos y correos, en los CSV de capturas y en las bases SQLite"
 import json, re, sqlite3, sys
 from pathlib import Path
 import pandas as pd

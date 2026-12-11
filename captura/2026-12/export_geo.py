@@ -1,6 +1,4 @@
 """Exporta filas normalizadas de geo capturadas en una fecha dada, sin datos de contacto."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Exporta las filas normalizadas de Geo capturadas en una fecha, sin columnas de contacto"
 import json
 import re
 import sqlite3
