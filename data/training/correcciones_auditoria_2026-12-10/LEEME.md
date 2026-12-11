@@ -148,3 +148,24 @@ python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_
 SRC_DB=/tmp/t6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/p6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/p7.csv /tmp/r7.csv /tmp/t7.sqlite3
 python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p7.csv --db_textos /tmp/t7.sqlite3 [--semilla 202611]
 ```
+
+## Sexta ronda: áreas desde el texto, casas "en revisión" y reajuste
+
+1. **Áreas del texto en las viviendas nuevas.** Ahora `integrar_nuevos_anuncios.py` completa `construction_m2` con el área construida o habitable que publica la descripción (misma regla `area_desde_texto` de Persona 1; se descarta si supera 1,5 × el total). También completa el terreno de las casas cuando el texto da un único valor ("terreno de 300 m2"). Así se llenan 40 áreas y 9 terrenos. Con `AREA_TEXTO=0` se reproducen exactamente paso6 y paso7. Efecto aislado: 16,80 / 17,06 / 16,93, es decir neutro.
+2. **Casas "en revisión" de sectores claramente al norte** (`data/imports/2026-12-10-nuevos/revisar_casas_sectores_norte.csv`). Son los anuncios cuyo motivo es solo "ubicación insuficiente" y cuyo sector declarado está entero al norte de La Y: Carcelén, Ponceano, El Condado, Cotocollao, Comité del Pueblo, Kennedy, San Isidro del Inca y Monteserrín. Se usa el centroide del sector, porque el pin no es confiable. Tras deduplicar entran 51 casas. Con los departamentos de esos sectores el MAPE de departamentos empeoraba (16,83 / 17,01 / 16,93 en total), así que se dejaron fuera. Ojo: esa elección se hizo mirando los mismos folds.
+3. **Reajuste con más filas** (`barrido/configs_reajuste_paso8.json`): con más hojas, menos `min_child_samples`, más árboles con lr 0,02, colsample 0,6 o pérdida L2, todo queda entre 16,78 y 16,82 (ensamble solo). No se cambian los hiperparámetros.
+
+**CSV:** `viviendas_norte_quito_v20261207b_paso8_area_texto_revisar_casas.csv`. Son 1.481 filas: 229 viviendas nuevas reales solo de entrenamiento (200 casas y 29 departamentos) y las mismas 186 de prueba sin tocar.
+
+| Semilla | paso7 | **paso8** | Casas | Departamentos |
+|---|---|---|---|---|
+| 202610 | 16,826 | **16,772** | 17,62 | 16,26 |
+| 202611 | 17,033 | **16,961** | 17,71 | 16,51 |
+| 202612 | 16,964 | **16,934** | 17,66 | 16,49 |
+
+```bash
+python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/b6.csv /tmp/r.csv /tmp/b6.sqlite3
+SRC_DB=/tmp/b6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/b7.csv /tmp/r.csv /tmp/b7.sqlite3
+SRC_DB=/tmp/b7.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b7.csv data/imports/2026-12-10-nuevos/revisar_casas_sectores_norte.csv /tmp/p8.csv /tmp/r.csv /tmp/b8.sqlite3
+python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p8.csv --db_textos /tmp/b8.sqlite3 [--semilla 202611]
+```

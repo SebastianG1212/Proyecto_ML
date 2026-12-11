@@ -1,0 +1,1 @@
+{"base":{},"hojas31":{"gbm":{"num_leaves":31}},"hojas31_mc5":{"gbm":{"num_leaves":31,"min_child_samples":5}},"n2500_lr02":{"gbm":{"n_estimators":2500,"learning_rate":0.02}},"col06":{"gbm":{"colsample_bytree":0.6}},"l2obj":{"gbm":{"objective":"l2"}}}

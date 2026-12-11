@@ -4,11 +4,13 @@ Uso (desde la raíz):
     data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv data/training/viviendas_norte_quito_v20261207b_paso6_nuevos_anuncios.csv \
     data/training/correcciones_auditoria_2026-12-10/registro_nuevos_anuncios.csv /tmp/quito_textos_nuevos.sqlite3
 La copia de quito.sqlite3 con los textos nuevos (no se versiona) se pasa a evaluar_final_correcciones.py con --db_textos."""
-import sys, re, json, hashlib, shutil, sqlite3
+import sys, os, re, json, hashlib, shutil, sqlite3
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import numpy as np, pandas as pd
-from persona1_validacion import VOCAB, _norm, CAPTURAS_HIST
+from persona1_validacion import VOCAB, _norm, CAPTURAS_HIST, area_desde_texto
+TERRENO=re.compile(r'(?:terreno|lote)[^0-9]{0,20}(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:m2|m²|mts2?|mt2|metros)')
+CON_TEXTO = os.environ.get('AREA_TEXTO','1')=='1'
 from persona1_incorporar_geo import distancias
 base_p, nuevos_p, out_p, reg_p, db_p = sys.argv[1:6]
 b=pd.read_csv(base_p); n=pd.read_csv(nuevos_p)
@@ -26,8 +28,15 @@ for r in n.itertuples(index=False):
     if pd.notna(r.latitud): lat,lon,basis=r.latitud,r.longitud,'pin_urbano'
     else: lat,lon=centro.loc[r.sector]; basis='centroide_sector_nuevo'
     constr=r.area_construida_m2
-    for v in ['constr']: pass
     total=r.area_total_m2
+    origen_txt=''
+    if CON_TEXTO and pd.isna(constr):
+        c_txt=area_desde_texto(texto)
+        if pd.notna(c_txt) and not (pd.notna(total) and c_txt>1.5*total): constr=c_txt; origen_txt='construida_texto'
+    if CON_TEXTO and tipo=='casa' and pd.isna(land):
+        m=[float(v.replace(',','.')) for v in TERRENO.findall(texto)]
+        m=[v for v in m if 40<=v<=5000]
+        if len(set(m))==1: land=m[0]; regla_land='terreno leído del texto'
     fila=dict(property_id=hashlib.md5(r.url.encode()).hexdigest(),canonical_url=r.url,source=r.fuente,source_listing_id=str(r.id_fuente),
         capture_date=str(r.fecha_captura)[:10],capture_at=r.fecha_captura,snapshot_id=np.nan,price_currency='USD',price_usd=float(r.precio_usd),
         geo_band='norte',geo_basis=basis,quality_flags='["nuevo_2026-12-10"]',property_type=tipo,sector_normalized=r.sector,parish=parroquia.get(r.sector,np.nan),
@@ -37,12 +46,12 @@ for r in n.itertuples(index=False):
         **{c:np.nan for c in ['elevator','gated','security_24h','terrace','balcony','patio','storage','pool','gym']},
         latitude=lat,longitude=lon,**distancias(lat,lon),split_group=None,split='train',texto_disponible=float(len(texto)>20),
         **{c:float(bool(re.search(p,texto))) if len(texto)>20 else np.nan for c,p in VOCAB.items()},
-        _regla_land=regla_land,_titulo=r.titulo,_desc=r.descripcion)
+        _regla_land=regla_land,_origen_txt=origen_txt,_titulo=r.titulo,_desc=r.descripcion)
     filas.append(fila)
 x=pd.DataFrame(filas)
 for col in ['construction_m2','total_m2']: x.loc[(x[col]<30)&(x.bedrooms>=2),col]=np.nan
 x['area_principal_m2']=x.construction_m2.fillna(x.total_m2)
-x['area_principal_origen']=np.where(x.construction_m2.notna(),'construida','total_portal')
+x['area_principal_origen']=np.where(x._origen_txt.eq('construida_texto'),'construida_texto',np.where(x.construction_m2.notna(),'construida','total_portal'))
 x=x[x.area_principal_m2.notna() & x.bedrooms.notna()]
 # --- duplicados contra la base (train y prueba) y entre nuevas: mismo tipo y dormitorios, precio ±1 %, área ±4 %
 def dup_mask(a, B):
@@ -76,4 +85,4 @@ for _,a in y.iterrows():
     c.execute('insert into listing_snapshots(internal_id,listing_id,run_id,scraped_at_utc,payload) values (?,?,?,?,?)',('nuevo_'+a.property_id,lid,'2026-12-10-nuevos','9999-'+str(a.capture_at),json.dumps({'title':a._titulo,'description':a._desc})))
 c.commit()
 print('nuevas leídas',len(n),'| con área y dormitorios',len(x),'| incluidas',len(y),'| casas',int((y.property_type=='casa').sum()),'| deptos',int((y.property_type=='departamento').sum()))
-print(x._motivo.value_counts().head(10))
+print('área construida del texto:',int(x._origen_txt.eq('construida_texto').sum()),'| terreno del texto:',int(x._regla_land.eq('terreno leído del texto').sum()))
