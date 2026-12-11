@@ -1,8 +1,6 @@
 """Uso: python modelado/src/regla_duplicados.py CSV [salida.csv]
 Regla de duplicados: mismo tipo y dormitorios, precio a ±1 %, área principal a ±4 % y pines a ≤250 m, en distinto cv_group.
 Train-test: se quita la copia de train. Train-train: se conserva una (Plusvalía si existe; si no, la de menor property_id)."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Detecta duplicados entre portales (mismo tipo y dormitorios, precio ±1 %, área ±4 %, pines a ≤250 m, distinto cv_group) y decide qué copia quitar sin tocar la prueba"
 import pandas as pd, numpy as np, sys
 from sklearn.metrics.pairwise import euclidean_distances
 d=pd.read_csv(sys.argv[1])

@@ -2,8 +2,6 @@
 Construye el registro de correcciones de la rama `correcciones` (10/12/2026).
 Cada valor sale de la descripción capturada del anuncio (listing_snapshots en data/quito.sqlite3).
 dato_en_anuncio guarda el fragmento literal donde aparece el valor."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Revisa la descripción capturada de cada anuncio y arma un registro de correcciones de áreas, antigüedad, alícuota y dormitorios cuando el texto contradice el valor del CSV, guardando el fragmento literal como evidencia; solo filas de entrenamiento"
 import sys, sqlite3, json, re, pandas as pd, numpy as np
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

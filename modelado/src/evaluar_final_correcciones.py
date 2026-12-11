@@ -1,8 +1,6 @@
 """Modelo final de la rama `correcciones`: ensamble actual (predecir) mezclado 80/20 en escala log con un LightGBM simple
 (misma configuración, sin texto ni comparables). Excluye las viviendas de excluidas_ids.txt de entrenamiento y validación.
 Uso (desde la raíz): python modelado/src/evaluar_final_correcciones.py [--csv ...] [--semilla N] [--peso 0.2] [--out oof.csv]"""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Calcula el MAPE del modelo final (ensamble mezclado 80/20 con un LightGBM simple) en los 5 folds estándar, excluyendo las viviendas de excluidas_ids.txt y reportando casas y departamentos"
 import sys, argparse, warnings
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

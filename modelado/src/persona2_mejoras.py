@@ -5,8 +5,6 @@ en una rejilla corta. Ninguna regla usa residuos; el conjunto de prueba no se le
 
 Uso (desde la raíz):  python modelado/src/persona2_mejoras.py      (≈ 10 min, 4 núcleos)
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa mejoras legítimas del Ridge (texto, codificación de sector, precio/m² de vecinos con leave-one-out, modelos por tipo, alcance por reglas de entrada, data augmentation dentro del fold) en los mismos folds y resume el efecto en MAPE"
 from __future__ import annotations
 
 import json

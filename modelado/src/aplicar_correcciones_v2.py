@@ -1,7 +1,5 @@
 """Aplica un registro de correcciones (acepta campos de texto como area_principal_origen).
 Uso: python modelado/src/aplicar_correcciones_v2.py base.csv registro.csv salida.csv"""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Igual que aplicar_correcciones, pero aceptando columnas de texto como area_principal_origen"
 import sys, pandas as pd, numpy as np
 base, log, out = sys.argv[1:4]
 d = pd.read_csv(base); c = pd.read_csv(log)

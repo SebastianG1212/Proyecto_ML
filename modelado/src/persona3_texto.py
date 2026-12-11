@@ -1,6 +1,4 @@
 """Evaluación de la mezcla calibrada con texto de los anuncios."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Agrega el texto de los anuncios (TF-IDF de palabras y caracteres) al ensamble y evalúa la mezcla en los mismos folds"
 
 from contextlib import closing
 import json

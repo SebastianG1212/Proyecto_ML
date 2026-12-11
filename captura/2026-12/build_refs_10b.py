@@ -4,8 +4,6 @@ Lee cada CSV de data/ en esa rama (sin cambiar de rama) y guarda un CSV con
 columnas canonical_url, source, source_listing_id para usarlo como referencia.
 Uso: python build_refs_10b.py <repo> <salida.csv>
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Junta todas las URL e ids de fuente que ya están en la rama correcciones para no volver a traer esos anuncios"
 import io
 import subprocess
 import sys

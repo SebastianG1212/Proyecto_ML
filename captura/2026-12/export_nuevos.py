@@ -3,8 +3,6 @@
 Solo copia lo que el anuncio publica: no imputa nada. Quita datos de contacto del texto.
 Uso: python export_nuevos.py <db> <fecha YYYY-MM-DD> <dataset_actual.csv> <salida.csv>
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Exporta los anuncios capturados en una fecha al formato pedido, sin imputar nada y quitando datos de contacto del texto"
 import json
 import re
 import sqlite3

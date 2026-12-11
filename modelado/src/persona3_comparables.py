@@ -1,6 +1,4 @@
 """Mezcla exploratoria con comparables por tamaño, ubicación y texto."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Agrega al modelo una predicción por comparables (similitud de ubicación, tamaño y texto con las viviendas de entrenamiento) y mézclala con el ensamble"
 
 import numpy as np
 import pandas as pd
