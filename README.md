@@ -4,7 +4,7 @@ El proyecto reúne anuncios de casas y departamentos en venta al norte de La Y, 
 
 ## Modelo de precio de oferta · entrega ML 202610
 
-Abra el [notebook ejecutado y su guía de defensa](notebooks/modelo_precios_quito.ipynb). El [plan sellado](resultados/modelo_2026-11-30/plan_F1.json), la [comparación emparejada](resultados/modelo_2026-11-30/comparacion_pareada.csv) y las [métricas del test](resultados/modelo_2026-11-30/metricas_test.json) permiten auditar la selección y la evaluación. El insumo canónico del modelo es el CSV sellado del 30 de noviembre. El flujo de análisis comienza en C00 y utiliza los scripts importables del repositorio.
+El [cuaderno del modelo](notebooks/modelo_precios_quito.ipynb) incluye el análisis ejecutado y la guía para la defensa. El análisis comienza en la celda C00, usa el CSV sellado del 30 de noviembre y llama a los scripts del repositorio. Para seguir la evaluación, consulta el [plan](resultados/modelo_2026-11-30/plan_F1.json), la [comparación de modelos](resultados/modelo_2026-11-30/comparacion_pareada.csv) y los [resultados en el conjunto de prueba](resultados/modelo_2026-11-30/metricas_test.json).
 
 ### Abrir desde Colab con acceso privado
 
