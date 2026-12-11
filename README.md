@@ -160,13 +160,16 @@ También se probaron cosas que no funcionaron: datos sintéticos (SMOTER e inter
 
 ```
 ├── README.md
-├── requirements.txt
+├── requirements.txt      dependencias para reproducir todo (versiones con las que salieron los resultados)
+├── requirements-lock.txt entorno del raspador del 25/11 (solo como registro histórico)
+├── pyproject.toml        configuración del paquete del raspador y de pytest
 ├── quito_scraper/        raspador: descubrimiento, captura, normalización, validación territorial, deduplicación
 ├── captura/2026-12/      scripts de las capturas de diciembre
 ├── config/               portales, sectores, hitos geográficos y parámetros de captura
 ├── data/
 │   ├── imports/          anuncios exportados de cada captura (textos ya anonimizados)
 │   ├── training/         dataset por versiones; el final es viviendas_norte_quito_v20261207b_paso9_tanda3.csv
+│   ├── snapshots/        copias de la base de capturas antes de cada ampliación (también backups/)
 │   └── quito.sqlite3     base de capturas del raspador
 ├── docs/                 diccionario de datos, deduplicación, geografía, metodología y limitaciones
 ├── modelado/
@@ -176,7 +179,8 @@ También se probaron cosas que no funcionaron: datos sintéticos (SMOTER e inter
 ├── reports/              reportes de la extracción (cobertura, embudo, faltantes, duplicados)
 ├── scripts/              código del primer modelo del grupo (se usa para compararlo en los mismos folds)
 ├── resultados/           resultados del primer modelo (30/11)
-└── tests/                pruebas del raspador
+├── logs/                 registro de las solicitudes del raspador (URL, estado y hora; sin contenido)
+└── tests/                pruebas del raspador (python -m pytest -q tests)
 ```
 
 ### Dónde está cada parte del proyecto
@@ -203,7 +207,7 @@ Probado en Linux y Windows con Python 3.13.
 ```bash
 python -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt       # no usar requirements-lock.txt, que es del raspador de noviembre
 
 # Dataset final y textos (sin conexión, unos segundos)
 bash modelado/reproducir_dataset.sh
@@ -225,5 +229,5 @@ El EDA, el Ridge, la optimización, la curva de aprendizaje y el t-SNE se regene
 - Es precio de oferta, no de cierre. El modelo aprende lo que piden los vendedores.
 - Los datos son de una ventana corta (21/11 al 11/12 de 2026) y Plusvalía aporta la mitad de las viviendas, así que el modelo hereda sus sesgos (qué tipo de vivienda se publica ahí y cómo).
 - No sirve para otras zonas de Quito ni para los valles: no vio ningún dato de allá.
-- Parte de los faltantes de la base de noviembre (área construida, antigüedad, alícuota, baños, coordenadas) se completaron antes del modelado en una versión intermedia del dataset (`..._completado_paso1_corregido.csv`), sin dejar indicador. Después se corrigió con el texto real de los anuncios todo lo que se pudo verificar, pero el resto sigue completado. Cuando se probó devolver esos valores a vacío, el error subió (17,14–17,40 %).
+- Parte de los faltantes de la base de noviembre (área construida, antigüedad, alícuota, baños, coordenadas) se completaron antes del modelado en una versión intermedia del dataset (`data/training/2026-12-07-pame/viviendas_norte_quito_v20261207b_completado_paso1_corregido.csv`), sin dejar indicador. Después se corrigió con el texto real de los anuncios todo lo que se pudo verificar, pero el resto sigue completado. Cuando se probó devolver esos valores a vacío, el error subió (17,14–17,40 %).
 - La prueba ya se había consultado una vez con el primer modelo (2/12); el resultado de 17,5 % es la segunda consulta y se reporta como tal.
