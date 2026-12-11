@@ -1,4 +1,4 @@
-"""Feature extraction: variables de calidad desde el texto real de cada anuncio.
+"""Extracción de variables (feature extraction): variables de calidad desde el texto real de cada anuncio.
 
 Reglas fijas con léxico en español, iguales para todas las viviendas, definidas sin mirar el
 precio. Cuando el texto no dice nada, el valor queda faltante ("desconocido"); nunca se

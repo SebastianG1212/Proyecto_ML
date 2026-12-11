@@ -29,7 +29,7 @@ def predecir_mezcla(modelo_ajustado, X_train, y_train, X_val, configuracion):
         + peso_ridge * ridge.predict(val_preparado)
     )
 
-    # Completo el área con medianas calculadas dentro del entrenamiento del fold.
+    # Se completa el área con medianas calculadas dentro del entrenamiento del fold.
     area_train = X_train["area_principal_m2"].where(X_train["area_principal_m2"] > 0)
     area_val = X_val["area_principal_m2"].where(X_val["area_principal_m2"] > 0)
     medianas = area_train.groupby(X_train["property_type"]).median()

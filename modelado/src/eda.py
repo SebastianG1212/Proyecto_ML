@@ -1,4 +1,4 @@
-"""EDA (Persona 2) sobre el conjunto de ENTRENAMIENTO del dataset v20261207.
+"""EDA (Persona 2) sobre el conjunto de ENTRENAMIENTO del dataset v20261207b (el que define protocolo.py).
 
 Uso (desde la raíz): python modelado/src/eda.py -> modelado/resultados/{figuras,tablas}/eda_*
 """
