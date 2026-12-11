@@ -4,6 +4,8 @@ Uso (desde la raíz):
     data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv data/training/viviendas_norte_quito_v20261207b_paso6_nuevos_anuncios.csv \
     data/training/correcciones_auditoria_2026-12-10/registro_nuevos_anuncios.csv /tmp/quito_textos_nuevos.sqlite3
 La copia de quito.sqlite3 con los textos nuevos (no se versiona) se pasa a evaluar_final_correcciones.py con --db_textos."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Integra los anuncios nuevos capturados solo como filas de entrenamiento: mapea al esquema del dataset sin imputar, deduplica contra entrenamiento, prueba y tandas previas, completa áreas desde el texto y recalcula distancias"
 import sys, os, re, json, hashlib, shutil, sqlite3
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

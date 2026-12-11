@@ -230,9 +230,11 @@ El EDA, el Ridge, la optimización, la curva de aprendizaje y el t-SNE se regene
 
 ## 10. Uso de herramientas de IA
 
-El grupo usó **Claude (Anthropic)** de forma amplia como asistente: para escribir buena parte del código de captura, limpieza, modelado y evaluación, y para apoyar la redacción de la documentación y de la notebook. El grupo definió el problema, la zona, las reglas de limpieza y el protocolo de validación, revisó y ejecutó el código, verificó las cifras y es responsable de los resultados.
+Este proyecto usó **Claude (Anthropic)** como asistente para escribir código. Se usó para el código de `modelado/src/` (protocolo de evaluación, EDA, pipelines, modelos, correcciones de datos, integración de anuncios nuevos, comparación estadística y figuras), para los scripts de las capturas de diciembre (`captura/2026-12/`) y como apoyo en la redacción de la documentación. Siguiendo la guía del curso, cada script tiene al inicio un comentario con el prompt que se usó. Cuando el prompt original no se guardó palabra por palabra, el comentario dice "resumen del pedido".
 
-Siguiendo la guía del curso, los prompts principales están como comentarios al inicio de los scripts centrales: `modelado/src/protocolo.py`, `modelado/src/modelo_persona2.py`, `modelado/src/persona2_modelado.py`, `modelado/src/persona1_validacion.py` y `modelado/src/eda.py`. El prompt con el que se generó el primer modelo (`scripts/`) está en `docs/uso_ia/prompt_primer_modelo.md`.
+El código del primer modelo (`scripts/`) se generó con un asistente de IA a partir del prompt que está en `docs/uso_ia/prompt_primer_modelo.md`. La auditoría del corte del 30 de noviembre y el prompt que se usó para la sesión siguiente están en `docs/uso_ia/auditoria_y_prompt_corte_30nov.md`.
+
+El grupo revisó, ejecutó y validó todo el código y todas las cifras. Las decisiones de diseño (zona de estudio, reglas de limpieza y de duplicados, protocolo de validación, elección del modelo) fueron del grupo, que es responsable de los resultados.
 
 ## 11. Referencias
 

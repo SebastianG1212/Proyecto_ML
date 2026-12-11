@@ -5,6 +5,8 @@
 Solo agrega consultas (enqueue_query es idempotente); no borra ni cambia estados.
 Uso: python enqueue_11.py <db>
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Encola catálogos públicos de casas del norte que aún no se recorrieron en iCasas y Doomos, sin borrar ni cambiar estados"
 import sqlite3
 import sys
 

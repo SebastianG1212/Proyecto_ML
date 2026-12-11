@@ -9,8 +9,8 @@ Contiene TODO lo que debe ser idéntico para que la comparación estadística se
 
 Persona 3:  from protocolo import *   (ver docs/entrega_persona3.md)
 """
-# Uso de IA (Claude, Anthropic). Prompt usado:
-#   "Crea un módulo con el protocolo común (datos, predictores, folds repetidos agrupados y métricas en USD) para que dos técnicas se comparen con exactamente las mismas viviendas en cada fold"
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Crea un módulo con el protocolo común (datos, predictores, folds repetidos agrupados y métricas en USD) para que dos técnicas se comparen con exactamente las mismas viviendas en cada fold"
 from __future__ import annotations
 
 from pathlib import Path

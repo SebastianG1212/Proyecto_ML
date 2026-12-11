@@ -1,5 +1,7 @@
 """Uso: python modelado/src/variables_texto_extra.py CSV salida.csv
 Variables del texto (reglas fijas, sin mirar el precio) y predecir2 con extra_num."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Extrae del texto con reglas fijas, sin mirar el precio, estado, acabados, vista, piso alto, amenidades, remodelado, parqueadero cubierto, negociable, urgente y largo del texto"
 import sys, re, json, sqlite3
 from contextlib import closing
 from pathlib import Path

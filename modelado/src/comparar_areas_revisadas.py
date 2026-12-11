@@ -1,4 +1,6 @@
 """Compara las dos versiones del CSV en los mismos folds de entrenamiento."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Compara dos versiones del CSV de entrenamiento en los mismos folds y comprueba que tengan las mismas viviendas, precios y grupos"
 
 import argparse
 
