@@ -7,8 +7,6 @@ para ver en qué segmentos se concentra el error.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python modelado/src/persona2_ronda2_final.py
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el stacking final y resume el error fuera de fold por segmento"
 import warnings
 
 import numpy as np

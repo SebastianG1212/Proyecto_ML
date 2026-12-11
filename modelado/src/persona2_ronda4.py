@@ -10,8 +10,6 @@ La variante se elige con las repeticiones 0-1 y todas se reportan en las 2-9.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python modelado/src/persona2_ronda4.py
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa las variables de calidad del texto en el stacking con el mismo protocolo"
 import time
 import warnings
 

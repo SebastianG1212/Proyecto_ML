@@ -13,8 +13,6 @@ Alcances declarados:
 
 Uso (desde la raíz): python modelado/src/persona2_alcance_reducido.py
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt: "Evalúa el Ridge en alcances reducidos definidos solo con variables de entrada, en los mismos folds, y reporta n, MAPE y cobertura ±5/10/20 %"
 from __future__ import annotations
 
 import warnings

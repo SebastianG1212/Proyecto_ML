@@ -1,7 +1,5 @@
 """Uso (desde la raíz): python modelado/src/evaluar_variantes_v2.py ruta.csv [--semilla N] [--semillas K] [--excluir id1,id2] [--params hojas,min_hijos,lr,n,lambda]
 Evalúa variantes con los mismos 5 folds; opciones: --semillas N (promedio geométrico de N semillas de LightGBM), --excluir ids."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Agrega a evaluar_variantes opciones para promediar semillas de LightGBM, excluir viviendas y cambiar hiperparámetros"
 import sys, argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

@@ -7,8 +7,6 @@ Salida de control (<salida>_control.csv): todas las filas venta casa/depto con e
 
 Uso: python export_nuevos_v2.py <db> <YYYY-MM-DD> <salida.csv> <ref1.csv> [<ref2.csv> ...]
 """
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Igual que export_nuevos, separando lo incluido por el validador territorial de lo que queda en revisión"
 import json
 import re
 import sqlite3

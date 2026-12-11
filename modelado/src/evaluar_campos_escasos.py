@@ -1,6 +1,4 @@
 """Evalúa restaurar faltantes originales en cinco campos poco observados."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Evalúa si devolver a vacío los valores completados de cinco campos poco observados cambia el MAPE en los mismos folds"
 
 from concurrent.futures import ProcessPoolExecutor
 import argparse

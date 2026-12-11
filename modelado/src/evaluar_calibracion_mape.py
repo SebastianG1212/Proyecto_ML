@@ -1,6 +1,4 @@
 """Evalúa una calibración del ensamble mediante validación cruzada anidada."""
-# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
-# Prompt (resumen del pedido): "Evalúa si una calibración por tipo y tramo de precio mejora el MAPE del ensamble, usando validación cruzada anidada para no filtrar información"
 
 import numpy as np
 import pandas as pd
