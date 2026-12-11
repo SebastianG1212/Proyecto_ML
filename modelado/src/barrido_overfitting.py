@@ -1,5 +1,7 @@
 """Uso: python modelado/src/barrido_overfitting.py CSV configs.json [--semilla N] [--excluir data/training/correcciones_auditoria_2026-12-10/excluidas_ids.txt]
 Barrido anti-overfitting con los mismos 5 folds. Config JSON: {"gbm":{...params LightGBM...}, "nan":[cols imputadas -> NaN], "blank":[cols sin información]}"""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Haz un barrido anti-sobreajuste del ensamble en los mismos 5 folds: restricciones de árboles, tasa de aprendizaje, submuestreo, L1/L2, función de pérdida, selección de variables y datos sintéticos, leyendo las configuraciones desde un JSON"
 import sys, json, argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

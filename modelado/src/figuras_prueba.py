@@ -8,6 +8,8 @@ Genera en modelado/resultados/final/:
   - importancia_permutacion.csv/.png (LightGBM del modelo final, en la prueba)
   - cv_comparacion_modelos.png (MAPE por fold de la CV 10x10)
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Grafica predicho frente a real, residuos, error por rango de precio y por sector, e importancia por permutación para la evaluación en la prueba"
 import sys, warnings
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

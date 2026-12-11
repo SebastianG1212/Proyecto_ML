@@ -1,4 +1,6 @@
 """Evaluación de la mezcla de LightGBM y Ridge en los folds compartidos."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Evalúa la mezcla de LightGBM y Ridge en los folds compartidos"
 
 import numpy as np
 import pandas as pd

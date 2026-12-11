@@ -1,5 +1,7 @@
 """Diccionario de datos del dataset final (paso 9), con faltantes y ceros contados por separado.
 Uso (desde la raíz): python modelado/src/diccionario_final.py"""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Genera el diccionario de datos del dataset final con unidades, definiciones, uso y conteo de faltantes y ceros por separado"
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

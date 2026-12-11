@@ -19,6 +19,8 @@ Protocolo: búsqueda con repeticiones 0-1, evaluación en 2-9. Prueba sin leer.
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python modelado/src/persona2_ronda3.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Agrega reglas de coherencia de unidades y SMOTER dentro del fold con proporción minoritaria; evalúa solo sobre viviendas reales de validación"
 from __future__ import annotations
 
 import time

@@ -16,6 +16,8 @@ Dos modos, siempre desde la raíz del repositorio:
 
 Ambos modos necesitan la copia de textos que deja `reproducir_dataset.sh` (--db_textos).
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Haz la comparación estadística con CV repetida 10x10 por grupos entre baseline, Ridge con filtro, LightGBM y el modelo final (Wilcoxon y t corregido de Nadeau y Bengio), y la evaluación única en la prueba con MAE, RMSE y R² en USD"
 import sys, argparse, json, warnings
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -2,6 +2,8 @@
 
 Uso (desde la raíz): python modelado/src/eda.py -> modelado/resultados/{figuras,tablas}/eda_*
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Genera el EDA del conjunto de entrenamiento: distribución del precio en USD y en log, precio por tipo y sector, relación superficie-precio, faltantes por tipo y atípicos, guardando tablas y figuras con títulos y ejes en español"
 from __future__ import annotations
 
 import matplotlib

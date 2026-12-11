@@ -1,4 +1,6 @@
 #!/bin/bash
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Recorre con el raspador los catálogos encolados de iCasas, Doomos y TuPropiedad, deteniéndose si queda poco espacio en disco"
 # Tercera tanda (11/12/2026): recorre los catálogos encolados con enqueue_11.py.
 # Ejecutar desde la raíz del repositorio. Se detiene si queda menos de 1 GB libre en disco.
 # Si la red usa un proxy con certificado propio, exporta REQUESTS_CA_BUNDLE antes de correrlo.

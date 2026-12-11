@@ -1,5 +1,7 @@
 """Curva de aprendizaje del ensamble final (datos de curva_aprendizaje.csv, rama correcciones).
 Uso (desde la raíz): python modelado/src/figura_curva_ensamble.py"""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Grafica la curva de aprendizaje del ensamble a partir de curva_aprendizaje.csv"
 from pathlib import Path
 import pandas as pd
 import matplotlib

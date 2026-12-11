@@ -7,6 +7,8 @@ modelado/resultados/privado/ (no versionado: contiene texto de anuncios).
 
 Uso (desde la raíz): python modelado/src/textos_modelo.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Arma una tabla privada property_id -> texto normalizado sin cifras para TF-IDF"
 import re
 
 import pandas as pd

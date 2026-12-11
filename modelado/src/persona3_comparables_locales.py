@@ -1,4 +1,6 @@
 """Medianas de precio por m² a partir de anuncios reales del fold de entrenamiento."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Calcula medianas de precio por m² de los anuncios reales del fold de entrenamiento para usarlas como referencia local"
 
 import numpy as np
 import pandas as pd

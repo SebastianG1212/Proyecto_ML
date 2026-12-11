@@ -6,6 +6,8 @@ Mismos hiperparámetros elegidos en persona2_diagnostico_ajuste.py (repeticiones
 
 Uso (desde la raíz): PYTHONWARNINGS=ignore python modelado/src/persona2_stacking_alcance.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Evalúa el stacking en los alcances A1 y A5 con los mismos folds de evaluación"
 import warnings
 
 import numpy as np

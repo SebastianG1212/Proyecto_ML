@@ -6,6 +6,8 @@ media. Aproxima la variación que las variables disponibles no pueden explicar.
 
 Uso (desde la raíz): python modelado/src/persona2_dispersion_comparables.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Mide cuánto difieren en precio viviendas casi idénticas en las variables disponibles, para estimar un piso de error"
 import numpy as np
 import pandas as pd
 

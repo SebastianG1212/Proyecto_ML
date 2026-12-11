@@ -1,6 +1,8 @@
 """Evalúa variantes del CSV base con los mismos 5 folds (GroupKFold, SEED) que evaluar_campos_escasos.py.
 Uso (desde la raíz): python modelado/src/evaluar_variantes.py nombre=ruta.csv [...] [--semilla N] [--sin-altas]
 Siempre incluye la base. Valida solo sobre las 1.032 viviendas comunes; las altas solo entrenan."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Evalúa varias versiones del CSV con los mismos 5 folds agrupados y valida solo sobre las viviendas comunes, para que las cifras sean comparables"
 import sys, argparse
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor

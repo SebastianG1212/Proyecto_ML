@@ -227,3 +227,49 @@ El EDA, el Ridge, la optimización, la curva de aprendizaje y el t-SNE se regene
 - No sirve para otras zonas de Quito ni para los valles: no vio ningún dato de allá.
 - Parte de los faltantes de la base de noviembre (área construida, antigüedad, alícuota, baños, coordenadas) se completaron antes del modelado en una versión intermedia del dataset (`..._completado_paso1_corregido.csv`), sin dejar indicador. Después se corrigió con el texto real de los anuncios todo lo que se pudo verificar, pero el resto sigue completado. Cuando se probó devolver esos valores a vacío, el error subió (17,14–17,40 %).
 - La prueba ya se había consultado una vez con el primer modelo (2/12); el resultado de 17,5 % es la segunda consulta y se reporta como tal.
+
+## 10. Uso de herramientas de IA
+
+Este proyecto usó **Claude (Anthropic)** como asistente para escribir código. Se usó para el código de `modelado/src/` (protocolo de evaluación, EDA, pipelines, modelos, correcciones de datos, integración de anuncios nuevos, comparación estadística y figuras), para los scripts de las capturas de diciembre (`captura/2026-12/`) y como apoyo en la redacción de la documentación. Siguiendo la guía del curso, cada script tiene al inicio un comentario con el prompt que se usó. Cuando el prompt original no se guardó palabra por palabra, el comentario dice "resumen del pedido".
+
+El código del primer modelo (`scripts/`) se generó con un asistente de IA a partir del prompt que está en `docs/uso_ia/prompt_primer_modelo.md`. La auditoría del corte del 30 de noviembre y el prompt que se usó para la sesión siguiente están en `docs/uso_ia/auditoria_y_prompt_corte_30nov.md`.
+
+El grupo revisó, ejecutó y validó todo el código y todas las cifras. Las decisiones de diseño (zona de estudio, reglas de limpieza y de duplicados, protocolo de validación, elección del modelo) fueron del grupo, que es responsable de los resultados.
+
+## 11. Referencias
+
+[1] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011.
+
+[2] G. Ke *et al.*, "LightGBM: A highly efficient gradient boosting decision tree," in *Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)*, vol. 30, 2017, pp. 3146–3154.
+
+[3] A. E. Hoerl and R. W. Kennard, "Ridge regression: Biased estimation for nonorthogonal problems," *Technometrics*, vol. 12, no. 1, pp. 55–67, 1970.
+
+[4] L. Breiman, "Random forests," *Mach. Learn.*, vol. 45, no. 1, pp. 5–32, 2001.
+
+[5] L. van der Maaten and G. Hinton, "Visualizing data using t-SNE," *J. Mach. Learn. Res.*, vol. 9, pp. 2579–2605, 2008.
+
+[6] C. Nadeau and Y. Bengio, "Inference for the generalization error," *Mach. Learn.*, vol. 52, no. 3, pp. 239–281, 2003.
+
+[7] F. Wilcoxon, "Individual comparisons by ranking methods," *Biometrics Bull.*, vol. 1, no. 6, pp. 80–83, 1945.
+
+[8] R. R. Bouckaert and E. Frank, "Evaluating the replicability of significance tests for comparing learning algorithms," in *Proc. Pacific-Asia Conf. Knowl. Discovery Data Mining (PAKDD)*, 2004, pp. 3–12.
+
+[9] T. Hastie, R. Tibshirani, and J. Friedman, *The Elements of Statistical Learning: Data Mining, Inference, and Prediction*, 2nd ed. New York, NY, USA: Springer, 2009.
+
+[10] G. Salton and C. Buckley, "Term-weighting approaches in automatic text retrieval," *Inf. Process. Manage.*, vol. 24, no. 5, pp. 513–523, 1988.
+
+[11] D. Micci-Barreca, "A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems," *ACM SIGKDD Explor. Newsl.*, vol. 3, no. 1, pp. 27–32, 2001.
+
+[12] L. Torgo, R. P. Ribeiro, B. Pfahringer, and P. Branco, "SMOTE for regression," in *Proc. Portuguese Conf. Artif. Intell. (EPIA)*, 2013, pp. 378–389.
+
+[13] I.-K. Yeo and R. A. Johnson, "A new family of power transformations to improve normality or symmetry," *Biometrika*, vol. 87, no. 4, pp. 954–959, 2000.
+
+[14] W. McKinney, "Data structures for statistical computing in Python," in *Proc. 9th Python Sci. Conf. (SciPy)*, 2010, pp. 56–61.
+
+[15] C. R. Harris *et al.*, "Array programming with NumPy," *Nature*, vol. 585, pp. 357–362, 2020.
+
+[16] P. Virtanen *et al.*, "SciPy 1.0: Fundamental algorithms for scientific computing in Python," *Nature Methods*, vol. 17, pp. 261–272, 2020.
+
+[17] J. D. Hunter, "Matplotlib: A 2D graphics environment," *Comput. Sci. Eng.*, vol. 9, no. 3, pp. 90–95, 2007.
+
+[18] Anthropic, "Claude," asistente de IA, 2026. [En línea]. Disponible: https://claude.ai
