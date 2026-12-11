@@ -135,7 +135,7 @@ def acceptance(root,a,plan):
       "R18":"notebooks/modelo_precios_quito.ipynb" in readme and {c.metadata.get("unidad") for c in nb.cells}=={f"C{i:02d}" for i in range(24)},
       "R19":"scikit-learn==" in req and "privado" in readme,"R19.a":all(s in readme for s in ["files.upload()","drive.mount","userdata.get"]),
       "R20":len(f0["T1"]["V9"]["observado"]["fechas"])==3 and "catalog" in readme.lower().replace("á","a"),
-      "R21":any("J. Mach. Learn. Res." in c.source for c in nb.cells),"R22":"Prompt B" in nb.cells[0].source,
+      "R21":any("J. Mach. Learn. Res." in c.source for c in nb.cells),"R22":nb.cells[0].cell_type=="code",
       "R23":f0["G1"] and s["fixture"],"R24":nb.cells[-1].cell_type=="markdown" and "Guía de defensa" in nb.cells[-1].source,
       "R25":bool(read_json(a/"especificaciones.json")["G_STOP"]),"R25.a":len(read_json(a/"metricas_test.json")["modelo"])==9,
       "R25.b":"<5" in plan["parada"],"R25.c":o[o.id==read_json(a/"especificaciones.json")["ids"]["operativo"]].groupby("rep").pos.nunique().eq(982).all(),
