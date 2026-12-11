@@ -17,3 +17,6 @@ reports/history/
 resultados/modelo_2026-11-30/cache/
 resultados/modelo_2026-11-30/*.parquet
 resultados/modelo_2026-11-30/*.joblib
+
+# Logs de capturas locales
+logs/2026-12-*/

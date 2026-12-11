@@ -1,0 +1,13 @@
+modelo,params,MAPE_val_rep01
+T1_Ridge_TFIDF,"(100, 4.0)",19.713
+T1_Ridge_TFIDF,"(31.6, 4.0)",19.718
+T1_Ridge_TFIDF,"(31.6, 2.0)",19.882
+T1_Ridge_TFIDF,"(10, 2.0)",19.89
+T1_Ridge_TFIDF,"(100, 2.0)",20.019
+T1_Ridge_TFIDF,"(10, 1.0)",20.146
+T1_Ridge_TFIDF,"(31.6, 1.0)",20.17
+T1_Ridge_TFIDF,"(100, 1.0)",20.201
+T1_Ridge_TFIDF,"(100, 0.5)",20.261
+T1_Ridge_TFIDF,"(31.6, 0.5)",20.301
+T1_Ridge_TFIDF,"(10, 4.0)",20.378
+T1_Ridge_TFIDF,"(10, 0.5)",20.409

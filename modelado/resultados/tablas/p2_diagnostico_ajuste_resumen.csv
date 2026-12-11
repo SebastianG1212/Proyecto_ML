@@ -1,0 +1,9 @@
+modelo,MAPE_train,MAPE_val,MAPE_val_sd,brecha_pp,R2_train,R2_val,MAE_val,RMSE_val,MdAPE_val,dentro_5_val,dentro_10_val,dentro_20_val,lectura
+M0_Mediana (baseline),46.004,46.097,3.959,0.094,-0.062,-0.089,84315.062,174333.575,39.122,5.778,14.26,26.969,sesgo alto (underfitting)
+"M1_Ridge elegido (logY, logArea, texto)",18.48,20.329,2.504,1.849,0.726,0.729,39820.63,90162.895,16.339,16.984,32.368,59.13,sesgo alto (underfitting)
+M2_Ridge + cod. sector + vecinos,18.516,20.169,2.276,1.652,0.709,0.722,39794.674,91733.077,16.388,17.458,32.977,58.733,sesgo alto (underfitting)
+M3_Ridge Yeo-Johnson + vecinos,18.642,20.748,1.936,2.106,0.64,0.681,41646.186,99175.366,16.983,16.57,32.717,57.716,sesgo alto (underfitting)
+M4_RandomForest,8.24,19.82,2.045,11.58,0.869,0.72,38724.141,94465.769,15.446,17.761,34.194,61.4,varianza alta (overfitting)
+M5_LightGBM (L2 log),10.784,19.609,2.28,8.825,0.835,0.706,39090.715,95278.77,15.016,17.987,34.994,62.725,varianza alta (overfitting)
+M6_LightGBM (L1 log),9.046,19.297,2.33,10.251,0.7,0.711,38783.512,95450.553,15.218,18.083,34.411,62.911,varianza alta (overfitting)
+M7_Stacking (Ridge M2 + RF + LightGBM),11.414,19.019,2.157,7.605,0.765,0.733,37673.542,92084.978,15.052,18.778,35.078,62.998,equilibrado

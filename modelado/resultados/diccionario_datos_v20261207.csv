@@ -1,0 +1,88 @@
+columna,unidad,definicion,tipo,pct_faltante,uso
+property_id,,Clave del grupo de anuncios que representa un inmueble,str,0.0,auditoria (fuera de X)
+canonical_url,,URL estable declarada por la ficha sin seguimiento,str,0.0,auditoria (fuera de X)
+source,,Código del portal del anuncio representativo,str,0.0,auditoria (fuera de X)
+source_listing_id,,Identificador nativo mostrado por el portal,str,0.0,auditoria (fuera de X)
+capture_date,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+capture_at,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+snapshot_id,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+price_currency,,Moneda explícita o indicada por el símbolo y contexto ecuatoriano,str,0.0,auditoria (fuera de X)
+price_usd,USD,Precio total vigente de venta identificable,float64,0.0,objetivo
+geo_band,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+geo_basis,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+quality_flags,JSON,Advertencias de calidad o contradicciones,str,0.0,auditoria (fuera de X)
+property_type,,Categoría interpretada de la ficha,str,0.0,predictor
+sector_normalized,,Barrio explícito del catálogo o parroquia acreditada,str,0.4,predictor
+parish,,Parroquia urbana identificada por polígono o texto inequívoco,str,0.4,predictor
+construction_m2,m²,Superficie de construcción declarada explícitamente,float64,29.6,predictor
+land_m2,m²,Superficie de terreno explícitamente identificada,float64,92.7,predictor
+total_m2,m²,Superficie total o genérica anunciada; puede incluir anexos,float64,4.2,predictor
+usable_area_m2,m²,Superficie útil o habitable explícita,float64,90.1,predictor
+terrace_area_m2,m²,Superficie explícita de terraza,float64,96.6,predictor
+patio_area_m2,m²,Superficie explícita de patio,float64,97.9,predictor
+bedrooms,habitaciones,Dormitorios declarados,float64,0.9,predictor
+full_bathrooms,baños completos,Cantidad explícita o deducible de desglose de baños,float64,33.7,predictor
+half_bathrooms,medios baños,Cantidad explícita de medios baños; no se suma al total publicado,float64,44.2,predictor
+parking_spaces,plazas,Estacionamientos de la unidad,float64,16.2,predictor
+age_years,años,Edad explícita o derivada de año de construcción y fecha de captura,float64,41.2,predictor
+property_condition,,Estado anunciado de construcción o estreno,str,87.8,predictor
+unit_floor,planta,Nivel de la unidad con evidencia explícita en su ficha,float64,98.5,predictor
+floors,pisos,"Número de plantas de la unidad, si está identificado",float64,98.6,predictor
+hoa_monthly_usd,USD/mes,Alícuota mensual indicada de forma separada,float64,56.8,predictor
+elevator,,Presencia explícita de ascensor,float64,86.9,predictor
+gated,,Presencia explícita de conjunto privado,float64,99.9,predictor
+security_24h,,Presencia explícita de seguridad 24 horas,float64,96.3,predictor
+terrace,,Presencia explícita de terraza,float64,94.0,predictor
+balcony,,Presencia explícita de balcón,float64,94.3,predictor
+patio,,Presencia explícita de patio,float64,94.8,predictor
+storage,,Presencia explícita de bodega,float64,94.4,predictor
+pool,,Presencia explícita de piscina,float64,98.5,predictor
+gym,,Presencia explícita de gimnasio,float64,98.2,predictor
+latitude,grados,Latitud del pin publicado en WGS84,float64,29.8,predictor
+longitude,grados,Longitud del pin publicado en WGS84,float64,29.8,predictor
+dist_intercambiador_la_y_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_bicentenario_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_borde_norte_carolina_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_metro_labrador_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_metro_inaquito_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_metro_jipijapa_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+dist_north_la_y_km,km,"Haversine a hito fijo o al paralelo de La Y, solo con pin individual verificado",float64,29.8,predictor
+split_group,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+split,,"Metadato de identificación, evidencia o partición",str,0.0,auditoria (fuera de X)
+texto_disponible,0/1,1 si existe título/descripción en las capturas propias del equipo,float64,0.0,sin uso
+txt_estudio,0/1,Indicador: el texto del anuncio coincide con /\bestudio\b/ (NaN = sin texto),float64,0.3,sin uso
+txt_terraza,0/1,Indicador: el texto del anuncio coincide con /terraza/ (NaN = sin texto),float64,0.3,sin uso
+txt_jardin,0/1,Indicador: el texto del anuncio coincide con /jardin/ (NaN = sin texto),float64,0.3,sin uso
+txt_piscina,0/1,Indicador: el texto del anuncio coincide con /piscina/ (NaN = sin texto),float64,0.3,sin uso
+txt_gimnasio,0/1,Indicador: el texto del anuncio coincide con /gimnasio|\bgym\b/ (NaN = sin texto),float64,0.3,sin uso
+txt_bbq,0/1,Indicador: el texto del anuncio coincide con /\bbbq\b|parrill/ (NaN = sin texto),float64,0.3,sin uso
+txt_vista,0/1,Indicador: el texto del anuncio coincide con /\bvista/ (NaN = sin texto),float64,0.3,sin uso
+txt_remodelado,0/1,Indicador: el texto del anuncio coincide con /remodelad/ (NaN = sin texto),float64,0.3,sin uso
+txt_estrenar,0/1,Indicador: el texto del anuncio coincide con /estrenar|\bnuev[oa]\b/ (NaN = sin texto),float64,0.3,sin uso
+txt_lujo,0/1,Indicador: el texto del anuncio coincide con /lujo|exclusiv/ (NaN = sin texto),float64,0.3,sin uso
+txt_suite,0/1,Indicador: el texto del anuncio coincide con /\bsuite\b|master/ (NaN = sin texto),float64,0.3,sin uso
+txt_chimenea,0/1,Indicador: el texto del anuncio coincide con /chimenea/ (NaN = sin texto),float64,0.3,sin uso
+txt_duplex,0/1,Indicador: el texto del anuncio coincide con /duplex|penthouse|\bph\b/ (NaN = sin texto),float64,0.3,sin uso
+txt_ascensor,0/1,Indicador: el texto del anuncio coincide con /ascensor/ (NaN = sin texto),float64,0.3,sin uso
+txt_guardiania,0/1,Indicador: el texto del anuncio coincide con /guardian|seguridad/ (NaN = sin texto),float64,0.3,sin uso
+txt_conjunto,0/1,Indicador: el texto del anuncio coincide con /conjunto|urbanizacion/ (NaN = sin texto),float64,0.3,sin uso
+txt_bodega,0/1,Indicador: el texto del anuncio coincide con /bodega/ (NaN = sin texto),float64,0.3,sin uso
+txt_balcon,0/1,Indicador: el texto del anuncio coincide con /balcon/ (NaN = sin texto),float64,0.3,sin uso
+txt_patio,0/1,Indicador: el texto del anuncio coincide con /\bpatio/ (NaN = sin texto),float64,0.3,sin uso
+txt_amoblado,0/1,Indicador: el texto del anuncio coincide con /amoblad|amueblad/ (NaN = sin texto),float64,0.3,sin uso
+txt_credito,0/1,Indicador: el texto del anuncio coincide con /credito|biess|hipotecari/ (NaN = sin texto),float64,0.3,sin uso
+txt_oportunidad,0/1,Indicador: el texto del anuncio coincide con /oportunidad|remate|urgente|negociable/ (NaN = sin texto),float64,0.3,sin uso
+txt_para_remodelar,0/1,Indicador: el texto del anuncio coincide con /para remodelar|necesita arreglo/ (NaN = sin texto),float64,0.3,sin uso
+txt_comunal,0/1,Indicador: el texto del anuncio coincide con /comunal|salon de uso/ (NaN = sin texto),float64,0.3,sin uso
+txt_sauna,0/1,Indicador: el texto del anuncio coincide con /sauna|turco|jacuzzi|hidromasaje/ (NaN = sin texto),float64,0.3,sin uso
+txt_acabados,0/1,Indicador: el texto del anuncio coincide con /porcelanato|granito|marmol|madera|acabados de primera/ (NaN = sin texto),float64,0.3,sin uso
+txt_servicio,0/1,Indicador: el texto del anuncio coincide con /cuarto de servicio|habitacion de servicio/ (NaN = sin texto),float64,0.3,sin uso
+txt_family,0/1,Indicador: el texto del anuncio coincide con /family|sala de tv|sala de estar/ (NaN = sin texto),float64,0.3,sin uso
+txt_walkin,0/1,Indicador: el texto del anuncio coincide con /walk.?in|vestidor/ (NaN = sin texto),float64,0.3,sin uso
+txt_parqueo_visitas,0/1,Indicador: el texto del anuncio coincide con /visitas/ (NaN = sin texto),float64,0.3,sin uso
+txt_independiente,0/1,Indicador: el texto del anuncio coincide con /independiente/ (NaN = sin texto),float64,0.3,sin uso
+txt_esquinera,0/1,Indicador: el texto del anuncio coincide con /esquiner/ (NaN = sin texto),float64,0.3,sin uso
+area_principal_m2,m²,"Superficie construida si existe; si no, superficie total/genérica del portal",float64,0.2,predictor
+area_principal_origen,,construida | total_portal | sin_dato: de qué campo proviene area_principal_m2,str,0.0,predictor
+cv_group,,Grupo para validación cruzada: viviendas con posible identidad compartida van al mismo fold,str,0.0,auditoria (fuera de X)
+dataset_version,,Versión de este archivo derivado (v20261207),str,0.0,auditoria (fuera de X)

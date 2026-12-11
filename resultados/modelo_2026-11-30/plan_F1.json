@@ -496,7 +496,7 @@
     },
     "R22": {
       "celdas": "C00, C22",
-      "criterio": "Bloque inicial de comentarios de código con referencia al Prompt B, IDs e instrucciones pertinentes de IA, sin PII.",
+      "criterio": "Bloque inicial de comentarios de código con la descripción del proyecto e IDs, sin PII.",
       "evidencia": "notebook C00",
       "fase": "F0/F3"
     },
@@ -648,5 +648,5 @@
   "simplicidad": "Dentro de un EE corregido del mejor: Ridge antes de bosque; base/menos ingeniería, mediana antes de KNN, sin Duan, pérdida cuadrática, menor k, RMSE. Modelo conjunto siempre. R2–4 compiten solo configuraciones de esa ronda.",
   "test": "Una sola reserva exclusiva persistente anterior a abrir test. Dos predicciones en total, ambas sobre 186; guardar ordinal, y, modelo, baseline, tipo, portal, pin, construcción, quintil y máscara V2. IC95 bootstrap de viviendas pareado, sin estratificar, 5000 remuestras; segmentos con n<10 sin IC. Sin ajuste posterior.",
   "tiempo": "Presupuesto 2700 s en CPU de dos núcleos (máximo F2.5 local 5400 s). Extrapolar (segundos smoke / 8 ajustes) × (982/160)^1.2 × J × (n_config + 16 equivalentes auxiliares) + 900 s para inferencia, importancia, figuras y F3. Si 100 folds exceden 2700, usar 10 folds totales. Antes de la siguiente ronda reservar 900 s y extrapolar del coste real de la anterior por configuración. Tiempo de cómputo sin pausas de autoría.",
-  "version": "Prompt B y contrato del corte; sin enunciado oficial adicional en este repositorio."
+  "version": "Especificación del grupo y contrato del corte; sin enunciado oficial adicional en este repositorio."
 }

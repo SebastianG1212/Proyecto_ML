@@ -1,0 +1,5 @@
+modelo,params,MAPE_val_rep01
+M3_Ridge_YeoJohnson,"(31.6,)",20.807
+M3_Ridge_YeoJohnson,"(100,)",20.824
+M3_Ridge_YeoJohnson,"(10,)",20.951
+M3_Ridge_YeoJohnson,"(316,)",21.472

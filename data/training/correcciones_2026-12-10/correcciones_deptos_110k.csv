@@ -1,0 +1,16 @@
+﻿property_id,canonical_url,campo,valor_anterior,valor_nuevo,dato_en_anuncio,fuente_evidencia
+2c4a78d820dcd03a6584b860367bd389,https://geopropiedadesecuador.com/propiedad/7795,full_bathrooms,2.0,1.0,"Descripción: ""2 cómodos dormitorios 1 baño completo""; ficha bathrooms=1",captura 2026-11-21 en data/quito.sqlite3 (anuncio retirado el 22 nov)
+4da3c5d7fe3fd2db4b0f504803fa4ceb,https://geopropiedadesecuador.com/propiedad/6196,parking_spaces,1.0,0.0,"""El departamento no cuenta con parqueadero propio""",ficha en línea 2026-12-10 y captura 2026-11-25
+4da3c5d7fe3fd2db4b0f504803fa4ceb,https://geopropiedadesecuador.com/propiedad/6196,full_bathrooms,2.0,3.0,"Ficha: ""Baños 3""",ficha en línea 2026-12-10 y captura 2026-11-25
+e34b1c41a26ad3481317c4edb6f0782d,https://www.plusvalia.com/propiedades/clasificado/veclapin-apartment-in-carcelen-147349708.html,bedrooms,7.0,3.0,"Descripción: ""3 well-distributed bedrooms"" (el encabezado dice 7 hab.); importación Plusvalía 23 nov: dormitorios=3",ficha en línea 2026-12-10
+c73e2dd2172a4414f3c7d5dac1e86a10,https://geopropiedadesecuador.com/propiedad/30105,full_bathrooms,3.0,2.0,Ficha capturada: bathrooms=2,captura 2026-11-21 en data/quito.sqlite3 (anuncio retirado el 23 nov)
+7389f665eb2f3d961728dc37133bb947,https://geopropiedadesecuador.com/propiedad/28146,full_bathrooms,2.0,1.0,"Descripción: ""1 baño""; ficha bathrooms=1",ficha en línea 2026-12-10 y captura 2026-11-21
+48619067b5b0ab26acff900c65eb32f1,https://www.icasas.ec/propiedad/d78a-94a8-1926f04-d7c39211e3c0-7bfc,age_years,23.0,41.0,"Ficha: ""Año de construcción: 1.985""",ficha en línea 2026-12-10
+c864f23ad922b976e3b36444b95d86f4,https://geopropiedadesecuador.com/propiedad/29603,full_bathrooms,3.0,2.0,"Ficha capturada: bathrooms=2; ""La habitación máster cuenta con su propio baño completo privado""",captura 2026-11-21 en data/quito.sqlite3 (anuncio retirado el 28 nov)
+c864f23ad922b976e3b36444b95d86f4,https://geopropiedadesecuador.com/propiedad/29603,usable_area_m2,,127.0,"""espacioso departamento de 127 m² de área habitable""",captura 2026-11-21 en data/quito.sqlite3
+accee24ba5b66ae29d786d54c9f583e4,https://geopropiedadesecuador.com/propiedad/9010,full_bathrooms,2.0,1.0,"""2 DORMITORIOS CON CLOSETS, 1 BAÑO COMPLETO""; ficha Baños: 1",ficha en línea 2026-12-10
+accee24ba5b66ae29d786d54c9f583e4,https://geopropiedadesecuador.com/propiedad/9010,parking_spaces,0.0,1.0,"""PARQUEADERO: 15 M2 DESCUBIERTO""",ficha en línea 2026-12-10
+accee24ba5b66ae29d786d54c9f583e4,https://geopropiedadesecuador.com/propiedad/9010,usable_area_m2,,56.46,"""AREA: DEPARTEMANETO 56,46 M2"" (71 m² de ficha incluye parqueadero 15 m² y secadero 7,50 m²)",ficha en línea 2026-12-10
+77ca16281184c2b53bb90cccc59f6b74,https://www.plusvalia.com/propiedades/clasificado/veclapin-vendo-departamento-2-hab.-ponceano-bajo-norte-de-150112656.html,bedrooms,5.0,2.0,"Título ""2 Hab."" y descripción ""2 habitaciones"" (el resumen dice 5); importación Plusvalía 23 nov: dormitorios=2",ficha en línea 2026-12-10
+6a65f9c97384b50d55acb0505ca6a66f,https://geopropiedadesecuador.com/propiedad/21381,construction_m2,164.09,146.0,"""146 metros de construcción""",captura en data/quito.sqlite3
+327a59c3656a9f9748ae9de6f8e8ac57,https://geopropiedadesecuador.com/propiedad/26004,usable_area_m2,,134.57,"""134,57 m² de área interior""",captura en data/quito.sqlite3

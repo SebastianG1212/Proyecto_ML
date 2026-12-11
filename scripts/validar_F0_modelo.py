@@ -52,8 +52,8 @@ def records(frame):
     return json.loads(frame.to_json(orient="records", double_precision=12))
 
 
-def literal_rule(prompt):
-    return prompt.split("**V10.a · Jerarquía que debes congelar.**")[1].split("**F1.1")[0].strip()
+def literal_rule(spec):
+    return spec.split("**V10.a · Jerarquía que debes congelar.**")[1].split("**F1.1")[0].strip()
 
 
 def load_master(root):
@@ -136,7 +136,7 @@ def comparables(tr):
                 MdAPE=np.median(errors),MAD_mediana=np.median([r["MAD_rel"] for r in rows]))
 
 
-def validar_F0(df, dictionary, hashes, root, a, prompt):
+def validar_F0(df, dictionary, hashes, root, a, spec):
     d = root/DATA
     audit = d/"auditoria"
     contract = read_json(d/"colab_handoff.json")
@@ -195,7 +195,7 @@ def validar_F0(df, dictionary, hashes, root, a, prompt):
     v(8,"370 casas/612 departamentos en train",tr.property_type.value_counts().to_dict(),len(tr),"conteo en train","Modelo conjunto con tipo.")
     dates=df.groupby("capture_date").price_usd.agg(["size","median"])
     v(9,"285/203/680; medianas 139900/128000/120000",dict(fechas=records(dates.reset_index()),fuente_fecha=records(pd.crosstab(df.capture_date,df.source).reset_index()),train=records(pd.crosstab(tr.capture_date,tr.source).reset_index())),len(df),"conteo y mediana por fecha","No inferir tendencias temporales por la mezcla de portales.",alert=True)
-    rule=literal_rule(prompt)
+    rule=literal_rule(spec)
     v(10,"V10.a/b literal anterior a CV",dict(regla=rule,sha256=sha(rule.encode()),sin_cv=not (a/"bitacora_experimentos.parquet").exists()),1,"registro previo a ajuste","G2 comprueba la huella antes del smoke.",not (a/"bitacora_experimentos.parquet").exists())
     v(11,"imputación, varianza y filtro dentro de cada fold",dict(numericas=types["Int64"]+types["float64"],booleanas=types["boolean"],categoricas=types["string"]),36,"tipos del contrato","C08/C10/C16 verificar finitud, ancho y nombres por fold.")
     v(12,"G1 y G2 separados",{"bloqueantes":["V1","V5","V10","V15"]},4,"evaluación al terminar T1","Revalidar digest y matriz en C04.")
@@ -218,7 +218,7 @@ def validar_F0(df, dictionary, hashes, root, a, prompt):
         both=g.dropna(subset=["total_m2","construction_m2"]); three=both.dropna(subset=["land_m2"])
         area[kind]=dict(total_eq_terreno=g.total_m2.eq(g.land_m2).sum(),total_eq_construccion=both.total_m2.eq(both.construction_m2).sum(),ambos=len(both),tres=len(three),suma_aprox=(three.total_m2-three.land_m2-three.construction_m2).abs().le(1).sum(),mediana_ratio=(both.total_m2/both.construction_m2).median())
     v(18,"casa 35/98; 2 de 64 aditivos; departamento 147 de 461",area,len(df),"igualdad y tolerancia 1 m² para suma","C12 contrasta relleno por tipo con origen.",alert=True)
-    rows=re.findall(r'^\| `([^`]+)` \| `([^`]+)` \| ([^|]+) \| (True|False) \| (\d+) \| ([\d,]+) \|',prompt,re.M)
+    rows=re.findall(r'^\| `([^`]+)` \| `([^`]+)` \| ([^|]+) \| (True|False) \| (\d+) \| ([\d,]+) \|',spec,re.M)
     inventory=[]
     for c,dt,role,allowed,n,pct in rows:
         role_actual=("objetivo" if c=="price_usd" else "partición" if c in ["split","split_group"] else "excluida" if not allow[c] else {"boolean":"predictor bool.","string":"predictor cat."}.get(dic.loc[c,"dtype"],"predictor num."))
