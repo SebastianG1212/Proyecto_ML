@@ -8,7 +8,7 @@ Proyecto final de Machine Learning.
 |---|---|
 | Estefania Solórzano | 00332809 |
 | Pamela Barbosa | 00335579 |
-| Sebastián Garzón | pendiente |
+| Sebastián Garzón | 00336703 |
 
 > **Notebook principal (informe):** [Abrir en Google Colab](https://colab.research.google.com/drive/1RZ_pxjLGZiCYtYRveM2vvzju09Tu5hK1?usp=sharing)
 
