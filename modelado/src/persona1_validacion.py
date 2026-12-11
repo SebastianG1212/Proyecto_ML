@@ -49,7 +49,7 @@ BOOL_COLS = ["elevator", "gated", "security_24h", "terrace", "balcony", "patio",
 
 
 # ---------------------------------------------------------------- texto de anuncios
-# Feature extraction desde datos no estructurados: el texto (título/descripción) de las
+# Extracción de variables desde datos no estructurados: el texto (título/descripción) de las
 # capturas propias del equipo. NUNCA se guarda el texto; solo indicadores binarios de un
 # vocabulario fijo definido a priori y, si falta, el área construida mencionada en el texto.
 CAPTURAS_REM = ROOT / "data/training/2026-11-30-remediado/auditoria/capturas_remediacion.sqlite3"

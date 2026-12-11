@@ -41,7 +41,7 @@ VARIANTES = {
     "Ridge_logY_logArea": dict(log_target=True,  log_features=True),
     # Mejora motivada por el diagnóstico OOF de Ridge_logY_logArea (casas y total_portal)
     "Ridge_logY_logArea_inter": dict(log_target=True, log_features=True, interacciones=True),
-    # Feature extraction: 32 indicadores del texto del anuncio (Persona 1)
+    # Extracción de variables: 32 indicadores del texto del anuncio (Persona 1)
     "Ridge_logY_logArea_texto": dict(log_target=True, log_features=True, texto=True),
 }
 MODELO_ELEGIDO = None   # se elige abajo por menor MAPE medio de validación

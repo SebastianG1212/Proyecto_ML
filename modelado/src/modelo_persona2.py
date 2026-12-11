@@ -231,7 +231,7 @@ class PorTipo(RegressorMixin, BaseEstimator):
 
 
 class AumentoRuido(RegressorMixin, BaseEstimator):
-    """Data augmentation SOLO en el ajuste: añade n_copias de las filas de entrenamiento con
+    """Aumento de datos (data augmentation) SOLO en el ajuste: añade n_copias de las filas de entrenamiento con
     ruido multiplicativo (±sigma) en superficies y conteos; el precio no cambia. Las filas
     sintéticas nunca llegan a validación ni a prueba."""
 
