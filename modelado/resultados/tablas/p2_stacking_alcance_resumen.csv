@@ -1,0 +1,4 @@
+alcance,n_train,train_MAPE,val_MAE,val_RMSE,val_R2,val_MAPE,val_MdAPE,val_dentro_5,val_dentro_10,val_dentro_20
+A0 completo,1032.0,11.414,37673.542,92084.978,0.733,19.019,15.052,18.778,35.078,62.998
+A1 solo departamentos,642.0,10.359,27957.0,55345.539,0.725,18.223,14.165,18.143,36.548,65.25
+"A5 deptos con área construida, 6 sectores, 65-322 m²",278.0,8.584,19815.812,28374.356,0.715,16.799,14.008,19.563,39.234,65.725

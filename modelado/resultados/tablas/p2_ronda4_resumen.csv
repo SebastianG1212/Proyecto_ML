@@ -1,0 +1,5 @@
+modelo,MAPE_val_rep01,MAPE_train,MAPE_val,MAPE_val_sd,brecha_pp,R2_val,MAE_val,RMSE_val,MdAPE_val,dentro_5_val,dentro_10_val,dentro_20_val,elegida_por_rep01
+"S5_referencia (reglas, sin variables nuevas)",18.765,9.778,18.725,1.781,8.947,0.708,38075.942,95850.792,14.917,18.413,35.321,63.134,False
+S8_+ completar campos desde el texto,18.745,9.762,18.682,1.785,8.92,0.707,38072.371,96084.36,14.869,18.194,35.638,63.243,True
+S9_+ variables de calidad del texto,18.841,9.754,18.75,1.766,8.997,0.707,38119.982,96095.331,14.871,18.825,35.223,63.203,False
+S10_+ completar campos + calidad,18.822,9.716,18.693,1.783,8.977,0.707,38096.529,96056.531,14.868,18.559,35.356,63.317,False

@@ -1,0 +1,4 @@
+# Extracción cruda: contiene descripciones de anuncios (pueden incluir teléfonos).
+# No se versiona; se comparte por la carpeta privada del equipo.
+*
+!.gitignore

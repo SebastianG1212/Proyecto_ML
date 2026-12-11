@@ -1,0 +1,24 @@
+{
+  "version": "v20261207",
+  "archivo_entrada": "data/training/2026-11-30-remediado/viviendas_limpias.csv",
+  "sha256_entrada": "7b8b197d784c5a38d408628c24d7c7b3eb0b6efdb6b73e7880a009d8ba70d87e",
+  "filas_entrada": 1168,
+  "archivo_salida": "data/training/2026-12-07-pame/viviendas_norte_quito_v20261207.csv",
+  "sha256_salida": "1f086131db67520de734fd99440630331c1034306d54f982be3f6b26ab014fcf",
+  "filas_salida": 1164,
+  "columnas_salida": 87,
+  "train": 978,
+  "test": 186,
+  "campos_corregidos": 5,
+  "pares_candidatos": 14,
+  "pares_duplicado_probable": 3,
+  "registros_eliminados": [
+    "37553f73ca03712161104dc7eba4dfa1",
+    "4544789d18936d7f6ba6441aaae786c9",
+    "81962f9c38afe971dd29009063e8a794",
+    "919291117e14cbf4f1351d52cb8d3482"
+  ],
+  "grupos_cv_multiples": 10,
+  "con_texto": 1164,
+  "construccion_recuperada_desde_texto": 52
+}

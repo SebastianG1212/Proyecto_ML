@@ -1,0 +1,14 @@
+{
+  "version": "v20261207b",
+  "archivo_nuevo": "data/imports/2026-12-07-geo/geo_nuevos_2026-12-07.csv",
+  "sha256_nuevo": "8f9bf6d3e80237d1712a56ddfbf90703aca39114b8309bba93fc8c622090368b",
+  "sha256_salida": "56a131121f2a1571bff697c174b673c7a0db34862034a8081367901666482e47",
+  "filas_salida": 1218,
+  "train": 1032,
+  "test": 186,
+  "nuevas_admitidas": 54,
+  "nuevas_por_tipo": {
+    "departamento": 33,
+    "casa": 21
+  }
+}

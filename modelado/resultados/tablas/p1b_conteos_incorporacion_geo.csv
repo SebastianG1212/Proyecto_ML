@@ -1,0 +1,8 @@
+paso,filas
+0. Fichas de Geo capturadas el 7-dic,600
+1. Venta de casa/departamento con precio total en USD,375
+2. Validador territorial del equipo: incluida (norte de La Y),184
+3. No es recaptura de una vivienda ya en la base (45 recapturas),139
+4. Historial: sin exclusión previa o con motivo resuelto por la nueva captura,89
+5a. Sin duplicado por características en la base (34 coinciden; 3 con prueba),55
+5b. Sin duplicados internos entre las nuevas,54
