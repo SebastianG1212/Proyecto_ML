@@ -7,10 +7,10 @@ from scripts.validar_F0_modelo import OUT, SEED, json_bytes, literal_rule, publi
 
 CELLS = ["C01/C22","C02/C08/C19/C20","C07/C16","C05/C06","C07/C12","C10/C16","C11","C09/C20","C10","C08/C10","C17","C16","C19/C20/C21","C18/C21","C19","C18/C22","C05","C00/C22","README/C00","C05/README","C22","C00","C00/C04/C08","C23","C09/C15/C18/C21"]
 EVID = ["notebook C01","folds_train.parquet","auditoria_rasgos.parquet","figuras/eda.png","bitacora_experimentos.parquet","auditoria_rasgos.parquet","figuras/tsne.png","predicciones_test.parquet","bitacora_experimentos.parquet","smoke.json","figuras/aprendizaje.png","comparacion_pareada.csv","test_usado.flag","figuras/residuos_test.png","figuras/importancia.png","notebook C22","embudo_fuentes.csv","notebooks/modelo_precios_quito.ipynb","README.md","embudo_reglas.csv","notebook C22","notebook C00","plan_F1.json","notebook C23","rondas.csv"]
-def seal(root,a,prompt):
+def seal(root,a,spec):
     f=read_json(a/"fase0_resultados.json")
     assert f["G1"]
-    rule=literal_rule(prompt)
+    rule=literal_rule(spec)
     assert sha(rule.encode())==f["T1"]["V10"]["observado"]["sha256"]
     dest=a/"plan_F1.json"
     if dest.exists():
@@ -45,7 +45,7 @@ def seal(root,a,prompt):
         if c.startswith("dist_") or c in ["latitude","longitude"]: return "Imputar sin banderas individuales. R2 conserva latitud/longitud; bandera común opcional."
         return "Escala y mediana en fit; KNN-5 escalado en brazo de R2; presencia según receta."
     matrix={}
-    lines=[l for l in prompt.splitlines() if re.match(r'^\| R\d+',l)]
+    lines=[l for l in spec.splitlines() if re.match(r'^\| R\d+',l)]
     for i,line in enumerate(lines,1):
         ids,phase,cells,description=line.split("|")[1:5]
         for item in ids.split(","):
@@ -53,7 +53,7 @@ def seal(root,a,prompt):
     assert len(lines)==25 and all(f"R{i}" in matrix for i in range(1,26))
     p=dict(fecha_UTC=datetime.now(timezone.utc).isoformat(),seed=SEED,insumos=f["hashes"],f0_sha=sha((a/"fase0_resultados.json").read_bytes()),
            hardware=dict(cpu=platform.processor(),logicos=os.cpu_count(),sistema=platform.system(),hilos_utilizables=2),
-           version="Prompt B y contrato del corte; sin enunciado oficial adicional en este repositorio.",
+           version="Especificación del grupo y contrato del corte; sin enunciado oficial adicional en este repositorio.",
            poblacion="Oferta total en USD, casa o departamento individual, norte de La Y; no estima el precio negociado ni sustituye avalúo.",
            datos=dict(train=982,test=186,comparables=f["T1"]["V16"]["observado"]["n"],registros_casi_duplicados=f["T1"]["V2"]["observado"]["cobertura_mascara"]),
            regla=rule,regla_sha=sha(rule.encode()),matriz=matrix,recetas={r["columna"]:var(r) for r in f["T1"]["V19"]["observado"]},
