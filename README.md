@@ -10,7 +10,7 @@ Proyecto final de Machine Learning.
 | Pamela Barbosa | 00335579 |
 | Sebastián Garzón | pendiente |
 
-> **Notebook principal (informe):** [`notebooks/proyecto_precios_norte_quito.ipynb`](notebooks/proyecto_precios_norte_quito.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/SebastianG1212/Proyecto_ML/blob/main/notebooks/proyecto_precios_norte_quito.ipynb)
+> **Notebook principal (informe):** [Abrir en Google Colab](https://colab.research.google.com/drive/1RZ_pxjLGZiCYtYRveM2vvzju09Tu5hK1?usp=sharing)
 
 ## 1. De qué se trata
 
@@ -161,7 +161,6 @@ También se probaron cosas que no funcionaron: datos sintéticos (SMOTER e inter
 ```
 ├── README.md
 ├── requirements.txt
-├── notebooks/            notebook principal: el informe del proyecto, ejecutable en Colab
 ├── quito_scraper/        raspador: descubrimiento, captura, normalización, validación territorial, deduplicación
 ├── captura/2026-12/      scripts de las capturas de diciembre
 ├── config/               portales, sectores, hitos geográficos y parámetros de captura
