@@ -1,6 +1,6 @@
 # Vivienda en venta al norte de La Y, Quito
 
-Este repositorio construye un dataset de precios de oferta de casas y departamentos a partir de fichas públicas. La base SQLite incluida guarda el historial de consultas, tarjetas, capturas, errores y decisiones. El informe de la extracción está en [reports/scraping_report.md](reports/scraping_report.md).
+El proyecto reúne anuncios de casas y departamentos en venta al norte de La Y, en Quito. El modelo usa esos anuncios para estimar el precio que pide el vendedor. La base SQLite conserva las consultas, las tarjetas de los anuncios, las capturas, los errores y las decisiones de revisión. El [informe de extracción](reports/scraping_report.md) explica cómo se recopilaron los datos.
 
 ## Modelo de precio de oferta · entrega ML 202610
 
