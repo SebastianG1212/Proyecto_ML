@@ -127,3 +127,24 @@ python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_
   data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/paso6.csv /tmp/registro.csv /tmp/quito_textos_nuevos.sqlite3
 python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/paso6.csv --db_textos /tmp/quito_textos_nuevos.sqlite3 [--semilla 202611]
 ```
+
+## Quinta ronda: segunda tanda de anuncios nuevos (captura 10b)
+
+Captura desde el mismo equipo, con las mismas reglas: Arriendayvende, Virtux, Geopropiedades (casas) e icasas (casas del norte). Plusvalía respondió con un desafío de acceso (403) y no se forzó. De 835 casas y departamentos en venta, 357 ya estaban y **203 son nuevas al norte de La Y** (`nuevos_anuncios_2026-12-10b.csv`; otras 249 quedaron en revisión en `…_10b_revisar.csv`).
+- Al aplicar la misma deduplicación de `integrar_nuevos_anuncios.py` se quitan 72 duplicados por características (son la misma casa en otro portal o ya estaban en la base) y 4 duplicados internos. Quedan **123 viviendas nuevas (121 casas y 2 departamentos), que solo entrenan**. Detalle en `registro_nuevos_anuncios_b.csv`.
+- Solo el 37 % de estas casas trae el área construida, porque icasas casi nunca la publica. Cuando falta, el área principal es la total publicada (`total_portal`).
+- **CSV:** `viviendas_norte_quito_v20261207b_paso7_nuevos_anuncios_b.csv` (paso6 + 123 filas). En total hay 182 viviendas nuevas reales en entrenamiento.
+
+| Semilla | paso6 | **paso7 (+123)** | Casas | Departamentos |
+|---|---|---|---|---|
+| 202610 | 16,866 | **16,826** | 17,76 | 16,26 |
+| 202611 | 17,118 | **17,033** | 17,94 | 16,48 |
+| 202612 | 17,050 | **16,964** | 17,83 | 16,43 |
+
+El MAPE se calcula solo sobre las mismas 1.018 viviendas reales de validación. La mejora se repite en las tres semillas (−0,04 a −0,09) y se concentra en las casas.
+
+```bash
+python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/p6.csv /tmp/r6.csv /tmp/t6.sqlite3
+SRC_DB=/tmp/t6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/p6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/p7.csv /tmp/r7.csv /tmp/t7.sqlite3
+python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p7.csv --db_textos /tmp/t7.sqlite3 [--semilla 202611]
+```
