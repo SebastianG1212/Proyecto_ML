@@ -1,5 +1,11 @@
-"""Uso: python modelado/src/barrido_overfitting.py CSV configs.json [--semilla N] [--excluir data/training/correcciones_auditoria_2026-12-10/excluidas_ids.txt]
-Barrido anti-overfitting con los mismos 5 folds. Config JSON: {"gbm":{...params LightGBM...}, "nan":[cols imputadas -> NaN], "blank":[cols sin información]}"""
+"""Barrido contra el sobreajuste con los mismos 5 folds.
+
+Cada configuración del JSON puede traer: {"gbm": {...parámetros de LightGBM...},
+"nan": [columnas imputadas que vuelven a NaN], "blank": [columnas sin información],
+"sint": fracción de filas sintéticas (ver sinteticos_en_fold.py)}.
+Uso: python modelado/src/barrido_overfitting.py CSV configs.json [--semilla N]
+     [--excluir data/training/correcciones_auditoria_2026-12-10/excluidas_ids.txt]
+"""
 import sys, json, argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))

@@ -1,5 +1,9 @@
-"""Uso: python modelado/src/variables_texto_extra.py CSV salida.csv
-Variables del texto (reglas fijas, sin mirar el precio) y predecir2 con extra_num."""
+"""Agrega variables leídas del texto del anuncio (reglas fijas, sin mirar el precio).
+
+También define predecir2: LightGBM con comparables ajustados que recibe esas variables extra
+como columnas numéricas (extra_num) de la preparación.
+Uso: python modelado/src/variables_texto_extra.py CSV salida.csv
+"""
 import sys, re, json, sqlite3
 from contextlib import closing
 from pathlib import Path

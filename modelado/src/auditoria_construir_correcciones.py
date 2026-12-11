@@ -1,7 +1,9 @@
-"""Uso (desde la raíz): python modelado/src/auditoria_construir_correcciones.py
-Construye el registro de correcciones de la rama `correcciones` (10/12/2026).
+"""Construye el registro de correcciones de la rama `correcciones` (10/12/2026).
+
 Cada valor sale de la descripción capturada del anuncio (listing_snapshots en data/quito.sqlite3).
-dato_en_anuncio guarda el fragmento literal donde aparece el valor."""
+La columna dato_en_anuncio guarda el fragmento literal donde aparece el valor.
+Uso (desde la raíz): python modelado/src/auditoria_construir_correcciones.py
+"""
 import sys, sqlite3, json, re, pandas as pd, numpy as np
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

@@ -1,3 +1,9 @@
+"""Aplica un registro de correcciones numéricas (solo filas de entrenamiento) a un CSV base.
+
+Antes de cambiar cada campo comprueba que el valor actual coincide con valor_anterior del registro.
+Para campos de texto, usar aplicar_correcciones_v2.py.
+Uso (desde la raíz): python modelado/src/aplicar_correcciones.py base.csv registro.csv salida.csv
+"""
 import sys, pandas as pd, numpy as np
 base, log, out = sys.argv[1:4]
 d = pd.read_csv(base)

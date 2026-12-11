@@ -1,6 +1,11 @@
-"""Uso: python modelado/src/regla_duplicados.py CSV [salida.csv]
-Regla de duplicados: mismo tipo y dormitorios, precio a ±1 %, área principal a ±4 % y pines a ≤250 m, en distinto cv_group.
-Train-test: se quita la copia de train. Train-train: se conserva una (Plusvalía si existe; si no, la de menor property_id)."""
+"""Regla de duplicados entre portales.
+
+Dos filas se consideran la misma vivienda si tienen el mismo tipo y dormitorios, precio a ±1 %,
+área principal a ±4 % y pines a ≤250 m, y están en distinto cv_group.
+Entre entrenamiento y prueba se quita la copia de entrenamiento. Entre dos de entrenamiento se
+conserva una (la de Plusvalía si existe; si no, la de menor property_id).
+Uso: python modelado/src/regla_duplicados.py CSV [salida.csv]
+"""
 import pandas as pd, numpy as np, sys
 from sklearn.metrics.pairwise import euclidean_distances
 d=pd.read_csv(sys.argv[1])

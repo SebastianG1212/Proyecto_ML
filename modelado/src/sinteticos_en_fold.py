@@ -1,5 +1,6 @@
-"""Usado por barrido_overfitting.py (config {"sint": fracción}).
-Data artificial SOLO dentro del entrenamiento de cada fold: interpolación entre una vivienda real y uno de sus 5 vecinos
+"""Datos artificiales para barrido_overfitting.py (config {"sint": fracción}).
+
+Se generan SOLO dentro del entrenamiento de cada fold: interpolación entre una vivienda real y uno de sus 5 vecinos
 reales más parecidos del mismo tipo (ubicación, log-área, dormitorios). Nunca entra a validación ni a prueba."""
 import numpy as np, pandas as pd
 from sklearn.neighbors import NearestNeighbors
