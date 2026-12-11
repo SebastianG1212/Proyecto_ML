@@ -1,6 +1,6 @@
 # Predicción del precio de oferta de viviendas en el norte de Quito
 
-Proyecto final de Machine Learning (período 202610).
+Proyecto final de Machine Learning.
 
 **Integrantes**
 
