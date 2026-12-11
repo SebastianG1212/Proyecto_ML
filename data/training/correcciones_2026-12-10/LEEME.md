@@ -17,9 +17,9 @@ La validación se hace solo sobre las 1.032 viviendas comunes, las 34 altas solo
 ```bash
 B=data/training/viviendas_norte_quito_v20261207b_paso2_faltantes_restaurados.csv
 D=data/training/correcciones_2026-12-10
-python persona1_2/src/aplicar_correcciones.py $B $D/registro_correcciones_casas.csv /tmp/paso_casas.csv
-python persona1_2/src/aplicar_correcciones.py /tmp/paso_casas.csv $D/correcciones_deptos_110k.csv /tmp/combinada.csv   # igual al CSV nuevo
-python persona1_2/src/evaluar_variantes.py Combinada=/tmp/combinada.csv [--semilla 202611]
+python modelado/src/aplicar_correcciones.py $B $D/registro_correcciones_casas.csv /tmp/paso_casas.csv
+python modelado/src/aplicar_correcciones.py /tmp/paso_casas.csv $D/correcciones_deptos_110k.csv /tmp/combinada.csv   # igual al CSV nuevo
+python modelado/src/evaluar_variantes.py Combinada=/tmp/combinada.csv [--semilla 202611]
 ```
 
 ## Casas (`registro_correcciones_casas.csv`, 530 celdas, 317 casas)

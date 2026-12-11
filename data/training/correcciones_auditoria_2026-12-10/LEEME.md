@@ -25,10 +25,10 @@ Cada valor nuevo sale de la descripción capturada del anuncio (`listing_snapsho
 
 Reproducir:
 ```bash
-python persona1_2/src/auditoria_construir_correcciones.py        # regenera el registro
-python persona1_2/src/aplicar_correcciones_v2.py data/training/viviendas_norte_quito_v20261207b_paso3_casas_deptos_corregidos.csv \
+python modelado/src/auditoria_construir_correcciones.py        # regenera el registro
+python modelado/src/aplicar_correcciones_v2.py data/training/viviendas_norte_quito_v20261207b_paso3_casas_deptos_corregidos.csv \
   data/training/correcciones_auditoria_2026-12-10/correcciones_auditoria_texto.csv /tmp/paso4.csv   # igual al CSV nuevo
-python persona1_2/src/evaluar_variantes_v2.py /tmp/paso4.csv [--semilla 202611] [--excluir ID]
+python modelado/src/evaluar_variantes_v2.py /tmp/paso4.csv [--semilla 202611] [--excluir ID]
 ```
 
 ## Pendientes (los dos primeros ya se aplicaron, ver la sección de exclusiones)
@@ -123,9 +123,9 @@ Agregar además los 61 anuncios "en revisión" de sectores claramente al norte (
 
 Reproducir:
 ```bash
-python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv \
+python modelado/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv \
   data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/paso6.csv /tmp/registro.csv /tmp/quito_textos_nuevos.sqlite3
-python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/paso6.csv --db_textos /tmp/quito_textos_nuevos.sqlite3 [--semilla 202611]
+python modelado/src/evaluar_final_correcciones.py --csv /tmp/paso6.csv --db_textos /tmp/quito_textos_nuevos.sqlite3 [--semilla 202611]
 ```
 
 ## Quinta ronda: segunda tanda de anuncios nuevos (captura 10b)
@@ -144,9 +144,9 @@ Captura desde el mismo equipo, con las mismas reglas: Arriendayvende, Virtux, Ge
 El MAPE se calcula solo sobre las mismas 1.018 viviendas reales de validación. La mejora se repite en las tres semillas (−0,04 a −0,09) y se concentra en las casas.
 
 ```bash
-python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/p6.csv /tmp/r6.csv /tmp/t6.sqlite3
-SRC_DB=/tmp/t6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/p6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/p7.csv /tmp/r7.csv /tmp/t7.sqlite3
-python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p7.csv --db_textos /tmp/t7.sqlite3 [--semilla 202611]
+python modelado/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/p6.csv /tmp/r6.csv /tmp/t6.sqlite3
+SRC_DB=/tmp/t6.sqlite3 python modelado/src/integrar_nuevos_anuncios.py /tmp/p6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/p7.csv /tmp/r7.csv /tmp/t7.sqlite3
+python modelado/src/evaluar_final_correcciones.py --csv /tmp/p7.csv --db_textos /tmp/t7.sqlite3 [--semilla 202611]
 ```
 
 ## Sexta ronda: áreas desde el texto, casas "en revisión" y reajuste
@@ -164,10 +164,10 @@ python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p7.csv --db_texto
 | 202612 | 16,964 | **16,934** | 17,66 | 16,49 |
 
 ```bash
-python persona1_2/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/b6.csv /tmp/r.csv /tmp/b6.sqlite3
-SRC_DB=/tmp/b6.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/b7.csv /tmp/r.csv /tmp/b7.sqlite3
-SRC_DB=/tmp/b7.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/b7.csv data/imports/2026-12-10-nuevos/revisar_casas_sectores_norte.csv /tmp/p8.csv /tmp/r.csv /tmp/b8.sqlite3
-python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p8.csv --db_textos /tmp/b8.sqlite3 [--semilla 202611]
+python modelado/src/integrar_nuevos_anuncios.py data/training/viviendas_norte_quito_v20261207b_paso5_relleno_texto.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10.csv /tmp/b6.csv /tmp/r.csv /tmp/b6.sqlite3
+SRC_DB=/tmp/b6.sqlite3 python modelado/src/integrar_nuevos_anuncios.py /tmp/b6.csv data/imports/2026-12-10-nuevos/nuevos_anuncios_2026-12-10b.csv /tmp/b7.csv /tmp/r.csv /tmp/b7.sqlite3
+SRC_DB=/tmp/b7.sqlite3 python modelado/src/integrar_nuevos_anuncios.py /tmp/b7.csv data/imports/2026-12-10-nuevos/revisar_casas_sectores_norte.csv /tmp/p8.csv /tmp/r.csv /tmp/b8.sqlite3
+python modelado/src/evaluar_final_correcciones.py --csv /tmp/p8.csv --db_textos /tmp/b8.sqlite3 [--semilla 202611]
 ```
 
 ## Séptima ronda: tercera tanda (captura del 11/12)
@@ -186,7 +186,7 @@ Se capturaron más páginas de casas en icasas, doomos y tupropiedad, y Plusval�
 
 ```bash
 # después de reproducir paso8 (ver sexta ronda; deja /tmp/p8.csv y /tmp/b8.sqlite3)
-SRC_DB=/tmp/b8.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/p8.csv data/imports/2026-12-11-nuevos/nuevos_anuncios_2026-12-11.csv /tmp/q9.csv /tmp/r.csv /tmp/q9.sqlite3
-SRC_DB=/tmp/q9.sqlite3 python persona1_2/src/integrar_nuevos_anuncios.py /tmp/q9.csv data/imports/2026-12-11-nuevos/revisar_casas_sectores_norte.csv /tmp/p9.csv /tmp/r.csv /tmp/q10.sqlite3
-python persona1_2/src/evaluar_final_correcciones.py --csv /tmp/p9.csv --db_textos /tmp/q10.sqlite3 [--semilla 202611]
+SRC_DB=/tmp/b8.sqlite3 python modelado/src/integrar_nuevos_anuncios.py /tmp/p8.csv data/imports/2026-12-11-nuevos/nuevos_anuncios_2026-12-11.csv /tmp/q9.csv /tmp/r.csv /tmp/q9.sqlite3
+SRC_DB=/tmp/q9.sqlite3 python modelado/src/integrar_nuevos_anuncios.py /tmp/q9.csv data/imports/2026-12-11-nuevos/revisar_casas_sectores_norte.csv /tmp/p9.csv /tmp/r.csv /tmp/q10.sqlite3
+python modelado/src/evaluar_final_correcciones.py --csv /tmp/p9.csv --db_textos /tmp/q10.sqlite3 [--semilla 202611]
 ```
