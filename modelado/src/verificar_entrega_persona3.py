@@ -8,6 +8,8 @@ Comprueba que, con solo los archivos entregados, se puede:
 
 Uso (desde la raíz):  python modelado/src/verificar_entrega_persona3.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Escribe una prueba de humo que verifique que Persona 3 puede reproducir las particiones y emparejar resultados con el primer modelo"
 from __future__ import annotations
 
 import hashlib

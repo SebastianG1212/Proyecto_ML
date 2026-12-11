@@ -4,6 +4,8 @@
 - geo: deja primero las fichas pendientes de casas; las demás pasan a 'diferida_10b'.
 Uso: python enqueue_10b.py <db> prepare|restore
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Encola catálogos públicos de casas en venta del norte en iCasas y prioriza las fichas de casas en Geo, con cambios reversibles"
 import sqlite3
 import sys
 

@@ -6,6 +6,8 @@ configuración de resultados/modelo_2026-11-30/especificaciones.json.
 
 Uso (desde la raíz):  python modelado/src/reproducir_modelo_anterior.py
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt: "Evalúa el Ridge congelado del equipo con su propio código en los folds 10x10 nuevos y guarda métricas por repetición y fold con el mismo formato"
 from __future__ import annotations
 
 import json

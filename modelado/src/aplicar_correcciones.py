@@ -1,3 +1,5 @@
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Aplica a un CSV del dataset un registro de correcciones celda por celda (property_id, columna, valor nuevo) y guarda un CSV nuevo sin tocar el original"
 import sys, pandas as pd, numpy as np
 base, log, out = sys.argv[1:4]
 d = pd.read_csv(base)

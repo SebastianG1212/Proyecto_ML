@@ -9,6 +9,8 @@ Igual que export_nuevos_v2.py (no imputa nada, tapa teléfonos y correos), pero:
 
 Uso: python export_nuevos_10b.py <db> <desde_utc> <salida.csv> <ref1.csv> [<ref2.csv> ...]
 """
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Exporta la segunda tanda quitando lo que ya está en el repositorio, tapando teléfonos y correos, y separando lo que queda en revisión"
 import json
 import re
 import sqlite3

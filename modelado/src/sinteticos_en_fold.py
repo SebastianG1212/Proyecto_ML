@@ -1,6 +1,8 @@
 """Usado por barrido_overfitting.py (config {"sint": fracción}).
 Data artificial SOLO dentro del entrenamiento de cada fold: interpolación entre una vivienda real y uno de sus 5 vecinos
 reales más parecidos del mismo tipo (ubicación, log-área, dormitorios). Nunca entra a validación ni a prueba."""
+# Uso de IA: este script se escribió con ayuda de Claude (Anthropic).
+# Prompt (resumen del pedido): "Genera datos artificiales solo dentro del entrenamiento de cada fold, interpolando entre una vivienda real y uno de sus 5 vecinos más parecidos del mismo tipo; nunca en validación ni prueba"
 import numpy as np, pandas as pd
 from sklearn.neighbors import NearestNeighbors
 INTERP=['construction_m2','total_m2','land_m2','usable_area_m2','terrace_area_m2','patio_area_m2','area_principal_m2','age_years','hoa_monthly_usd',
